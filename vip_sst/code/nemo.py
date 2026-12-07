@@ -2,25 +2,34 @@
 """Does NEMO anticipate the next image the way Vip does?
 
 Vip activity ramps up during the 0.5 s gray gap before an expected image (familiar images; the ramp drops for new
-images and returns). This script asks whether NEMO, run with its public simulator and the parameters of its demo
-notebook, produces such a ramp, with or without a clock input during the gap. NEMO's papers do not address this
-task; the mapping of the task onto the model below is ours.
+images and returns). This script asks whether NEMO, run with its public simulator and the parameters of its
+sequence-memory demo, produces such a ramp, with or without a clock input during the gap. To our knowledge NEMO's
+papers do not address this task; the mapping of the task onto the model below is ours. NEMO has no general rule
+for when an area is released from inhibition (that follows from a schedule or from wiring between areas, chosen
+for each model), so a ramp of a disinhibitory population would have to be designed. What is tested here is
+whether anticipation emerges from NEMO's learning rule, in the excitatory assemblies of the visual area.
 
 Model (NEMO's public simulator by Max Dabagia, github.com/mdabagia/nemo, imported unchanged). A V1-like area of
 1000 neurons with random recurrent connections (p = 0.4), of which k = 30 fire per step (k-cap); a synapse grows by
 1 + beta (beta 0.1) when its target fires one step after its source; incoming weights are renormalized once per
-0.75 s slot (our choice; the demo renormalizes after each presentation of its sequence). Our time step: each slot is 37
-steps of about 20 ms: the image for steps 0-11, gray for 12-36. The
+0.75 s slot (our choice; the demo renormalizes after each presentation of its sequence; the simulator normalizes
+each input pathway and the recurrent weights separately). Our time step: each slot is 37 steps of about 20 ms:
+the image for steps 0-11, gray for 12-36. The
 16 images (8 familiar, set A; 8 new, set B) and the gray screen are disjoint sets of 30 input neurons. The task
 stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image slots (B); images change on about
 5.7% of slots and are skipped on about 1.9% of familiar and new-image slots. A readout area reads V1's previous step.
-  Sst and Vip. NEMO's inhibition is binary: an inhibited area is silent and does not learn. Inhibition stands for
-  Sst, disinhibition (its complement) for Vip. This mapping is ours: in NEMO these populations are long-range
-  interneurons outside the areas, the k-cap stands for local inhibition, and PNAS 2020 relates disinhibition to VIP
-  cells only.
-  Because NEMO's disinhibition is binary and set by the schedule, the Vip-like signal is read from the assemblies
-  instead (a population driven by anticipating neurons would ramp). When to inhibit is left to the modeler; the
-  schedules are: none;
+  Sst and Vip. NEMO does not model local interneurons explicitly (their effect is the k-cap). Its explicit
+  inhibition acts on whole areas and is all-or-none: an inhibited area is silent (and here does not learn). In the
+  version with long-range interneurons (Dabagia, Papadimitriou & Vempala, arXiv:2306.03812) an inhibitory
+  population outside the area silences it, and a disinhibitory population suppresses that one. Reading Vip as the
+  disinhibitory population follows the argument NEMO cites (PNAS 2020 argues the plausibility of inhibit and
+  disinhibit in terms of VIP cells via arXiv:1611.03698, whose published version, eNeuro 2020, has VIP cells
+  inhibit the PV+ and SOM+ cells that inhibit pyramidal cells); reading Sst as the inhibitory one is our choice.
+  Both are assumptions, since Vip and Sst are local interneurons.
+  In this simulator an area is inhibited by an explicit call, so when that happens is a schedule we choose
+  (NEMO's website lists the "inhibition schedule of brain areas" among "the choices available to the designer").
+  The Vip-like signal is therefore not taken from the schedule but read from the assemblies (a population driven
+  by anticipating neurons would ramp). The schedules are: none;
   "change", a reset at every input change (image onset and offset; the main one); "clock", a reset at every expected
   image onset; "image_gate", open only while an image is on; "clock_gate", open only at expected image times; and
   "offset", a reset only at image offset (used to show why V1 must be cleared at image onset).
@@ -29,20 +38,23 @@ stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image s
   step with the assembly it shows at the end of the next image (step 11 of the next slot). ramp = mean over the last
   6 gap steps (31-36, the last 0.12 s) minus mid-gap (19-24). Gaps before an image change (to an image no clock can
   predict) give the generic part; the image-specific part is the difference.
-  The clock. NEMO's sequence memory needs a distinct input at each step, which a constant gray screen does not give,
-  so nine clocks (plus an empty control) were supplied as a second input to V1 (or only to the readout area): A,
-  external time cells, either
-  restarted at each image offset ("trig") or a rhythm locked to the slot ("loop"), with distinct or slowly drifting
-  states; B, NEMO's own sequence memory, trained on the time-cell sequence and then replaying it as a chain (B1) or a
-  loop (B2, also with drifting states, B2_loop_drift); C, NEMO's finite-state machine as a counter that an image resets and gray advances (C1 stops at the
-  expected onset, C2 counts modulo the slot). "none" keeps the second input empty.
+  The clock. NEMO's sequence memory is formed from a distinct input at each step, which a constant gray screen
+  does not give, so nine clocks (plus an empty control) were supplied as a second input to V1 (or only to the
+  readout area): A, external time cells, either restarted at each image offset ("trig") or a rhythm locked to the
+  slot ("loop"), with distinct or slowly drifting states; B, NEMO's own sequence memory, trained on the time-cell
+  sequence and then replaying it from an external cue at each image offset, as a chain (B1) or a loop (B2, also
+  with drifting states, B2_loop_drift); C, the simulator's finite-state machine (FSMNetwork, whose arc area carries
+  a firing-dependent bias, RefractedArea, that we did not find in the papers), taught every transition, as a
+  counter that an image resets and gray advances (C1 stops at the expected onset, C2 counts modulo the slot).
+  "none" keeps the second input empty.
 
 Runs (3 seeds each; seeds fix the network, the task stream and the noise):
-  official        the official setup (stimulus as the only input): 5 schedules x 0 or 20% input noise (30 runs).
+  stimulus_only   the stimulus is V1's only input (no clock): 5 schedules x 0 or 20% input noise (30 runs).
   clock           the clock grid, 198 runs: 10 clocks x schedules change and clock x noise into V1; 9 clocks x noise
                   into the readout only; beta 0.03 and 0.01 for A_trig_drift and A_loop_drift (V1 and readout).
-  weak_clock      clock->V1 weights scaled by 0.3 or 0.1, or a larger time-cell pool (3000, 10000): a 3-10x weaker
-                  clock.
+  weak_clock      clock->V1 weights scaled by 0.3 or 0.1 (a 3-10x weaker clock throughout), or a larger time-cell
+                  pool (3000, 10000), which weakens the clock only before learning (weights are normalized per
+                  input pathway).
   no_gray         no gray input: only the clock and V1's recurrence drive the gap.
   no_onset_reset  schedule "offset": V1 is not cleared at image onset.
   clock_gate      V1 open only at expected image times, with rhythmic clocks (what happens at skipped images).
@@ -56,7 +68,8 @@ Outputs (vip_sst/results/):
                     condition, area (v1 / readout) and kind (steady: before the same image; prechange: before a
                     change; skip: the skipped slot, against the image after the skip). t_s = seconds from the slot's
                     image onset; t_next_s = seconds relative to the next onset (negative before it).
-  nemo_summary.csv  the checks the report cites, one row each.
+  nemo_summary.csv  summary statistics per condition, one row each (the report's numbers are among them or follow
+                    from nemo_runs.csv and nemo_gap.csv).
 
 NEMO's code is not copied here. Clone it into a folder named external next to the repository (or point
 NEMO_EXTERNAL at the folder holding it). From the repository root:
@@ -122,8 +135,9 @@ CLOCKS = {             # name: (source, timing, state geometry)
     "C1_counter": ("fsm", "chain", None), "C2_counter": ("fsm", "loop", None),
 }
 B_PRES = 10            # B: presentations of the clock sequence (demo protocol)
-# C: NEMO's FSMNetwork with the demo's parameters; the arc area holds exactly one assembly per transition (with
-# spare arc neurons the counter loses its count).
+# C: the simulator's FSMNetwork with the demo's cap, density, plasticity and number of presentations. The state and
+# arc areas are sized for this counter (the demo uses 500 and 5000 neurons): the arc area holds exactly one
+# assembly per transition (with spare arc neurons the counter loses its count).
 FSM_CAP, FSM_DENSITY, FSM_BETA, FSM_SYM_N, FSM_STATE_N, FSM_PRES = 70, 0.2, 0.1, 1000, 2700, 15
 FSM_SYM = {"image": np.arange(FSM_CAP), "gray": np.arange(FSM_CAP, 2 * FSM_CAP)}
 FSM_NQ = {"chain": CHAIN_LEN + 2, "loop": T}   # chain: q0 (image), q1..q25 (gap), q_end; loop: q0..q36
@@ -132,7 +146,7 @@ FSM_ARC_N = {k: 2 * v * FSM_CAP for k, v in FSM_NQ.items()}
 
 class Run(NamedTuple):
     family: str
-    clock: str | None          # None: the official setup, the stimulus is V1's only input
+    clock: str | None          # None: no clock input at all, the stimulus is V1's only input
     route: str = "v1"          # v1: the clock is V1's second input; readout: only the readout area gets it
     schedule: str = "change"
     noise: float = 0.0
@@ -144,7 +158,7 @@ class Run(NamedTuple):
 
 
 def grid() -> list[Run]:
-    runs = [Run("official", None, "v1", s, nz, sd) for s in SCHEDULES for nz in NOISE for sd in SEEDS]
+    runs = [Run("stimulus_only", None, "v1", s, nz, sd) for s in SCHEDULES for nz in NOISE for sd in SEEDS]
     runs += [Run("clock", c, "v1", s, nz, sd) for c in CLOCKS for s in ("change", "clock") for nz in NOISE
              for sd in SEEDS]
     runs += [Run("clock", c, "readout", "change", nz, sd) for c in CLOCKS if c != "none" for nz in NOISE
@@ -388,7 +402,7 @@ def area_measures(rows, W) -> tuple[dict, dict]:
     follows), prechange (a change follows) or skip (this slot was skipped; the expected image follows).
       ant           per step, overlap with the assembly the area shows at step 11 of the next slot
       spec_ref      overlap with the upcoming image's latest reference assembly (step 11 of its last shown slot)
-                    minus the mean over the other images' references (the official script's measure)
+                    minus the mean over the other images' references
       time code     gap_consecutive_overlap (step to step), gap_settle_step (first gray step from which activity no
                     longer changes), gap_distinct_neurons, gap_reproducibility (same step, consecutive repeats of
                     an image), gap_step_decoding (gap step decoded from the area; chance 1/25)
@@ -570,7 +584,7 @@ KEY = ["family", "clock", "route", "schedule", "noise", "beta", "gain", "pool", 
 
 def label(r: Run) -> dict:
     d = r._asdict()
-    d["clock"] = d["clock"] or "official (stimulus only)"
+    d["clock"] = d["clock"] or "no clock"
     return d
 
 
@@ -586,7 +600,7 @@ def gap_table(results) -> pd.DataFrame:
 
 
 def summary_table(runs: pd.DataFrame) -> pd.DataFrame:
-    """The checks the report cites. value = mean over the selected runs, or the largest absolute value."""
+    """Summary statistics per condition. value = mean over the selected runs, or the largest absolute value."""
     wide = runs[runs.family != "sequence"].set_index(KEY + ["seed", "measure"])["value"].unstack().reset_index()
     seqs = runs[runs.family == "sequence"]
     out = []
@@ -605,19 +619,27 @@ def summary_table(runs: pd.DataFrame) -> pd.DataFrame:
                   "recall_cue_replaced_1.0"):
             add(f"sequence memory ({model})", s, m, note="1.0 = random cue (chance control)" if m.endswith("1.0")
                 else "")
-    off = wide[(wide.family == "official") & (wide.noise == 0)]
+    off = wide[(wide.family == "stimulus_only") & (wide.noise == 0)]
     for sch in SCHEDULES:
         d = off[off.schedule == sch]
         for m in ("v1_gap_settle_step", "v1_gap_consecutive_overlap", "v1_gap_reproducibility",
                   "v1_gap_distinct_neurons", "v1_image_asm_pairwise_overlap", "v1_ramp", "v1_ramp_spec_ref",
                   "ro_ramp", "v1_skip_spec_ref"):
-            add(f"official setup, schedule {sch}", d, m)
-    allo = wide[wide.family == "official"]
+            add(f"stimulus only, schedule {sch}", d, m)
+    allo = wide[wide.family == "stimulus_only"]
     for m in ("v1_ramp", "ro_ramp", "v1_ramp_spec_ref"):
-        add(f"official setup, all {len(allo)} runs", allo, m, "max_abs")
+        add(f"stimulus only, all {len(allo)} runs", allo, m, "max_abs")
     clk = wide[wide.family == "clock"]
     for m in ("v1_ramp", "ro_ramp", "v1_ramp_specific", "v1_postskip_ramp"):
         add(f"clock grid, all {len(clk)} runs", clk, m, "max_abs")
+    into_v1 = clk[(clk.route == "v1") & (clk.clock != "none")]         # how far a clock merges the image assemblies
+    add(f"clock grid, clock into V1, all {len(into_v1)} runs", into_v1, "v1_image_asm_pairwise_overlap")
+    no_clk = clk[clk.clock == "none"]
+    add(f"clock grid, no clock (controls), all {len(no_clk)} runs", no_clk, "v1_image_asm_pairwise_overlap")
+    to_ro = clk[clk.route == "readout"]
+    for m, stat in (("v1_image_asm_pairwise_overlap", "mean"), ("ro_image_asm_pairwise_overlap", "mean"),
+                    ("v1_ramp", "max_abs"), ("ro_ramp", "max_abs")):
+        add(f"clock grid, clock into the readout only, all {len(to_ro)} runs", to_ro, m, stat)
     main = clk[(clk.route == "v1") & (clk.schedule == "change") & (clk.noise == 0) & np.isclose(clk.beta, BETA)]
     add("clock grid, main condition (clock into V1, reset at input change, no noise)", main, "v1_late_max_step",
         "max_abs", "largest step-to-step change over the last 0.12 s of the gap")
@@ -636,6 +658,8 @@ def summary_table(runs: pd.DataFrame) -> pd.DataFrame:
         for keys, d in f.groupby(["clock", "schedule", "gain", "pool", "gray"], sort=False):
             for m in ms:
                 add(f"{fam}: {keys[0]}, {keys[1]}, gain {keys[2]:g}, pool {keys[3]:g}, gray {keys[4]}", d, m)
+    for m in ("v1_ramp", "ro_ramp"):
+        add(f"all {len(wide)} task runs", wide, m, "max_abs")
     return pd.DataFrame(out)
 
 

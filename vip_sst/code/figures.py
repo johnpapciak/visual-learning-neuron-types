@@ -246,13 +246,17 @@ def fig3() -> None:
 
 
 # ---------------------------------------------------------------- Figure 5: disinhibition tests
-def dots(ax, x: float, v, color: str, width: float = 0.22) -> None:
-    """Single mice as small dots, mean +- SEM as a bar with a large dot."""
+def dots(ax, x: float, v, color: str, width: float = 0.22, log: bool = False) -> None:
+    """Single mice as small dots, mean +- SEM as a bar with a large dot. log: v holds natural-log ratios and is
+    drawn as folds, so the large dot is the geometric mean and the bar the SEM of the logs."""
     v = pd.Series(v).dropna().to_numpy()
+    mid, lo, hi = v.mean(), v.mean() - sem(v), v.mean() + sem(v)
+    if log:
+        v, mid, lo, hi = np.exp(v), np.exp(mid), np.exp(lo), np.exp(hi)
     jitter = np.linspace(-width / 2, width / 2, len(v)) if len(v) > 1 else np.zeros(1)
     ax.scatter(x + jitter, v, s=9, color=MUTED, alpha=0.8, lw=0, zorder=2)
-    ax.errorbar(x, v.mean(), yerr=sem(v), color=color, marker="o", ms=6, mec="white", mew=1, lw=1.8, capsize=0,
-                zorder=3)
+    ax.errorbar(x, mid, yerr=[[mid - lo], [hi - mid]], color=color, marker="o", ms=6, mec="white", mew=1, lw=1.8,
+                capsize=0, zorder=3)
 
 
 def fig5() -> None:
@@ -407,8 +411,11 @@ def mean_band(ax, wide: pd.DataFrame, x, color: str, ls="-", label: str | None =
 
 
 def nemo_timing(ax_data, ax_model) -> None:
-    """Top: Vip's familiar-image trace over one slot (data). Bottom: in NEMO, the share of the next image's
-    assembly already active at each step of the slot, one line per condition (V1, before a repeated image)."""
+    """Top: Vip's familiar-image trace over one slot (data). Bottom: in NEMO's visual area, the share of the next
+    image's assembly that is active at each step of the slot, before a repeated image; one line per simulated
+    condition. Dark: conditions in which every image keeps its own stable assembly. Faint: all others (the images'
+    assemblies overlap or merge, with a clock or with no inhibition at all, or the patterns do not repeat); in most
+    of them part of the pattern stays active through the gap."""
     tr = pd.read_csv(RESULTS / "responses_traces.csv", dtype={"mouse": str})
     d = tr[(tr["signal"] == "events") & (tr["subclass"] == "Vip") & (tr["event"] == "shown")
            & (tr["stage"] == "familiar_A") & (tr["t_start"] >= -0.75) & (tr["t_start"] < 0.75)]
@@ -420,23 +427,36 @@ def nemo_timing(ax_data, ax_model) -> None:
     ax_data.tick_params(labelbottom=False)
     ax_data.text(0.02, 0.95, "ramps before the next image", transform=ax_data.transAxes, fontsize=6.5, color=INK2,
                  va="top")
+
+    key = ["family", "clock", "route", "schedule", "noise", "beta", "gain", "pool", "gray"]
+    families = ["stimulus_only", "clock", "weak_clock"]            # the visual area without and with a clock input
     gap = pd.read_csv(RESULTS / "nemo_gap.csv")
-    g = gap[(gap["area"] == "v1") & (gap["kind"] == "steady") & (gap["family"].isin(["official", "clock"]))
-            & ~gap["schedule"].str.endswith("gate")          # gated schedules silence V1 in the gap: flat by design
-            & (gap["route"].isna() | (gap["route"] == "v1"))]   # readout-route runs give V1 no clock: duplicates
+    g = gap[(gap["area"] == "v1") & (gap["kind"] == "steady") & gap["family"].isin(families)
+            & (gap["route"] == "v1") & (gap["clock"] != "none")    # "none" repeats the stimulus-only runs
+            & ~gap["schedule"].str.endswith("gate")].copy()        # gated schedules silence the area in the gap
+    runs = pd.read_csv(RESULTS / "nemo_runs.csv")
+    runs = runs[runs["family"].isin(families) & (runs["measure"] == "v1_image_asm_pairwise_overlap")].copy()
+    for table in (g, runs):
+        table["pool"] = table["pool"].astype(float)
+        table["gray"] = table["gray"].astype(str) == "True"
+    shared = runs.groupby(key)["value"].mean().rename("shared").reset_index()   # 0: an assembly per image; 1: merged
+    g = g.merge(shared, on=key, how="left", validate="many_to_one")
     ax_model.axvspan(0, 0.25, color=SHADE, lw=0, zorder=0)
     ax_model.axvspan(0.75, 0.9, color=SHADE, lw=0, zorder=0)
-    n = 0
-    for _, c in g.groupby([k for k in ["family", "clock", "route", "schedule", "noise", "beta", "gain", "pool",
-                                        "gray"] if k in g], sort=False, dropna=False):
-        ax_model.plot(c["t_s"], c["mean"], color=MUTED, lw=0.6, alpha=0.5)
-        n += 1
+    n = n_own = 0
+    for _, c in g.groupby(key, sort=False):
+        c = c.sort_values("step")
+        own = c["shared"].iloc[0] < 0.1 and c.loc[c["step"].between(6, 11), "mean"].mean() > 0.9
+        ax_model.plot(c["t_s"], c["mean"], color=INK2 if own else MUTED, lw=1.1 if own else 0.5,
+                      alpha=1.0 if own else 0.4, zorder=3 if own else 2)
+        n, n_own = n + 1, n_own + own
     ax_model.set_ylabel("NEMO, overlap\nwith next image")
-    ax_model.set_ylim(-0.05, 1.3)
+    ax_model.set_ylim(-0.05, 1.5)
     ax_model.set_yticks([0, 0.5, 1])
     ax_model.set_xlabel("Time from image onset (s)")
-    ax_model.text(0.98, 0.97, f"{n} conditions; none rises before the next image", transform=ax_model.transAxes,
-                  fontsize=6.5, color=INK2, va="top", ha="right")
+    ax_model.text(0.98, 0.97, f"{n} conditions; none rises before the next image\n"
+                  f"dark ({n_own}): each image keeps its own assembly", transform=ax_model.transAxes,
+                  fontsize=6.5, color=INK2, va="top", ha="right", linespacing=1.25)
     for ax in (ax_data, ax_model):
         ax.set_xlim(0, 0.9)
         ax.set_xticks([0, 0.25, 0.5, 0.75])
@@ -455,7 +475,7 @@ def fig7() -> None:
     ax = fig.add_subplot(cells[0])
     for i, (order, lab) in enumerate(ORDERS):
         v = vb[(vb["line"] == "Exc") & (vb["measure"] == "active_fraction") & (vb["order"] == order)]["value"]
-        dots(ax, i, np.exp(v), COLOR["Exc"], width=0.4)
+        dots(ax, i, v, COLOR["Exc"], width=0.4, log=True)
     ax.set_yscale("log")
     ax.axhline(1, color=AXIS, lw=0.8, zorder=0)
     ax.set_yticks([0.5, 1, 2, 4], ["0.5", "1", "2", "4"])
@@ -507,7 +527,7 @@ def fig7() -> None:
         sub = cells[3].subgridspec(2, 1, hspace=0.15)
         ax_data, ax_model = fig.add_subplot(sub[0]), fig.add_subplot(sub[1])
         nemo_timing(ax_data, ax_model)
-        ax_data.set_title("No ramp in NEMO's simulation")
+        ax_data.set_title("No ramp in NEMO simulations")
         axes.append(ax_data)
     for ax, letter in zip(axes, "abcd"):
         panel_label(ax, letter, x=-0.28 if not timing else -0.2, y=1.12 if letter == "d" else 1.06)
