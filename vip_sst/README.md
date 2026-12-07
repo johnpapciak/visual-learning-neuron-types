@@ -28,8 +28,8 @@ data with it, under a mapping of our own (section 5).
   Sst cells are much less coupled to Vip than the rest.
 - **Disinhibition holds only in a graded form.** A strict on/off form, with Sst off exactly when Vip is on, is
   ruled out. (NEMO's area switch has this form; treating Sst and Vip as its two populations is our assumption,
-  section 5.) Two effects go the predicted way, both small: in Allen Visual Behavior, new images raise Vip's
-  response and cut Sst's; and before image changes the mouse detects, Sst is lower and Vip higher.
+  section 5.) Two effects go the predicted way: in Allen Visual Behavior, new images raise Vip's response and
+  cut Sst's; and before image changes the mouse detects, Sst is slightly lower and Vip slightly higher.
 - **Running.** On a gray screen Vip follows running and Sst does not; once images are on, Sst follows running too.
 - **NEMO.** As far as we can tell, NEMO makes no prediction about Vip or Sst in this task. It does not model
   local interneurons explicitly (their effect is the rule that only the k most excited cells of an area fire),
@@ -419,6 +419,7 @@ python vip_sst/code/running.py                      # Figure 6
 python vip_sst/code/patterns.py                     # Figure 7b-c
 python vip_sst/code/nemo.py                         # Figure 7d (needs NEMO's code; see its docstring; about 2 h)
 python vip_sst/code/figures.py                      # all figures, from results/
+python vip_sst/code/group_checks.py                 # group checks: results/group_{chat,omission_measures,sign_tests}.csv
 ```
 
 | File | What it does |
@@ -433,6 +434,7 @@ python vip_sst/code/figures.py                      # all figures, from results/
 | `code/patterns.py` | Recall of skipped images and settling of new-image patterns (single-cell patterns) |
 | `code/nemo.py` | NEMO simulations of the task with its public code, with and without a clock input |
 | `code/figures.py` | All figures, from the tables in `results/` |
+| `code/group_checks.py` | Checks for the group report, written to `results/`: `group_chat.csv` (the Vip–Chat link in the four mice it was found in and in the one new mouse the data can test), `group_omission_measures.csv` (the group's three skipped-image measures on the same slots and cells) and `group_sign_tests.csv` (recount of task 1's across-mouse tests; reads `results/neuron_features.csv` at the repo root) |
 
 Data locations can be changed with environment variables: `VL_DERIVED` (built tables, default
 `allen_visual_learning_data/derived`), `VB_DATA` (Allen Visual Behavior, default

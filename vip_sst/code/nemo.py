@@ -47,7 +47,7 @@ stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image s
   sequence and then replaying it from an external cue at each image offset, as a chain (B1) or a loop (B2, also
   with drifting states, B2_loop_drift); C, the simulator's finite-state machine (FSMNetwork, whose arc area carries
   a firing-dependent bias, RefractedArea, which the finite-state-machine section of arXiv:2306.03812 does not
-  describe; arXiv:2110.03171 uses a similar negative bias in its MNIST experiments. It makes one transition per
+  describe; arXiv:2110.03171 uses a similar negative bias in its MNIST experiments. The machine makes one transition per
   V1 step, where the published construction alternates two areas and takes two), taught every transition, as a
   counter that an image resets and gray advances (C1 stops at the expected onset, C2 counts modulo the slot).
   "none" keeps the second input empty.
