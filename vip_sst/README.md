@@ -35,15 +35,15 @@ data with it, under a mapping of our own (section 5).
   local interneurons explicitly (their effect is the rule that only the k most excited cells of an area fire),
   and it has no general rule for when a whole area is released from inhibition: that follows from a schedule or
   wiring chosen for each model. To our knowledge its publications do not treat skipped images or the timing of
-  an expected image. Every comparison here is therefore our own reading of its mechanisms. Its on/off area
-  switch does not describe Vip and Sst (see the disinhibition point above). Vip's rise before an expected image
-  resembles one use of disinhibition in the framework (its parser releases an area "in anticipation of" an
-  expected word), but that is a resemblance, not a prediction: such a ramp would have to be designed into a
-  model. In our own simulations with NEMO's public simulator, anticipation did not emerge from the learning
-  rule: the model's visual area showed no ramp toward the next image, with or without a clock input (321 runs;
-  the largest rise, in one control, is 0.05 of the assembly, and 0.08 in a downstream area). One NEMO mechanism
-  is consistent with the data: new-image patterns settle over the first session, as forming assemblies would.
-  We see no replay of a skipped image.
+  an expected image. Every comparison here is therefore our own reading of its mechanisms. Under our mapping,
+  its on/off area switch does not describe Vip and Sst (see the disinhibition point above). Vip's rise before an
+  expected image resembles one use of disinhibition in the framework (after a transitive verb, its parser
+  releases an area "in anticipation of" the object that must follow), but that is a resemblance, not a
+  prediction: such a ramp would have to be designed into a model. In our own simulations with NEMO's public
+  simulator, anticipation did not emerge from the learning rule: the model's visual area showed no ramp toward
+  the next image, with or without a clock input (321 runs; the largest rise, in one control, is 0.05 of the
+  assembly, and 0.08 in a downstream area). One NEMO mechanism is consistent with the data: new-image patterns
+  settle over the first session, as forming assemblies would. We see no replay of a skipped image.
 
 ## Data and methods
 
@@ -197,9 +197,10 @@ of gray screen. Gray lines: single mice; colored: mean ± SEM. Brackets: change 
 
 ## 5. NEMO
 
-NEMO is a mathematical model of the brain. Its core was set out as the Assembly Calculus (Papadimitriou, Vempala,
-Mitropolsky, Collins & Maass, PNAS 2020); the name NEMO comes from later papers, which describe the Assembly
-Calculus as "very closely related to" it. A brain area is a set of n excitatory neurons, each pair connected at
+NEMO is a mathematical model of the brain. It was set out in Papadimitriou, Vempala, Mitropolsky, Collins & Maass
+(PNAS 2020) together with the Assembly Calculus, a set of operations and control commands built on it. The name
+NEMO comes from later papers, which cite PNAS 2020 for the model; one calls the Assembly Calculus a model "very
+closely related to" it (arXiv:2306.03812). A brain area is a set of n excitatory neurons, each pair connected at
 random with probability p. Time runs in discrete steps, and in each step only the k neurons with the highest
 input fire (the "k-cap"). A synapse is strengthened by a factor 1 + β each time its target neuron fires one step
 after its source, and each neuron's incoming weights are renormalized on a slower time scale (homeostasis). A
@@ -210,23 +211,27 @@ Inhibition enters NEMO in two ways, and the difference decides what can be compa
 
 - **Local inhibition is the k-cap.** In NEMO, "local inhibitory neurons are not modeled explicitly; their effect
   is captured by the k-cap operation" (Mitropolsky & Papadimitriou, arXiv:2306.15364). Interneurons that only
-  keep an area's activity in check therefore have no explicit counterpart in the model.
+  keep the activity of their own area in check therefore have no explicit counterpart in the model.
 - **Whole areas can be switched off and on.** In PNAS 2020 an area is inhibited by default; a command,
   *disinhibit*, opens it for a limited period, and a second command, *inhibit*, ends that period. PNAS counts
   these among the control operations that "lack in such justification" (the simulations, proofs and experimental
   results that back the assembly operations) "and were added for the purpose of rendering the Assembly Calculus
   a programmable computational system", and adds that replacing them with more biologically plausible ones
-  "would be very interesting". Later papers do that with circuits: long-range interneurons, "distinct populations
-  of inhibitory neurons, extrinsic to the brain areas", which some areas excite and which inhibit other areas or
-  each other (arXiv:2306.15364). In Dabagia, Papadimitriou & Vempala (arXiv:2306.03812) an area is silenced by a
-  population of inhibitory neurons, which is in turn suppressed by disinhibitory neurons "which receive input
-  from other brain areas". Mitropolsky & Papadimitriou (arXiv:2507.11788) instead place sets of areas "in mutual
-  inhibition", so that only the area with the most input fires.
+  "would be very interesting". Later papers do that with circuits. In Dabagia, Papadimitriou & Vempala
+  (arXiv:2306.03812) an area is silenced by a population of inhibitory neurons, which is in turn suppressed by
+  disinhibitory neurons "which receive input from other brain areas". Such long-range interneurons are
+  "distinct populations of inhibitory neurons, extrinsic to the brain areas", which certain areas excite and
+  which inhibit certain areas or other such populations (Mitropolsky & Papadimitriou, arXiv:2306.15364).
+  Mitropolsky & Papadimitriou (arXiv:2507.11788) instead place sets of areas "in mutual inhibition", so that
+  only the area with the most input fires.
 - **The switch is where Vip comes in.** PNAS 2020 says the plausibility of inhibit and disinhibit "is argued in
-  ref. 26 in terms of vasoactive intestinal peptide cells". The published version of that reference (Müller,
-  Papadimitriou, Maass & Legenstein, eNeuro 2020) says a "special type of inhibitory neuron (VIP cells) has been
-  identified as a likely candidate for triggering disinhibition, since VIP cells target primarily other types
-  of inhibitory neurons (PV+ and SOM+ cells) that inhibit pyramidal cells". SOM is Sst and PV is Pvalb.
+  ref. 26 in terms of vasoactive intestinal peptide cells" (Vip cells). The published version of that reference
+  (Müller, Papadimitriou, Maass & Legenstein, eNeuro 2020) says a "special type of inhibitory neuron (VIP cells)
+  has been identified as a likely candidate for triggering disinhibition, since VIP cells target primarily
+  other types of inhibitory neurons (PV+ and SOM+ cells) that inhibit pyramidal cells". SOM is Sst, PV is Pvalb,
+  and pyramidal cells are excitatory cells. Other NEMO papers name other candidates for the switch: the brain's
+  neuromodulatory systems, called "plausible candidates to implement these mechanisms" (arXiv:2110.03171), and
+  long-range interneurons or "the brain's more global rhythms" (arXiv:2406.07715).
 - **What triggers the switch is specified for each model.** NEMO's website lists the "inhibition schedule of
   brain areas" among "the choices available to the designer" and says area inhibition is generally taken to be
   periodic, "meant to abstract the brain's rhythmic activity"; the paper on statistical learning
@@ -234,33 +239,36 @@ Inhibition enters NEMO in two ways, and the difference decides what can be compa
   interneurons or mutual inhibition, the timing follows instead from the wiring between areas, which is part of
   each model's design. The parser built in the Assembly Calculus even releases an area ahead of an expected
   input: after a transitive verb, its rules include "the disinhibition of Obj in anticipation of an obligatory
-  object" (Mitropolsky, Collins & Papadimitriou, arXiv:2108.02189). The trigger there is the preceding word.
+  object" (Obj is the area that will hold the sentence's object; Mitropolsky, Collins & Papadimitriou,
+  arXiv:2108.02189). The trigger there is the preceding word.
 
 So NEMO has no general rule for when an area is released, and therefore none for when Vip cells should fire.
 Anticipatory disinhibition as such fits the framework, as the parser shows, and Vip's rise before an expected
-image resembles it. But that is a resemblance, not a tested prediction: for this task someone would have to
-choose the circuit, and to our knowledge no NEMO publication does, or treats skipped stimuli or the timing of an
-expected stimulus. (NEMO does model learning *which* stimulus tends to come next: it learns the statistics of
-stimulus sequences and then samples a next state from them, arXiv:2406.07715. The timing there is an inhibition
-schedule assumed by the modelers.) NEMO is also "intended to capture cognitive phenomena in the association
-cortex" (PNAS 2020), and its stimuli come from designated input areas whose activity is set from outside.
-Treating primary visual cortex as a NEMO area, rather than as its input, is therefore our choice too.
+image resembles it. But that is a resemblance, not a prediction: for this task someone would have to choose the
+circuit, and to our knowledge no NEMO publication does, or treats skipped stimuli or the timing of an expected
+stimulus. (NEMO does model learning *which* stimulus tends to come next: it learns the statistics of stimulus
+sequences and then samples a next state from them, arXiv:2406.07715. The timing there is an inhibition schedule
+assumed by the modelers. An earlier model by two of NEMO's authors, PJOIN, predicts the missing part of a
+pattern, in a different framework and without timing, arXiv:1412.7955.) NEMO is also "intended to capture
+cognitive phenomena in the association cortex" (PNAS 2020), that is, cortex beyond the primary sensory and
+motor areas, and its stimuli come from designated input areas whose activity can be set from outside. Treating
+primary visual cortex as a NEMO area, rather than as its input, is therefore our choice too.
 
 None of the comparisons below is a published NEMO prediction. Each asks what NEMO's mechanisms would mean for
 this task, and that reading is ours. For the area switch we need a mapping. We take Vip as the disinhibitory
 population because that is the cell type the cited argument names. Taking Sst as the inhibitory one is our
 choice: the argument names PV+ and SOM+ cells together, and Pvalb would fare no better, since Vip and Pvalb are
 strongly positively correlated on the gray screen (section 4). The mapping is an assumption in any case: the
-later papers describe the switch's populations as long-range interneurons "extrinsic to the brain areas", while
-Vip and Sst cells are local interneurons of V1. The excitatory-cell result comes from Allen Visual Behavior,
-since our dataset images only inhibitory cells.
+later papers describe the switch's populations as long-range interneurons "extrinsic to the brain areas", driven
+by one area and acting on another, while Vip and Sst cells are local interneurons, acting within V1. The
+excitatory-cell result comes from Allen Visual Behavior, since our dataset images only inhibitory cells.
 
 | NEMO mechanism | What it would mean in this task (our reading) | What we found |
 |---|---|---|
 | A whole area is switched off by an inhibitory population and on by a disinhibitory one | Under our mapping: Sst silent whenever Vip fires, and whenever the area's excitatory cells fire | Not what the data show: the Vip–Sst correlation is about zero and Sst responds to every image (sections 1, 3). Vip and Sst do move oppositely, but in a graded way (section 2) that an on/off switch does not describe. An Sst response to every image is what cells providing local inhibition would show, and NEMO folds that inhibition into the k-cap (our interpretation; our dataset has no excitatory cells to test it) |
-| Assemblies form with repeated input | Patterns for new images stabilize as the images repeat | Yes, qualitatively: within the first session, new images' patterns grow more like the next day's, by 0.20 more than already-seen images' (5/5 mice, p = 0.008). The pace differs: PNAS 2020 has an assembly forming in about 10 steps with typical parameters (β = 0.1; more slowly at lower β) and conjectures that the human brain can form and modify assemblies at 4 Hz, whereas in the data the patterns settle over a few hundred presentations of 0.25 s each. These are also inhibitory cells, while NEMO's assemblies are excitatory |
+| Assemblies form with repeated input | Patterns for new images stabilize as the images repeat | Yes, qualitatively: within the first session, new images' patterns grow more like the next day's, by 0.20 more than already-seen images' (5/5 mice, p = 0.008). The pace differs: PNAS 2020 has an assembly forming in about 10 steps with typical parameters (β = 0.1; more slowly at lower β), about 0.2 s if a step is 20 ms as later papers suggest, and conjectures that the human brain can form and modify assemblies at 4 Hz, whereas in the data the patterns settle over a few hundred presentations of 0.25 s each. These are also inhibitory cells, while NEMO's assemblies are excitatory |
 | A memorized sequence replays from a cue | Our extrapolation only: a skipped image's pattern might reappear when it was due. NEMO's sequence memory is formed from a different input at each step, so we would not expect one to form across a constant gray gap | No replay: decoding of the expected image does not rise (0/6 mice, p = 0.004) |
-| k neurons fire per time step | Not testable here: the data count cells active at any time in a 0.5 s window, which spans many model steps (20 ms each in our simulation), and an assembly that has not yet settled fires different neurons on different steps | 1.5-fold more excitatory cells respond to new images (24/29 mice) |
+| k neurons fire per time step | Not testable here: the data count cells active at any time in a 0.5 s window, which spans many model steps (about 20 ms each, the duration NEMO's papers suggest), and an assembly that has not yet settled fires different neurons on different steps | 1.5-fold more excitatory cells respond to new images (24/29 mice) |
 | Timing of disinhibition | Follows from a schedule or wiring chosen for each model, so NEMO by itself does not predict Vip's ramp. Our question instead: can a ramp emerge from NEMO's learning rule? | Not in our simulations with its public simulator, with or without a clock input (below; Figure 7d) |
 
 ![NEMO](figures/fig7_nemo.png)
@@ -303,34 +311,37 @@ described in the text. Gray bars mark images.
     with the parameters of its sequence-memory demo (n = 1000, k = 30, p = 0.4, β = 0.1; far smaller than the
     simulations of PNAS 2020, typically n = 10⁶ to 10⁷ with p = 0.001). The mapping of the task onto the model
     is ours: one visual area that receives each image and the gray screen as distinct inputs, and a downstream
-    area that reads it; 37 steps per 0.75 s slot, about 20 ms each (NEMO's papers give a step no duration, as
-    far as we found; PNAS 2020 has an assembly forming in about 10 steps and conjectures that the human brain
-    forms assemblies at 4 Hz, which together would make a step about 25 ms by our arithmetic); weights
-    renormalized once per slot; and five schedules for when the area is inhibited (a sixth in one control).
+    area that reads it; 37 steps per 0.75 s slot, about 20 ms each, the duration NEMO's authors suggest for a
+    step ("think of each step as 20 ms", arXiv:2108.02189; "approximately 50 Hz", arXiv:2306.15364); weights
+    renormalized once per slot; and five schedules for when the area is inhibited (a sixth, a reset only at
+    image offset, in two controls). A reset is an instant of inhibition that clears the area's activity.
     Because the k-cap fixes how many cells fire, an area's total activity cannot ramp. What can change before
     an image is which cells fire, so as the Vip-like signal we took the share of the next image's assembly that
     is already active (1 when all of it is). "Ramp" below is that share in the last 0.12 s of the gap minus
     its mid-gap value.
   - **Check.** NEMO's sequence memory works in this setup: it memorizes a chain of 25 distinct inputs and replays
-    it to the end from a cue of the first (overlap with the last element 0.98–0.99 after 6–10 presentations; 0.99
-    with 80% of the cue replaced).
+    it to the end from a cue of the first (overlap with the last element 0.98–0.99 on average after 6–10
+    presentations, and 0.99 with 80% of the cue replaced; lowest single run 0.93).
   - **Visual area alone (30 runs).** A constant gray screen is one repeated input, and NEMO's sequence memory is
     formed from a different input at each step. What the area does depends on the inhibition schedule. Never
     inhibited, it locks onto a single pattern for every image and the gray screen. Reset at every change of input
     (our main schedule), it forms a separate assembly for each image and a gray pattern that is in place from the
-    first step of the gap (fixed without input noise; with 20% input noise it jitters from step to step). Reset
+    first step of the gap (fixed without input noise; with 20% input noise, 6 of an input's 30 cells replaced at
+    random at every step, it jitters from step to step). Reset
     only when an image is due, its activity keeps changing and does not repeat from one presentation to the
     next. Under the two schedules that close the area between images, it is silent in the gap by construction.
     None shows a ramp (values between −0.002 and 0.000).
   - **With a clock (228 runs).** We then gave the area a second input that marks time through the gap, in nine
-    versions plus an empty control: four external inputs that change at every step, like time cells; three in
+    versions plus an empty control: four external inputs that change at every step, like time cells (cells that
+    fire at successive moments of a delay); three in
     which NEMO's sequence memory, trained on such an input and cued at each image offset, replays it; and two in
     which the simulator's finite-state machine, taught its transitions, counts the gray steps. Four of these
     five NEMO-built clocks keep time: on average their active cells match the expected step's at 0.99–1.00, and
     at 0.94–0.99 with 20% input noise (no single run below 0.91). In the fifth, a loop of slowly drifting
     states, all states merged into one. No run shows a ramp: the values lie between −0.02 and +0.01 in the
     visual area and between −0.03 and +0.01 downstream, also when the clock is sent only downstream. Two regimes
-    appear instead. A clock as strong as the image input is the same whichever image is on, and the images'
+    appear instead. A clock that starts about as strong as the image input is the same whichever image is on, and
+    the images'
     assemblies come to overlap or merge (mean overlap between two images' assemblies 0.65, against 0.01 without
     a clock). In 84 of these 120 runs (all 54 without a reset at image offset, 30 of 66 under the main
     schedule), more than a tenth of the next image's assembly is still active at the end of the gap, at the
@@ -340,14 +351,18 @@ described in the text. Gray bars mark images.
     (share below 0.01). A larger pool of clock cells (two more conditions) left the overlap at 0.65–0.66.
   - **Why (our analysis).** NEMO strengthens a synapse when its target fires one step after its source, so each
     clock state becomes tied to whatever the area fired right after it. Under the main schedule without noise,
-    late-gap clock states are followed by the gray pattern, and an image's assembly first fires with the clock
-    state present at image onset. The learned weights agree: for three of the four external clocks, the cells of
-    the last gap step's state carry 0.000–0.0003 of the clock weight onto an image-assembly neuron (0.03 is the
-    untrained share), and those of the onset state 0.22–0.77. With the fourth clock, the merged pattern stays
-    active through the gap, so late-gap states are tied to it as well (0.18, against 0.43 for the onset state).
-    With input noise or without a reset at image offset, late-gap states also gain weight (up to 0.44 on
-    average), still without a ramp. In each case a clock state calls up what followed it during learning, at the
-    step where it occurred. Nothing in the rule moves a pattern to an earlier step.
+    late-gap clock states are followed by the gap's own pattern, and an image's assembly first fires with the
+    clock state present at image onset. The learned weights agree (means of three runs): for three of the four
+    external clocks, the cells of the last gap step's state carry 0.000–0.0003 of the clock weight onto an
+    image-assembly neuron (0.03 before learning, a state being 30 of the 1000 clock cells), and those of the
+    onset state 0.22–0.77. With the fourth clock, the merged pattern stays active through the gap, and late-gap states
+    are tied to it as well in two of the three runs (0.18 on average, against 0.43 for the onset state). With
+    input noise or without a reset at image offset, the late-gap states of the two drifting clocks also gain
+    weight (0.11–0.44 on average), while those of the two clocks with distinct states stay near the untrained
+    share (0.0003–0.09). None of these conditions shows a ramp. In these runs a clock state called up what had
+    followed it during learning, at the step where it occurred, and nothing moved a pattern to an earlier step.
+    Overlap between successive clock states could in principle do that; with the drifting clocks it gave a flat
+    level, not a ramp.
   - **Controls (63 runs).** Without a reset at image onset (27 runs), all images merge into one pattern. With
     the area open only when an image is due (15 runs), it is silent in the gap by construction. Without the
     gray-screen input (21 runs), only the clock and the area's own connections drive the gap, and the largest
@@ -355,8 +370,8 @@ described in the text. Gray bars mark images.
     assembly (0.13 to 0.57 in the three runs) is active again within 0.1 s after the image ends and then
     drifts up only slightly, by +0.02 from mid-gap to the end of the gap in the visual area and +0.03 downstream
     on average, and by +0.05 and +0.08 in one run. Vip, by contrast, climbs from its trough at the end of the
-    image to its peak just before the next one (Figure 7d). We draw no conclusion about skipped images from the simulations: whether
-    the expected image's assembly counted as returning depended on how it was scored.
+    image to its peak just before the next one (Figure 7d). We draw no conclusion about skipped images from the
+    simulations: whether the expected image's assembly counted as returning depended on how it was scored.
 
 ## Caveats
 
@@ -374,11 +389,14 @@ described in the text. Gray bars mark images.
 - **NEMO simulations.** They test whether a ramp emerges by learning in one small setup of our own design (n =
   1000, the sequence demo's parameters, 321 runs). They do not show that NEMO cannot produce a ramp. Timing can
   be designed: our counters keep time through the gap and could drive a disinhibitory population at a chosen
-  step, the Turing-machine construction of arXiv:2306.03812 assumes interneurons that release one area for T
-  steps after another has fired T times, and its authors show that NEMO with long-range interneurons is Turing
-  complete. We did not build such a design, and we did not simulate two published NEMO mechanisms that bear on
-  expectation: disinhibition driven by other areas' activity, and the statistical-learning circuit, in which
-  the assembly of a next state fires, chosen at random according to the learned transition weights.
+  step; the Turing-machine tape construction of arXiv:2306.03812 (which NEMO's website says is "not intended as
+  a serious hypothesis about how cognition is implemented in the brain") assumes interneurons that release one
+  area for T steps after another has fired T times; and its authors show that NEMO with long-range interneurons
+  is Turing complete. We did not build such a design, and we did not simulate two published NEMO mechanisms
+  that bear on expectation: disinhibition of the visual area driven by other areas' activity, and the
+  statistical-learning circuit, in which the assembly of a next state fires, chosen at random according to the
+  learned transition weights. The simulator's finite-state machine also makes one transition per time step,
+  where the published construction alternates two areas through interneurons and takes two.
 - **Later B sessions** include two or three per mouse in which the mice almost stop licking. An earlier check that
   separated them changed no conclusion; that check is not part of this package.
 

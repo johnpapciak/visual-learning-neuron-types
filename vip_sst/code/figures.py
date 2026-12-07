@@ -527,7 +527,7 @@ def fig7() -> None:
         sub = cells[3].subgridspec(2, 1, hspace=0.15)
         ax_data, ax_model = fig.add_subplot(sub[0]), fig.add_subplot(sub[1])
         nemo_timing(ax_data, ax_model)
-        ax_data.set_title("No ramp in NEMO simulations")
+        ax_data.set_title("No ramp in our NEMO simulations")
         axes.append(ax_data)
     for ax, letter in zip(axes, "abcd"):
         panel_label(ax, letter, x=-0.28 if not timing else -0.2, y=1.12 if letter == "d" else 1.06)

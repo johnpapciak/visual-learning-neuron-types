@@ -13,13 +13,15 @@ Model (NEMO's public simulator by Max Dabagia, github.com/mdabagia/nemo, importe
 1000 neurons with random recurrent connections (p = 0.4), of which k = 30 fire per step (k-cap); a synapse grows by
 1 + beta (beta 0.1) when its target fires one step after its source; incoming weights are renormalized once per
 0.75 s slot (our choice; the demo renormalizes after each presentation of its sequence; the simulator normalizes
-each input pathway and the recurrent weights separately). Our time step: each slot is 37 steps of about 20 ms:
-the image for steps 0-11, gray for 12-36. The
+each input pathway and the recurrent weights separately). Time step: each slot is 37 steps of about 20 ms, the
+duration NEMO's papers suggest for a step ("think of each step as 20 ms", arXiv:2108.02189): the image for steps
+0-11, gray for 12-36. The
 16 images (8 familiar, set A; 8 new, set B) and the gray screen are disjoint sets of 30 input neurons. The task
 stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image slots (B); images change on about
 5.7% of slots and are skipped on about 1.9% of familiar and new-image slots. A readout area reads V1's previous step.
   Sst and Vip. NEMO does not model local interneurons explicitly (their effect is the k-cap). Its explicit
-  inhibition acts on whole areas and is all-or-none: an inhibited area is silent (and here does not learn). In the
+  inhibition acts on whole areas (in some papers also on the fibers between them) and is all-or-none: an
+  inhibited area is silent (and here does not learn). In the
   version with long-range interneurons (Dabagia, Papadimitriou & Vempala, arXiv:2306.03812) an inhibitory
   population outside the area silences it, and a disinhibitory population suppresses that one. Reading Vip as the
   disinhibitory population follows the argument NEMO cites (PNAS 2020 argues the plausibility of inhibit and
@@ -44,7 +46,9 @@ stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image s
   slot ("loop"), with distinct or slowly drifting states; B, NEMO's own sequence memory, trained on the time-cell
   sequence and then replaying it from an external cue at each image offset, as a chain (B1) or a loop (B2, also
   with drifting states, B2_loop_drift); C, the simulator's finite-state machine (FSMNetwork, whose arc area carries
-  a firing-dependent bias, RefractedArea, that we did not find in the papers), taught every transition, as a
+  a firing-dependent bias, RefractedArea, which the finite-state-machine section of arXiv:2306.03812 does not
+  describe; arXiv:2110.03171 uses a similar negative bias in its MNIST experiments. It makes one transition per
+  V1 step, where the published construction alternates two areas and takes two), taught every transition, as a
   counter that an image resets and gray advances (C1 stops at the expected onset, C2 counts modulo the slot).
   "none" keeps the second input empty.
 
