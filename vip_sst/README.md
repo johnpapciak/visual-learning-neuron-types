@@ -42,8 +42,10 @@ stages, all imaged. Skipped images occur only in the last three.
   so comparisons between those two stages have four.
 - **Signals.** Deconvolved events are used unless noted, because they show timing sharply; correlations with
   running and between cell types also use dF/F.
-- **Novelty versus image identity.** Here the new images (set B) always come after set A. To separate novelty from
-  image identity, we used Allen Visual Behavior, whose mice were trained on A first or on B first.
+- **A second dataset, for novelty.** Here the new images (set B) always come after set A. To separate novelty from
+  image identity, we also used a separate, earlier Allen release: the Visual Behavior Optical Physiology dataset
+  ("Allen Visual Behavior"). Its 49 mice used here are different animals doing the same task. Each is a Cre line that
+  shows one cell type (Vip, Sst or excitatory cells, GCaMP6), and some were trained on A first, others on B first.
 
 ## 1. Vip and Sst respond differently
 
