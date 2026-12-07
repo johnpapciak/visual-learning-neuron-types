@@ -1,0 +1,465 @@
+analysis,signal,condition,measure,injected,mouse,value
+recall,events,familiar,pre,0.0,782149,0.04592429603880565
+recall,events,familiar,pre,0.0,788406,0.06700294461916988
+recall,events,familiar,pre,0.0,790322,0.0679992250550079
+recall,events,familiar,pre,0.0,800792,0.0625090361027861
+recall,events,familiar,pre,0.0,800995,0.11589675277852521
+recall,events,familiar,pre,0.0,804363,0.09909427616229087
+recall,events,familiar without OPHYS_6,pre,0.0,782149,0.047390686072408754
+recall,events,familiar without OPHYS_6,pre,0.0,788406,0.061186729936729925
+recall,events,familiar without OPHYS_6,pre,0.0,790322,0.06584021137592566
+recall,events,familiar without OPHYS_6,pre,0.0,800792,0.053577354358604355
+recall,events,familiar without OPHYS_6,pre,0.0,800995,0.102942115074468
+recall,events,familiar without OPHYS_6,pre,0.0,804363,0.0764231734360411
+recall,events,familiar_A,pre,0.0,782149,0.059768774934216104
+recall,events,familiar_A,pre,0.0,790322,0.04559190809190809
+recall,events,familiar_A,pre,0.0,800792,0.02441711933899434
+recall,events,familiar_A,pre,0.0,800995,0.11159661417014358
+recall,events,novel_B_first,pre,0.0,788406,0.018089053803339514
+recall,events,novel_B_first,pre,0.0,790322,0.017872603586889316
+recall,events,novel_B_first,pre,0.0,800792,0.08803661616161615
+recall,events,novel_B_first,pre,0.0,800995,0.07728174603174603
+recall,events,novel_B_first,pre,0.0,804363,0.07854662698412698
+recall,events,novel_B_repeat,pre,0.0,782149,0.03669464344186535
+recall,events,novel_B_repeat,pre,0.0,788406,0.06700294461916988
+recall,events,novel_B_repeat,pre,0.0,790322,0.07546833070937449
+recall,events,novel_B_repeat,pre,0.0,800792,0.08790364727864729
+recall,events,novel_B_repeat,pre,0.0,800995,0.11876351185077964
+recall,events,novel_B_repeat,pre,0.0,804363,0.09909427616229087
+recall_shown,events,familiar,pre,0.0,782149,0.11010349588246535
+recall_shown,events,familiar,pre,0.0,788406,0.16903030900361884
+recall_shown,events,familiar,pre,0.0,790322,0.1650385959403851
+recall_shown,events,familiar,pre,0.0,800792,0.13867762445887447
+recall_shown,events,familiar,pre,0.0,800995,0.17333967261453714
+recall_shown,events,familiar,pre,0.0,804363,0.2373987089979737
+recall_shown,events,familiar without OPHYS_6,pre,0.0,782149,0.1238726298600248
+recall_shown,events,familiar without OPHYS_6,pre,0.0,788406,0.17635472166722166
+recall_shown,events,familiar without OPHYS_6,pre,0.0,790322,0.16563969264862122
+recall_shown,events,familiar without OPHYS_6,pre,0.0,800792,0.12576454217079217
+recall_shown,events,familiar without OPHYS_6,pre,0.0,800995,0.18433541200085315
+recall_shown,events,familiar without OPHYS_6,pre,0.0,804363,0.24370842086834732
+recall_shown,events,familiar_A,pre,0.0,782149,0.13055873864697393
+recall_shown,events,familiar_A,pre,0.0,790322,0.17417062104562106
+recall_shown,events,familiar_A,pre,0.0,800792,0.10563954274891774
+recall_shown,events,familiar_A,pre,0.0,800995,0.18127065948757123
+recall_shown,events,novel_B_first,pre,0.0,788406,0.12359307359307362
+recall_shown,events,novel_B_first,pre,0.0,790322,0.11632653061224489
+recall_shown,events,novel_B_first,pre,0.0,800792,0.24169823232323231
+recall_shown,events,novel_B_first,pre,0.0,800995,0.1431547619047619
+recall_shown,events,novel_B_first,pre,0.0,804363,0.20367176226551229
+recall_shown,events,novel_B_repeat,pre,0.0,782149,0.09646666737279297
+recall_shown,events,novel_B_repeat,pre,0.0,788406,0.16903030900361884
+recall_shown,events,novel_B_repeat,pre,0.0,790322,0.16199458757197313
+recall_shown,events,novel_B_repeat,pre,0.0,800792,0.16070301226551226
+recall_shown,events,novel_B_repeat,pre,0.0,800995,0.16805234803251443
+recall_shown,events,novel_B_repeat,pre,0.0,804363,0.2373987089979737
+recall,events,familiar,early,0.0,782149,0.03386716071994986
+recall,events,familiar,early,0.0,788406,0.030143946812997164
+recall,events,familiar,early,0.0,790322,0.04031111511053323
+recall,events,familiar,early,0.0,800792,0.048187541625041616
+recall,events,familiar,early,0.0,800995,0.06859934758009448
+recall,events,familiar,early,0.0,804363,0.06106234621859622
+recall,events,familiar without OPHYS_6,early,0.0,782149,0.05784477869430601
+recall,events,familiar without OPHYS_6,early,0.0,788406,0.006795461482961486
+recall,events,familiar without OPHYS_6,early,0.0,790322,0.043623291391148525
+recall,events,familiar without OPHYS_6,early,0.0,800792,0.03029736467236466
+recall,events,familiar without OPHYS_6,early,0.0,800995,0.0647343567380332
+recall,events,familiar without OPHYS_6,early,0.0,804363,0.0644498424369748
+recall,events,familiar_A,early,0.0,782149,0.07841450879594261
+recall,events,familiar_A,early,0.0,790322,0.040345071595071585
+recall,events,familiar_A,early,0.0,800792,0.003431464368964361
+recall,events,familiar_A,early,0.0,800995,0.06383358777660247
+recall,events,novel_B_first,early,0.0,788406,0.04799010513296227
+recall,events,novel_B_first,early,0.0,790322,-0.003648732220160794
+recall,events,novel_B_first,early,0.0,800792,0.003961489898989902
+recall,events,novel_B_first,early,0.0,800995,0.10434027777777778
+recall,events,novel_B_first,early,0.0,804363,0.10287585678210677
+recall,events,novel_B_repeat,early,0.0,782149,0.004168928669288023
+recall,events,novel_B_repeat,early,0.0,788406,0.030143946812997164
+recall,events,novel_B_repeat,early,0.0,790322,0.04029979628235377
+recall,events,novel_B_repeat,early,0.0,800792,0.07802492646242647
+recall,events,novel_B_repeat,early,0.0,800995,0.07177652078242248
+recall,events,novel_B_repeat,early,0.0,804363,0.06106234621859622
+recall_shown,events,familiar,early,0.0,782149,0.2594432011256839
+recall_shown,events,familiar,early,0.0,788406,0.44996979911745943
+recall_shown,events,familiar,early,0.0,790322,0.4378483690989738
+recall_shown,events,familiar,early,0.0,800792,0.43066721472971475
+recall_shown,events,familiar,early,0.0,800995,0.3706969291673239
+recall_shown,events,familiar,early,0.0,804363,0.6004641549218755
+recall_shown,events,familiar without OPHYS_6,early,0.0,782149,0.2585334278913585
+recall_shown,events,familiar without OPHYS_6,early,0.0,788406,0.4980359917859918
+recall_shown,events,familiar without OPHYS_6,early,0.0,790322,0.402656197968698
+recall_shown,events,familiar without OPHYS_6,early,0.0,800792,0.46812305171680174
+recall_shown,events,familiar without OPHYS_6,early,0.0,800995,0.3954963439338439
+recall_shown,events,familiar without OPHYS_6,early,0.0,804363,0.6498657796451914
+recall_shown,events,familiar_A,early,0.0,782149,0.22412126119387146
+recall_shown,events,familiar_A,early,0.0,790322,0.4472537878787879
+recall_shown,events,familiar_A,early,0.0,800792,0.47058111159673655
+recall_shown,events,familiar_A,early,0.0,800995,0.39581824425574424
+recall_shown,events,novel_B_first,early,0.0,788406,0.5453308596165738
+recall_shown,events,novel_B_first,early,0.0,790322,0.5411255411255411
+recall_shown,events,novel_B_first,early,0.0,800792,0.6338068181818182
+recall_shown,events,novel_B_first,early,0.0,800995,0.4801587301587301
+recall_shown,events,novel_B_first,early,0.0,804363,0.6891865079365078
+recall_shown,events,novel_B_repeat,early,0.0,782149,0.2829911610802256
+recall_shown,events,novel_B_repeat,early,0.0,788406,0.44996979911745943
+recall_shown,events,novel_B_repeat,early,0.0,790322,0.4347132295057024
+recall_shown,events,novel_B_repeat,early,0.0,800792,0.40405795015170015
+recall_shown,events,novel_B_repeat,early,0.0,800995,0.3539493857750437
+recall_shown,events,novel_B_repeat,early,0.0,804363,0.6004641549218755
+recall,events,familiar,late,0.0,782149,0.07016759702797407
+recall,events,familiar,late,0.0,788406,0.08188623775113377
+recall,events,familiar,late,0.0,790322,0.05400250152278431
+recall,events,familiar,late,0.0,800792,0.08686233904983905
+recall,events,familiar,late,0.0,800995,0.07734928144467618
+recall,events,familiar,late,0.0,804363,0.1336734038020803
+recall,events,familiar without OPHYS_6,late,0.0,782149,0.07573632525400732
+recall,events,familiar without OPHYS_6,late,0.0,788406,0.09446340696340698
+recall,events,familiar without OPHYS_6,late,0.0,790322,0.037430806627235205
+recall,events,familiar without OPHYS_6,late,0.0,800792,0.0896292365042365
+recall,events,familiar without OPHYS_6,late,0.0,800995,0.07598184313870587
+recall,events,familiar without OPHYS_6,late,0.0,804363,0.1741436157796452
+recall,events,familiar_A,late,0.0,782149,0.10487175236256117
+recall,events,familiar_A,late,0.0,790322,0.044968226218226215
+recall,events,familiar_A,late,0.0,800792,0.09523167804417804
+recall,events,familiar_A,late,0.0,800995,0.05866146720926133
+recall,events,novel_B_first,late,0.0,788406,0.06406926406926408
+recall,events,novel_B_first,late,0.0,790322,0.056771799628942486
+recall,events,novel_B_first,late,0.0,800792,0.033943602693602686
+recall,events,novel_B_first,late,0.0,800995,0.11605489417989419
+recall,events,novel_B_first,late,0.0,804363,0.13237584175084174
+recall,events,novel_B_repeat,late,0.0,782149,0.04703149347158267
+recall,events,novel_B_repeat,late,0.0,788406,0.08188623775113377
+recall,events,novel_B_repeat,late,0.0,790322,0.05701392662430368
+recall,events,novel_B_repeat,late,0.0,800792,0.08128277972027972
+recall,events,novel_B_repeat,late,0.0,800995,0.08980782426828608
+recall,events,novel_B_repeat,late,0.0,804363,0.1336734038020803
+recall_shown,events,familiar,late,0.0,782149,0.09461952751185944
+recall_shown,events,familiar,late,0.0,788406,0.181734288684038
+recall_shown,events,familiar,late,0.0,790322,0.15769444840617716
+recall_shown,events,familiar,late,0.0,800792,0.18442066035816035
+recall_shown,events,familiar,late,0.0,800995,0.17423919873126528
+recall_shown,events,familiar,late,0.0,804363,0.24438053209499289
+recall_shown,events,familiar without OPHYS_6,late,0.0,782149,0.10291860936293708
+recall_shown,events,familiar without OPHYS_6,late,0.0,788406,0.21469259906759908
+recall_shown,events,familiar without OPHYS_6,late,0.0,790322,0.14581491590420162
+recall_shown,events,familiar without OPHYS_6,late,0.0,800792,0.19195540185123516
+recall_shown,events,familiar without OPHYS_6,late,0.0,800995,0.18928563040082647
+recall_shown,events,familiar without OPHYS_6,late,0.0,804363,0.22440816604419545
+recall_shown,events,familiar_A,late,0.0,782149,0.1149865514387573
+recall_shown,events,familiar_A,late,0.0,790322,0.16850163725163725
+recall_shown,events,familiar_A,late,0.0,800792,0.18566060675435672
+recall_shown,events,familiar_A,late,0.0,800995,0.20093707354736767
+recall_shown,events,novel_B_first,late,0.0,788406,0.25623582766439906
+recall_shown,events,novel_B_first,late,0.0,790322,0.12984951556380128
+recall_shown,events,novel_B_first,late,0.0,800792,0.16492003367003363
+recall_shown,events,novel_B_first,late,0.0,800995,0.11489748677248678
+recall_shown,events,novel_B_first,late,0.0,804363,0.27754178691678694
+recall_shown,events,novel_B_repeat,late,0.0,782149,0.08104151156059419
+recall_shown,events,novel_B_repeat,late,0.0,788406,0.181734288684038
+recall_shown,events,novel_B_repeat,late,0.0,790322,0.15409205212435714
+recall_shown,events,novel_B_repeat,late,0.0,800792,0.18359402942736278
+recall_shown,events,novel_B_repeat,late,0.0,800995,0.15644061552053037
+recall_shown,events,novel_B_repeat,late,0.0,804363,0.24438053209499289
+recall,events,familiar,rise,0.0,782149,-0.012057135318855793
+recall,events,familiar,rise,0.0,788406,-0.036858997806172716
+recall,events,familiar,rise,0.0,790322,-0.027688109944474668
+recall,events,familiar,rise,0.0,800792,-0.014321494477744483
+recall,events,familiar,rise,0.0,800995,-0.047297405198430724
+recall,events,familiar,rise,0.0,804363,-0.038031929943694656
+recall,events,familiar without OPHYS_6,rise,0.0,782149,0.010454092621897249
+recall,events,familiar without OPHYS_6,rise,0.0,788406,-0.05439126845376844
+recall,events,familiar without OPHYS_6,rise,0.0,790322,-0.022216919984777136
+recall,events,familiar without OPHYS_6,rise,0.0,800792,-0.023279989686239694
+recall,events,familiar without OPHYS_6,rise,0.0,800995,-0.0382077583364348
+recall,events,familiar without OPHYS_6,rise,0.0,804363,-0.011973330999066306
+recall,events,familiar_A,rise,0.0,782149,0.018645733861726507
+recall,events,familiar_A,rise,0.0,790322,-0.005246836496836507
+recall,events,familiar_A,rise,0.0,800792,-0.02098565497002998
+recall,events,familiar_A,rise,0.0,800995,-0.04776302639354109
+recall,events,novel_B_first,rise,0.0,788406,0.029901051329622758
+recall,events,novel_B_first,rise,0.0,790322,-0.02152133580705011
+recall,events,novel_B_first,rise,0.0,800792,-0.08407512626262625
+recall,events,novel_B_first,rise,0.0,800995,0.027058531746031747
+recall,events,novel_B_first,rise,0.0,804363,0.024329229797979787
+recall,events,novel_B_repeat,rise,0.0,782149,-0.032525714772577326
+recall,events,novel_B_repeat,rise,0.0,788406,-0.036858997806172716
+recall,events,novel_B_repeat,rise,0.0,790322,-0.03516853442702072
+recall,events,novel_B_repeat,rise,0.0,800792,-0.00987872081622082
+recall,events,novel_B_repeat,rise,0.0,800995,-0.04698699106835715
+recall,events,novel_B_repeat,rise,0.0,804363,-0.038031929943694656
+recall_sensitivity,events,familiar,rise,0.0,782149,-0.0001703396286130754
+recall_sensitivity,events,familiar,rise,0.0,788406,-0.04626479545998913
+recall_sensitivity,events,familiar,rise,0.0,790322,-0.0037184720475265214
+recall_sensitivity,events,familiar,rise,0.0,800792,0.0028121357808857787
+recall_sensitivity,events,familiar,rise,0.0,800995,-0.05121110335313121
+recall_sensitivity,events,familiar,rise,0.0,804363,-0.037177931341534284
+recall_sensitivity,events,familiar,rise,0.1,782149,0.004944424079900633
+recall_sensitivity,events,familiar,rise,0.1,788406,-0.022613632148899346
+recall_sensitivity,events,familiar,rise,0.1,790322,0.012960996789450046
+recall_sensitivity,events,familiar,rise,0.1,800792,0.016260909229659237
+recall_sensitivity,events,familiar,rise,0.1,800995,-0.03984919116401314
+recall_sensitivity,events,familiar,rise,0.1,804363,-0.015765385894062373
+recall_sensitivity,events,familiar,rise,0.2,782149,0.016256296235522792
+recall_sensitivity,events,familiar,rise,0.2,788406,0.001679759917641017
+recall_sensitivity,events,familiar,rise,0.2,790322,0.030659891462028927
+recall_sensitivity,events,familiar,rise,0.2,800792,0.026461229742479747
+recall_sensitivity,events,familiar,rise,0.2,800995,-0.021865013641329426
+recall_sensitivity,events,familiar,rise,0.2,804363,0.010772742712080938
+recall_sensitivity,events,familiar,rise,0.3,782149,0.027732351430327994
+recall_sensitivity,events,familiar,rise,0.3,788406,0.033221224877235105
+recall_sensitivity,events,familiar,rise,0.3,790322,0.04801473391543465
+recall_sensitivity,events,familiar,rise,0.3,800792,0.037643641081141085
+recall_sensitivity,events,familiar,rise,0.3,800995,-0.012973644593710384
+recall_sensitivity,events,familiar,rise,0.3,804363,0.036617851783292944
+recall_sensitivity,events,familiar,rise,0.4,782149,0.03431640973313629
+recall_sensitivity,events,familiar,rise,0.4,788406,0.05402377693010265
+recall_sensitivity,events,familiar,rise,0.4,790322,0.06914715635518101
+recall_sensitivity,events,familiar,rise,0.4,800792,0.05703151015651016
+recall_sensitivity,events,familiar,rise,0.4,800995,-0.0013052608940766902
+recall_sensitivity,events,familiar,rise,0.4,804363,0.06918796073207838
+recall_sensitivity,events,familiar,rise,0.5,782149,0.04646336510619461
+recall_sensitivity,events,familiar,rise,0.5,788406,0.07663702983827243
+recall_sensitivity,events,familiar,rise,0.5,790322,0.09265611124794354
+recall_sensitivity,events,familiar,rise,0.5,800792,0.07130527458652461
+recall_sensitivity,events,familiar,rise,0.5,800995,0.015332886229267807
+recall_sensitivity,events,familiar,rise,0.5,804363,0.10026485803140216
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,782149,0.01747863286728832
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,788406,-0.06497547591297591
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,790322,0.016143702527631115
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,800792,0.0027123917748917794
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,800995,-0.03609184252566606
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,804363,0.0034846230158730174
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,782149,0.025424535344440797
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,788406,-0.03404720279720279
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,790322,0.02547811811204668
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,800792,0.01876127344877346
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,800995,-0.02805343145416674
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,804363,0.03202468487394956
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,782149,0.04093898039013585
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,788406,-0.006985722610722611
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,790322,0.043010932519861086
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,800792,0.025883780571280577
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,800995,-0.018378557716793007
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,804363,0.0569867530345471
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,782149,0.0546995774319829
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,788406,0.03019411144411145
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,790322,0.05745482196375053
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,800792,0.03744981869981872
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,800995,-0.011971480997216297
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,804363,0.07217772525676934
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,782149,0.0640704438340993
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,788406,0.052143516206016205
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,790322,0.08145859596752453
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,800792,0.053181251618751625
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,800995,-0.0014155438787791796
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,804363,0.09622286414565824
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,782149,0.08135376814867361
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,788406,0.08245174963924964
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,790322,0.1032582249100106
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,800792,0.07141530344655346
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,800995,0.015417449516714221
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,804363,0.13331947362278246
+recall_sensitivity,events,familiar_A,rise,0.0,782149,0.024563651218062962
+recall_sensitivity,events,familiar_A,rise,0.0,790322,0.011847527472527486
+recall_sensitivity,events,familiar_A,rise,0.0,800792,0.004510853729603741
+recall_sensitivity,events,familiar_A,rise,0.0,800995,-0.05753670859369389
+recall_sensitivity,events,familiar_A,rise,0.1,782149,0.029988998440285186
+recall_sensitivity,events,familiar_A,rise,0.1,790322,0.017529345654345663
+recall_sensitivity,events,familiar_A,rise,0.1,800792,0.018438072344322355
+recall_sensitivity,events,familiar_A,rise,0.1,800995,-0.04938534198644492
+recall_sensitivity,events,familiar_A,rise,0.2,782149,0.04478303253119428
+recall_sensitivity,events,familiar_A,rise,0.2,790322,0.03275370462870464
+recall_sensitivity,events,familiar_A,rise,0.2,800792,0.025649610805860812
+recall_sensitivity,events,familiar_A,rise,0.2,800995,-0.0444610995622025
+recall_sensitivity,events,familiar_A,rise,0.3,782149,0.05748742015745693
+recall_sensitivity,events,familiar_A,rise,0.3,790322,0.04324321511821512
+recall_sensitivity,events,familiar_A,rise,0.3,800792,0.03792561605061607
+recall_sensitivity,events,familiar_A,rise,0.3,800995,-0.04222895670505965
+recall_sensitivity,events,familiar_A,rise,0.4,782149,0.06658340230031407
+recall_sensitivity,events,familiar_A,rise,0.4,790322,0.05697947885447886
+recall_sensitivity,events,familiar_A,rise,0.4,800792,0.04924372502497504
+recall_sensitivity,events,familiar_A,rise,0.4,800995,-0.0355096343607373
+recall_sensitivity,events,familiar_A,rise,0.5,782149,0.09250838877217554
+recall_sensitivity,events,familiar_A,rise,0.5,790322,0.05697947885447886
+recall_sensitivity,events,familiar_A,rise,0.5,800792,0.0646404376873127
+recall_sensitivity,events,familiar_A,rise,0.5,800995,-0.03026487911598206
+recall_sensitivity,events,novel_B_first,rise,0.0,788406,-0.0024118738404452916
+recall_sensitivity,events,novel_B_first,rise,0.0,790322,-0.05151515151515152
+recall_sensitivity,events,novel_B_first,rise,0.0,800792,-0.0761837121212121
+recall_sensitivity,events,novel_B_first,rise,0.0,800995,0.025892857142857148
+recall_sensitivity,events,novel_B_first,rise,0.0,804363,0.037300459956709955
+recall_sensitivity,events,novel_B_first,rise,0.1,788406,0.022077922077922044
+recall_sensitivity,events,novel_B_first,rise,0.1,790322,0.012554112554112554
+recall_sensitivity,events,novel_B_first,rise,0.1,800792,-0.029845328282828265
+recall_sensitivity,events,novel_B_first,rise,0.1,800995,0.040649801587301596
+recall_sensitivity,events,novel_B_first,rise,0.1,804363,0.10442821067821065
+recall_sensitivity,events,novel_B_first,rise,0.2,788406,0.07517006802721087
+recall_sensitivity,events,novel_B_first,rise,0.2,790322,0.05618429189857761
+recall_sensitivity,events,novel_B_first,rise,0.2,800792,0.026830808080808094
+recall_sensitivity,events,novel_B_first,rise,0.2,800995,0.07636408730158731
+recall_sensitivity,events,novel_B_first,rise,0.2,804363,0.1732469787157287
+recall_sensitivity,events,novel_B_first,rise,0.3,788406,0.1446505875077304
+recall_sensitivity,events,novel_B_first,rise,0.3,790322,0.09981447124304269
+recall_sensitivity,events,novel_B_first,rise,0.3,800792,0.10243055555555561
+recall_sensitivity,events,novel_B_first,rise,0.3,800995,0.15796130952380952
+recall_sensitivity,events,novel_B_first,rise,0.3,804363,0.24107142857142858
+recall_sensitivity,events,novel_B_first,rise,0.4,788406,0.18382807668521955
+recall_sensitivity,events,novel_B_first,rise,0.4,790322,0.17096474953617813
+recall_sensitivity,events,novel_B_first,rise,0.4,800792,0.20014204545454548
+recall_sensitivity,events,novel_B_first,rise,0.4,800995,0.21560019841269842
+recall_sensitivity,events,novel_B_first,rise,0.4,804363,0.3362396284271284
+recall_sensitivity,events,novel_B_first,rise,0.5,788406,0.2141311069882499
+recall_sensitivity,events,novel_B_first,rise,0.5,790322,0.2169758812615955
+recall_sensitivity,events,novel_B_first,rise,0.5,800792,0.2640625000000001
+recall_sensitivity,events,novel_B_first,rise,0.5,800995,0.22254464285714284
+recall_sensitivity,events,novel_B_first,rise,0.5,804363,0.3835655663780664
+recall_sensitivity,events,novel_B_repeat,rise,0.0,782149,-0.016659666859730433
+recall_sensitivity,events,novel_B_repeat,rise,0.0,788406,-0.04626479545998913
+recall_sensitivity,events,novel_B_repeat,rise,0.0,790322,-0.008907138554211191
+recall_sensitivity,events,novel_B_repeat,rise,0.0,800792,0.0016796571484071373
+recall_sensitivity,events,novel_B_repeat,rise,0.0,800995,-0.0469940331927561
+recall_sensitivity,events,novel_B_repeat,rise,0.0,804363,-0.037177931341534284
+recall_sensitivity,events,novel_B_repeat,rise,0.1,782149,-0.011751958827022402
+recall_sensitivity,events,novel_B_repeat,rise,0.1,788406,-0.022613632148899346
+recall_sensitivity,events,novel_B_repeat,rise,0.1,790322,0.01143821383448484
+recall_sensitivity,events,novel_B_repeat,rise,0.1,800792,0.014809467153217156
+recall_sensitivity,events,novel_B_repeat,rise,0.1,800995,-0.033491757282391954
+recall_sensitivity,events,novel_B_repeat,rise,0.1,804363,-0.015765385894062373
+recall_sensitivity,events,novel_B_repeat,rise,0.2,782149,-0.002761527961591533
+recall_sensitivity,events,novel_B_repeat,rise,0.2,788406,0.001679759917641017
+recall_sensitivity,events,novel_B_repeat,rise,0.2,790322,0.02996195373980369
+recall_sensitivity,events,novel_B_repeat,rise,0.2,800792,0.027002309033559036
+recall_sensitivity,events,novel_B_repeat,rise,0.2,800995,-0.006800956360747378
+recall_sensitivity,events,novel_B_repeat,rise,0.2,804363,0.010772742712080938
+recall_sensitivity,events,novel_B_repeat,rise,0.3,782149,0.007895638945575378
+recall_sensitivity,events,novel_B_repeat,rise,0.3,788406,0.033221224877235105
+recall_sensitivity,events,novel_B_repeat,rise,0.3,790322,0.049605240181174494
+recall_sensitivity,events,novel_B_repeat,rise,0.3,800792,0.03745565776815777
+recall_sensitivity,events,novel_B_repeat,rise,0.3,800995,0.006529896813855791
+recall_sensitivity,events,novel_B_repeat,rise,0.3,804363,0.036617851783292944
+recall_sensitivity,events,novel_B_repeat,rise,0.4,782149,0.01280508135501778
+recall_sensitivity,events,novel_B_repeat,rise,0.4,788406,0.05402377693010265
+recall_sensitivity,events,novel_B_repeat,rise,0.4,790322,0.07320304885541505
+recall_sensitivity,events,novel_B_repeat,rise,0.4,800792,0.062223366910866905
+recall_sensitivity,events,novel_B_repeat,rise,0.4,800995,0.021497654750363717
+recall_sensitivity,events,novel_B_repeat,rise,0.4,804363,0.06918796073207838
+recall_sensitivity,events,novel_B_repeat,rise,0.5,782149,0.015766682662207324
+recall_sensitivity,events,novel_B_repeat,rise,0.5,788406,0.07663702983827243
+recall_sensitivity,events,novel_B_repeat,rise,0.5,790322,0.1045483220457651
+recall_sensitivity,events,novel_B_repeat,rise,0.5,800792,0.0757484991859992
+recall_sensitivity,events,novel_B_repeat,rise,0.5,800995,0.04573139645943438
+recall_sensitivity,events,novel_B_repeat,rise,0.5,804363,0.10026485803140216
+recall_shown,events,familiar,rise,0.0,782149,0.1493397052432186
+recall_shown,events,familiar,rise,0.0,788406,0.2809394901138406
+recall_shown,events,familiar,rise,0.0,790322,0.2728097731585887
+recall_shown,events,familiar,rise,0.0,800792,0.29198959027084026
+recall_shown,events,familiar,rise,0.0,800995,0.19735725655278674
+recall_shown,events,familiar,rise,0.0,804363,0.3630654459239018
+recall_shown,events,familiar without OPHYS_6,rise,0.0,782149,0.1346607980313337
+recall_shown,events,familiar without OPHYS_6,rise,0.0,788406,0.3216812701187701
+recall_shown,events,familiar without OPHYS_6,rise,0.0,790322,0.23701650532007676
+recall_shown,events,familiar without OPHYS_6,rise,0.0,800792,0.34235850954600955
+recall_shown,events,familiar without OPHYS_6,rise,0.0,800995,0.2111609319329907
+recall_shown,events,familiar without OPHYS_6,rise,0.0,804363,0.4061573587768441
+recall_shown,events,familiar_A,rise,0.0,782149,0.09356252254689754
+recall_shown,events,familiar_A,rise,0.0,790322,0.2730831668331668
+recall_shown,events,familiar_A,rise,0.0,800792,0.3649415688478188
+recall_shown,events,familiar_A,rise,0.0,800995,0.214547584768173
+recall_shown,events,novel_B_first,rise,0.0,788406,0.4217377860235002
+recall_shown,events,novel_B_first,rise,0.0,790322,0.4247990105132962
+recall_shown,events,novel_B_first,rise,0.0,800792,0.3921085858585859
+recall_shown,events,novel_B_first,rise,0.0,800995,0.3370039682539682
+recall_shown,events,novel_B_first,rise,0.0,804363,0.4855147456709955
+recall_shown,events,novel_B_repeat,rise,0.0,782149,0.18652449370743263
+recall_shown,events,novel_B_repeat,rise,0.0,788406,0.2809394901138406
+recall_shown,events,novel_B_repeat,rise,0.0,790322,0.2727186419337293
+recall_shown,events,novel_B_repeat,rise,0.0,800792,0.2433549378861879
+recall_shown,events,novel_B_repeat,rise,0.0,800995,0.18589703774252922
+recall_shown,events,novel_B_repeat,rise,0.0,804363,0.3630654459239018
+recall,events,familiar,late_minus_early,0.0,782149,0.036300436308024216
+recall,events,familiar,late_minus_early,0.0,788406,0.0517422909381366
+recall,events,familiar,late_minus_early,0.0,790322,0.01369138641225108
+recall,events,familiar,late_minus_early,0.0,800792,0.03867479742479742
+recall,events,familiar,late_minus_early,0.0,800995,0.008749933864581692
+recall,events,familiar,late_minus_early,0.0,804363,0.07261105758348406
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,782149,0.01789154655970132
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,788406,0.08766794548044549
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,790322,-0.006192484763913321
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,800792,0.05933187183187184
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,800995,0.011247486400672671
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,804363,0.10969377334267041
+recall,events,familiar_A,late_minus_early,0.0,782149,0.026457243566618563
+recall,events,familiar_A,late_minus_early,0.0,790322,0.0046231546231546294
+recall,events,familiar_A,late_minus_early,0.0,800792,0.09180021367521368
+recall,events,familiar_A,late_minus_early,0.0,800995,-0.0051721205673411486
+recall,events,novel_B_first,late_minus_early,0.0,788406,0.01607915893630181
+recall,events,novel_B_first,late_minus_early,0.0,790322,0.06042053184910328
+recall,events,novel_B_first,late_minus_early,0.0,800792,0.029982112794612784
+recall,events,novel_B_first,late_minus_early,0.0,800995,0.011714616402116407
+recall,events,novel_B_first,late_minus_early,0.0,804363,0.029499984968734974
+recall,events,novel_B_repeat,late_minus_early,0.0,782149,0.042862564802294646
+recall,events,novel_B_repeat,late_minus_early,0.0,788406,0.0517422909381366
+recall,events,novel_B_repeat,late_minus_early,0.0,790322,0.016714130341949896
+recall,events,novel_B_repeat,late_minus_early,0.0,800792,0.0032578532578532624
+recall,events,novel_B_repeat,late_minus_early,0.0,800995,0.018031303485863587
+recall,events,novel_B_repeat,late_minus_early,0.0,804363,0.07261105758348406
+recall_shown,events,familiar,late_minus_early,0.0,782149,-0.1648236736138245
+recall_shown,events,familiar,late_minus_early,0.0,788406,-0.2682355104334215
+recall_shown,events,familiar,late_minus_early,0.0,790322,-0.2801539206927966
+recall_shown,events,familiar,late_minus_early,0.0,800792,-0.24624655437155435
+recall_shown,events,familiar,late_minus_early,0.0,800995,-0.1964577304360586
+recall_shown,events,familiar,late_minus_early,0.0,804363,-0.3560836228268826
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,782149,-0.15561481852842143
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,788406,-0.2833433927183927
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,790322,-0.2568412820644964
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,800792,-0.2761676498655666
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,800995,-0.20621071353301743
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,804363,-0.425457613600996
+recall_shown,events,familiar_A,late_minus_early,0.0,782149,-0.10913470975511416
+recall_shown,events,familiar_A,late_minus_early,0.0,790322,-0.27875215062715064
+recall_shown,events,familiar_A,late_minus_early,0.0,800792,-0.28492050484237985
+recall_shown,events,familiar_A,late_minus_early,0.0,800995,-0.19488117070837657
+recall_shown,events,novel_B_first,late_minus_early,0.0,788406,-0.28909503195217473
+recall_shown,events,novel_B_first,late_minus_early,0.0,790322,-0.4112760255617398
+recall_shown,events,novel_B_first,late_minus_early,0.0,800792,-0.46888678451178456
+recall_shown,events,novel_B_first,late_minus_early,0.0,800995,-0.36526124338624333
+recall_shown,events,novel_B_first,late_minus_early,0.0,804363,-0.4116447210197209
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,782149,-0.20194964951963143
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,788406,-0.2682355104334215
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,790322,-0.28062117738134523
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,800792,-0.2204639207243374
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,800995,-0.1975087702545133
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,804363,-0.3560836228268826
+settling,dff,novel,last - first bin,0.0,788406,0.0906715081850035
+settling,dff,novel,last - first bin,0.0,790322,0.1287573110153276
+settling,dff,novel,last - first bin,0.0,800792,0.1040221508192137
+settling,dff,novel,last - first bin,0.0,800995,0.1398521169165806
+settling,dff,novel,last - first bin,0.0,804363,0.025372193388447234
+settling,dff,control,last - first bin,0.0,782149,-0.016912612231686663
+settling,dff,control,last - first bin,0.0,788406,0.0575152586171217
+settling,dff,control,last - first bin,0.0,790322,0.04025637052951711
+settling,dff,control,last - first bin,0.0,800792,0.002295104495457001
+settling,dff,control,last - first bin,0.0,800995,-0.014750382716181926
+settling,dff,control,last - first bin,0.0,804363,-0.0015936438545702813
+settling,dff,novel - control,last - first bin,0.0,788406,0.033156249567881796
+settling,dff,novel - control,last - first bin,0.0,790322,0.0885009404858105
+settling,dff,novel - control,last - first bin,0.0,800792,0.1017270463237567
+settling,dff,novel - control,last - first bin,0.0,800995,0.1546024996327625
+settling,dff,novel - control,last - first bin,0.0,804363,0.026965837243017515
+settling,events,novel,last - first bin,0.0,788406,0.19335417270712382
+settling,events,novel,last - first bin,0.0,790322,0.21309164765722743
+settling,events,novel,last - first bin,0.0,800792,0.21909440624930115
+settling,events,novel,last - first bin,0.0,800995,0.16209732926406925
+settling,events,novel,last - first bin,0.0,804363,0.14441399957225032
+settling,events,control,last - first bin,0.0,782149,-0.024802490425022583
+settling,events,control,last - first bin,0.0,788406,0.05438667016853588
+settling,events,control,last - first bin,0.0,790322,-0.10244379892769861
+settling,events,control,last - first bin,0.0,800792,-0.059969374969200684
+settling,events,control,last - first bin,0.0,800995,-0.00040850786466389843
+settling,events,control,last - first bin,0.0,804363,0.03688954131138106
+settling,events,novel - control,last - first bin,0.0,788406,0.13896750253858794
+settling,events,novel - control,last - first bin,0.0,790322,0.31553544658492605
+settling,events,novel - control,last - first bin,0.0,800792,0.27906378121850184
+settling,events,novel - control,last - first bin,0.0,800995,0.16250583712873315
+settling,events,novel - control,last - first bin,0.0,804363,0.10752445826086926

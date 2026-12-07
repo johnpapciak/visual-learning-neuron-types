@@ -1,0 +1,293 @@
+signal,test,stage,measure,subclass,n_mice,mean,n_pos,p
+events,level,familiar_A,change_vs_shown,Vip,5,0.0024756998202948113,5,0.018701742553332783
+events,level,familiar_A,change_vs_shown,Sst,5,0.013398065665810446,5,0.03630594301794808
+events,level,familiar_A,change_vs_shown,Pvalb,5,0.003540769428192993,5,0.030570930338931997
+events,level,familiar_A,change_vs_shown,Lamp5,5,0.003677088091547229,5,0.018390694122171716
+events,Vip - Sst,familiar_A,change_vs_shown,Vip - Sst,5,-0.010922365845515633,0,0.07536485292525391
+events,level,imagesA_early,change_vs_shown,Vip,6,0.0042426080840338295,6,0.0030223857259553313
+events,level,imagesA_early,change_vs_shown,Sst,6,0.008697322995441464,6,0.0031404891199988496
+events,level,imagesA_early,change_vs_shown,Pvalb,6,0.00591425513155635,6,0.019705007666875766
+events,level,imagesA_early,change_vs_shown,Lamp5,6,0.005653139418440854,6,0.0003640617293965772
+events,Vip - Sst,imagesA_early,change_vs_shown,Vip - Sst,6,-0.0044547149114076345,0,0.014064868809840382
+events,level,imagesA_late,change_vs_shown,Vip,6,0.002212247788976871,6,0.0023355891245783267
+events,level,imagesA_late,change_vs_shown,Sst,6,0.01080599709493793,6,0.0032809244508536536
+events,level,imagesA_late,change_vs_shown,Pvalb,6,0.002836990989485985,6,0.008561211369902655
+events,level,imagesA_late,change_vs_shown,Lamp5,6,0.0034893739493052343,6,0.0008668252153631437
+events,Vip - Sst,imagesA_late,change_vs_shown,Vip - Sst,6,-0.00859374930596106,0,0.009652889458760795
+events,level,novel_B_first,change_vs_shown,Vip,5,0.004069271713608808,5,0.011352569298858693
+events,level,novel_B_first,change_vs_shown,Sst,5,0.004903441615065798,5,0.026986281076850853
+events,level,novel_B_first,change_vs_shown,Pvalb,5,0.003964995328040266,5,0.021237838622086832
+events,level,novel_B_first,change_vs_shown,Lamp5,5,0.006211765720225404,5,0.0030719887743754105
+events,Vip - Sst,novel_B_first,change_vs_shown,Vip - Sst,5,-0.0008341699014569909,1,0.3090322400074399
+events,level,novel_B_repeat,change_vs_shown,Vip,6,0.0014238628828179714,6,0.011695535971968294
+events,level,novel_B_repeat,change_vs_shown,Sst,6,0.006261799726724345,6,0.0017724568000869907
+events,level,novel_B_repeat,change_vs_shown,Pvalb,6,0.0024509322574284126,6,0.02610321347454719
+events,level,novel_B_repeat,change_vs_shown,Lamp5,6,0.003716147246833853,6,1.6695351537737493e-05
+events,Vip - Sst,novel_B_repeat,change_vs_shown,Vip - Sst,6,-0.004837936843906374,0,0.005690228186975586
+events,level,familiar_A,image_resp,Vip,5,-0.0014793792618122707,0,0.03374754236576943
+events,level,familiar_A,image_resp,Sst,5,0.01793505906645992,5,0.008456721684969033
+events,level,familiar_A,image_resp,Pvalb,5,0.0031923467619754875,5,0.0005249214727151493
+events,level,familiar_A,image_resp,Lamp5,5,0.0011111414866875515,5,0.022340541534303662
+events,Vip - Sst,familiar_A,image_resp,Vip - Sst,5,-0.019414438328272193,0,0.007855120963253843
+events,level,imagesA_early,image_resp,Vip,6,0.0003519899130655887,4,0.5402744993108428
+events,level,imagesA_early,image_resp,Sst,6,0.015720103310702935,6,7.078839629848722e-05
+events,level,imagesA_early,image_resp,Pvalb,6,0.006306267631168626,6,0.0008363024671089712
+events,level,imagesA_early,image_resp,Lamp5,6,0.0037687022783959266,6,0.004738751219752175
+events,Vip - Sst,imagesA_early,image_resp,Vip - Sst,6,-0.015368113397637344,0,7.792691857966439e-05
+events,level,imagesA_late,image_resp,Vip,6,-0.0009318393446461961,2,0.10094620652769347
+events,level,imagesA_late,image_resp,Sst,6,0.018596047789462024,6,0.000423124374854889
+events,level,imagesA_late,image_resp,Pvalb,6,0.004229223934033461,6,0.00011620241022100609
+events,level,imagesA_late,image_resp,Lamp5,6,0.002214302575545529,6,0.008484119736966384
+events,Vip - Sst,imagesA_late,image_resp,Vip - Sst,6,-0.01952788713410822,0,0.00024742967643494687
+events,level,novel_B_first,image_resp,Vip,5,0.00420055581577729,5,0.007794420972238791
+events,level,novel_B_first,image_resp,Sst,5,0.01599122317308254,5,0.002060215963397009
+events,level,novel_B_first,image_resp,Pvalb,5,0.00811664975116861,5,0.0004344161196268228
+events,level,novel_B_first,image_resp,Lamp5,5,0.00639927719811748,5,0.0006058779606888418
+events,Vip - Sst,novel_B_first,image_resp,Vip - Sst,5,-0.011790667357305249,0,0.006795797881426383
+events,level,novel_B_repeat,image_resp,Vip,6,-0.0003352501907617296,1,0.22504877484557076
+events,level,novel_B_repeat,image_resp,Sst,6,0.017977237599482828,6,0.000982545648590745
+events,level,novel_B_repeat,image_resp,Pvalb,6,0.004907859324622991,6,0.00016257920518731992
+events,level,novel_B_repeat,image_resp,Lamp5,6,0.002928553672301097,6,0.0029073316027524755
+events,Vip - Sst,novel_B_repeat,image_resp,Vip - Sst,6,-0.018312487790244556,0,0.000978409393381515
+events,level,familiar_A,ramp,Vip,5,0.004522247528635994,5,0.0015597184801447433
+events,level,familiar_A,ramp,Sst,5,1.0548953273831728e-05,3,0.9772836468573907
+events,level,familiar_A,ramp,Pvalb,5,0.002161959235425489,5,0.0023648066327380973
+events,level,familiar_A,ramp,Lamp5,5,0.0026636145226928663,5,0.004829509714883833
+events,Vip - Sst,familiar_A,ramp,Vip - Sst,5,0.004511698575362163,5,0.004791753810904738
+events,level,imagesA_early,ramp,Vip,6,0.001196443447745549,5,0.07705427329497454
+events,level,imagesA_early,ramp,Sst,6,0.0006402455722121671,5,0.42641242819373004
+events,level,imagesA_early,ramp,Pvalb,6,0.0021584079443989963,6,0.007285191011382538
+events,level,imagesA_early,ramp,Lamp5,6,0.0019044077399112843,6,0.001954094165976595
+events,Vip - Sst,imagesA_early,ramp,Vip - Sst,6,0.0005561978755333818,4,0.52617356984412
+events,level,imagesA_late,ramp,Vip,6,0.002878635540907945,6,0.0028076935262943523
+events,level,imagesA_late,ramp,Sst,6,0.0005149301654462916,3,0.4530697783382191
+events,level,imagesA_late,ramp,Pvalb,6,0.0023848178322752977,6,0.00022014742196112201
+events,level,imagesA_late,ramp,Lamp5,6,0.002223084683912764,6,0.0006048346302697091
+events,Vip - Sst,imagesA_late,ramp,Vip - Sst,6,0.0023637053754616533,5,0.07248896138954725
+events,level,novel_B_first,ramp,Vip,5,0.0007560865937648527,4,0.08567400451128147
+events,level,novel_B_first,ramp,Sst,5,-0.00020872222828794486,3,0.6251499295759005
+events,level,novel_B_first,ramp,Pvalb,5,0.0015202539499823168,4,0.042728920727032445
+events,level,novel_B_first,ramp,Lamp5,5,0.0015800741384415524,4,0.034189994695457374
+events,Vip - Sst,novel_B_first,ramp,Vip - Sst,5,0.0009648088220527977,3,0.18249386667059805
+events,level,novel_B_repeat,ramp,Vip,6,0.0036278677709046313,6,0.005265083715969254
+events,level,novel_B_repeat,ramp,Sst,6,-0.00013888766280180433,3,0.7760613321833227
+events,level,novel_B_repeat,ramp,Pvalb,6,0.002309056380057986,6,0.0003228133788060102
+events,level,novel_B_repeat,ramp,Lamp5,6,0.0029773036299129032,6,6.629396994374454e-05
+events,Vip - Sst,novel_B_repeat,ramp,Vip - Sst,6,0.0037667554337064355,5,0.025502368284273
+events,level,familiar_A,skip_excess,Vip,5,0.012305294910093393,5,9.067710368311747e-05
+events,level,familiar_A,skip_excess,Sst,5,2.664962638031399e-05,2,0.9483875858917963
+events,level,familiar_A,skip_excess,Pvalb,5,0.005840775438087189,5,0.002531232687981341
+events,level,familiar_A,skip_excess,Lamp5,5,0.008320380580400213,5,0.0004618244455802888
+events,Vip - Sst,familiar_A,skip_excess,Vip - Sst,5,0.012278645283713079,5,0.0003047380186916855
+events,level,novel_B_first,skip_excess,Vip,5,0.006188085258768331,5,0.0012993528601989777
+events,level,novel_B_first,skip_excess,Sst,5,0.000628678435663234,3,0.6753644080218935
+events,level,novel_B_first,skip_excess,Pvalb,5,0.00274160389631741,5,0.04891885632552079
+events,level,novel_B_first,skip_excess,Lamp5,5,0.006403417631618025,5,0.0013551028393902348
+events,Vip - Sst,novel_B_first,skip_excess,Vip - Sst,5,0.0055594068231050965,5,0.02357162274469689
+events,level,novel_B_repeat,skip_excess,Vip,6,0.010626788554197894,6,0.000195315844736264
+events,level,novel_B_repeat,skip_excess,Sst,6,1.3999630931793717e-06,4,0.9976923719132873
+events,level,novel_B_repeat,skip_excess,Pvalb,6,0.004678362312360616,6,0.0022646569003003264
+events,level,novel_B_repeat,skip_excess,Lamp5,6,0.008188252296036402,6,0.0001433229667380668
+events,Vip - Sst,novel_B_repeat,skip_excess,Vip - Sst,6,0.010625388591104715,6,0.000402249653013963
+events,contrast,imagesA_early -> imagesA_late,ramp,Vip,6,0.0016821920931623959,6,0.007442066994360179
+events,contrast,imagesA_early -> imagesA_late,ramp,Sst,6,-0.00012531540676587543,3,0.8380477322284094
+events,contrast,imagesA_early -> imagesA_late,ramp,Pvalb,6,0.00022640988787630135,3,0.46248124954982406
+events,contrast,imagesA_early -> imagesA_late,ramp,Lamp5,6,0.0003186769440014795,5,0.07318362002991552
+events,contrast,imagesA_early -> imagesA_late,image_resp,Vip,6,-0.0012838292577117846,0,0.046495792376467567
+events,contrast,imagesA_early -> imagesA_late,image_resp,Sst,6,0.0028759444787590867,4,0.20570652259804187
+events,contrast,imagesA_early -> imagesA_late,image_resp,Pvalb,6,-0.0020770436971351653,0,0.02191160923502485
+events,contrast,imagesA_early -> imagesA_late,image_resp,Lamp5,6,-0.0015543997028503983,0,0.03532827548084952
+events,contrast,imagesA_early -> imagesA_late,change_vs_shown,Vip,6,-0.002030360295056959,2,0.091599533262829
+events,contrast,imagesA_early -> imagesA_late,change_vs_shown,Sst,6,0.0021086740994964675,4,0.3098117708812356
+events,contrast,imagesA_early -> imagesA_late,change_vs_shown,Pvalb,6,-0.003077264142070365,1,0.06442851686388143
+events,contrast,imagesA_early -> imagesA_late,change_vs_shown,Lamp5,6,-0.0021637654691356186,0,0.0017885698888580688
+events,contrast,imagesA_late -> novel_B_first,ramp,Vip,5,-0.0022808384005048575,0,0.010563999331300727
+events,contrast,imagesA_late -> novel_B_first,ramp,Sst,5,-0.0009599461318543263,1,0.07956530721491833
+events,contrast,imagesA_late -> novel_B_first,ramp,Pvalb,5,-0.0009717439395996603,1,0.10416680294456312
+events,contrast,imagesA_late -> novel_B_first,ramp,Lamp5,5,-0.0009056472077707961,1,0.14193084371364784
+events,contrast,imagesA_late -> novel_B_first,image_resp,Vip,5,0.005458758509092527,5,0.006225817405923219
+events,contrast,imagesA_late -> novel_B_first,image_resp,Sst,5,-0.000737303683803579,3,0.7149213049260317
+events,contrast,imagesA_late -> novel_B_first,image_resp,Pvalb,5,0.004026139699839235,5,0.018749758648719087
+events,contrast,imagesA_late -> novel_B_first,image_resp,Lamp5,5,0.004329425786470377,5,0.008283502333881488
+events,contrast,imagesA_late -> novel_B_first,change_vs_shown,Vip,5,0.0016666371604703973,4,0.2642494129511211
+events,contrast,imagesA_late -> novel_B_first,change_vs_shown,Sst,5,-0.0043492273886028745,1,0.18072020264663508
+events,contrast,imagesA_late -> novel_B_first,change_vs_shown,Pvalb,5,0.0015628377018829243,4,0.34172086699253734
+events,contrast,imagesA_late -> novel_B_first,change_vs_shown,Lamp5,5,0.002800915012223322,4,0.05215888794573641
+events,contrast,familiar_A -> novel_B_first,ramp,Vip,4,-0.003595246846509502,0,0.011110710451497103
+events,contrast,familiar_A -> novel_B_first,ramp,Sst,4,-0.0004679256431303462,1,0.12498108723580131
+events,contrast,familiar_A -> novel_B_first,ramp,Pvalb,4,-0.0010783988281002693,1,0.1513301455806226
+events,contrast,familiar_A -> novel_B_first,ramp,Lamp5,4,-0.0016416509305067313,0,0.07400374701723378
+events,contrast,familiar_A -> novel_B_first,image_resp,Vip,4,0.005185575809817442,4,0.005220568354578205
+events,contrast,familiar_A -> novel_B_first,image_resp,Sst,4,-0.0007965289061017786,1,0.8214466252374821
+events,contrast,familiar_A -> novel_B_first,image_resp,Pvalb,4,0.005080785961900436,4,0.007921354370013924
+events,contrast,familiar_A -> novel_B_first,image_resp,Lamp5,4,0.005041257035534527,4,0.0036947257895429447
+events,contrast,familiar_A -> novel_B_first,change_vs_shown,Vip,4,0.0011675185550776876,3,0.566569671913437
+events,contrast,familiar_A -> novel_B_first,change_vs_shown,Sst,4,-0.00515434216851405,1,0.2087203898435496
+events,contrast,familiar_A -> novel_B_first,change_vs_shown,Pvalb,4,0.0013251566108397875,3,0.5809409950037978
+events,contrast,familiar_A -> novel_B_first,change_vs_shown,Lamp5,4,0.0021399330475221526,4,0.10622075941870737
+events,contrast,familiar_A -> novel_B_first,skip_excess,Vip,4,-0.005555338609257889,0,0.02830007184676471
+events,contrast,familiar_A -> novel_B_first,skip_excess,Sst,4,0.0006890667292596955,3,0.6986703589175224
+events,contrast,familiar_A -> novel_B_first,skip_excess,Pvalb,4,-0.0022481826320627503,1,0.20108505441793403
+events,contrast,familiar_A -> novel_B_first,skip_excess,Lamp5,4,-0.002371068180134674,0,0.07526513723598287
+events,contrast,novel_B_first -> novel_B_repeat,ramp,Vip,5,0.0024054608134703916,5,0.010081431373856165
+events,contrast,novel_B_first -> novel_B_repeat,ramp,Sst,5,0.0004488438678389176,3,0.2741194587498557
+events,contrast,novel_B_first -> novel_B_repeat,ramp,Pvalb,5,0.0007139950914942726,4,0.12383201269103959
+events,contrast,novel_B_first -> novel_B_repeat,ramp,Lamp5,5,0.0015113902245601323,5,0.01036736570482359
+events,contrast,novel_B_first -> novel_B_repeat,image_resp,Vip,5,-0.004451310414982376,0,0.00933603655085881
+events,contrast,novel_B_first -> novel_B_repeat,image_resp,Sst,5,-0.0002845476668028587,3,0.8408365373444346
+events,contrast,novel_B_first -> novel_B_repeat,image_resp,Pvalb,5,-0.0032133321409830683,0,0.0070860588605043155
+events,contrast,novel_B_first -> novel_B_repeat,image_resp,Lamp5,5,-0.003423454543348649,0,0.006821581482879236
+events,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Vip,5,-0.0026982744843879287,1,0.09632174759951337
+events,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Sst,5,0.0005928217067822874,3,0.5672406041605151
+events,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Pvalb,5,-0.002235400494550446,1,0.13123289281843345
+events,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Lamp5,5,-0.0026688103431682006,1,0.06983362633788012
+events,contrast,novel_B_first -> novel_B_repeat,skip_excess,Vip,5,0.0035569261009274064,5,0.029289344893379737
+events,contrast,novel_B_first -> novel_B_repeat,skip_excess,Sst,5,-0.0002860756160299021,2,0.8300769994232078
+events,contrast,novel_B_first -> novel_B_repeat,skip_excess,Pvalb,5,0.0012140347530567343,4,0.09126258800468466
+events,contrast,novel_B_first -> novel_B_repeat,skip_excess,Lamp5,5,0.002018730497798083,5,0.03083131345070508
+dff,level,familiar_A,change_vs_shown,Vip,5,0.029730425329107295,5,0.003933335564909294
+dff,level,familiar_A,change_vs_shown,Sst,5,0.04692183152052819,5,0.028147229222720473
+dff,level,familiar_A,change_vs_shown,Pvalb,5,0.03537268681991586,5,0.02373407446703158
+dff,level,familiar_A,change_vs_shown,Lamp5,5,0.03796464949941501,5,0.00011243506830557881
+dff,Vip - Sst,familiar_A,change_vs_shown,Vip - Sst,5,-0.01719140619142089,1,0.2362951699644945
+dff,level,imagesA_early,change_vs_shown,Vip,6,0.03476903843007845,6,0.0036272882921781604
+dff,level,imagesA_early,change_vs_shown,Sst,6,0.037283761753390134,6,0.009542117223456548
+dff,level,imagesA_early,change_vs_shown,Pvalb,6,0.04944616448682653,6,0.01923053235743992
+dff,level,imagesA_early,change_vs_shown,Lamp5,6,0.04359109272104766,6,0.002406670510489416
+dff,Vip - Sst,imagesA_early,change_vs_shown,Vip - Sst,6,-0.002514723323311686,2,0.4130511573552701
+dff,level,imagesA_late,change_vs_shown,Vip,6,0.024409970066682427,6,0.008476974365804324
+dff,level,imagesA_late,change_vs_shown,Sst,6,0.042328609759112575,6,0.005745395897238076
+dff,level,imagesA_late,change_vs_shown,Pvalb,6,0.03100404332353575,6,0.027705210671712433
+dff,level,imagesA_late,change_vs_shown,Lamp5,6,0.03282191184299927,6,0.003569597654223139
+dff,Vip - Sst,imagesA_late,change_vs_shown,Vip - Sst,6,-0.017918639692430155,0,0.03505545663599226
+dff,level,novel_B_first,change_vs_shown,Vip,5,0.027766579924027222,5,0.012622016173137239
+dff,level,novel_B_first,change_vs_shown,Sst,5,0.012672382068922244,3,0.4012420851401089
+dff,level,novel_B_first,change_vs_shown,Pvalb,5,0.029960317633956325,5,0.028585661415508515
+dff,level,novel_B_first,change_vs_shown,Lamp5,5,0.03925316284718343,5,0.01539360243083134
+dff,Vip - Sst,novel_B_first,change_vs_shown,Vip - Sst,5,0.015094197855104977,4,0.23487887275145833
+dff,level,novel_B_repeat,change_vs_shown,Vip,6,0.022799796897908,6,0.004678633619584988
+dff,level,novel_B_repeat,change_vs_shown,Sst,6,0.02721316982087647,6,0.0013497438191987115
+dff,level,novel_B_repeat,change_vs_shown,Pvalb,6,0.03139634607908543,6,0.01128815690452641
+dff,level,novel_B_repeat,change_vs_shown,Lamp5,6,0.03492117870594664,6,0.00013397888430094414
+dff,Vip - Sst,novel_B_repeat,change_vs_shown,Vip - Sst,6,-0.004413372922968473,3,0.42529985176408963
+dff,level,familiar_A,image_resp,Vip,5,0.01968310787383528,5,0.00036802284111631394
+dff,level,familiar_A,image_resp,Sst,5,0.04119330377683302,5,0.002015111253441338
+dff,level,familiar_A,image_resp,Pvalb,5,0.026366165701170806,5,2.3755529385921932e-05
+dff,level,familiar_A,image_resp,Lamp5,5,0.01759201415190592,5,0.0020562527194723517
+dff,Vip - Sst,familiar_A,image_resp,Vip - Sst,5,-0.021510195902997742,0,0.01647425079873905
+dff,level,imagesA_early,image_resp,Vip,6,0.011336594523681458,6,0.0024577604920214386
+dff,level,imagesA_early,image_resp,Sst,6,0.03307989931749164,6,0.0006435229568603132
+dff,level,imagesA_early,image_resp,Pvalb,6,0.03284657510617078,6,0.0009229564537223386
+dff,level,imagesA_early,image_resp,Lamp5,6,0.01792472772629417,6,0.001302611380654773
+dff,Vip - Sst,imagesA_early,image_resp,Vip - Sst,6,-0.021743304793810186,0,0.0005294010025280384
+dff,level,imagesA_late,image_resp,Vip,6,0.017658546758275325,6,8.822301100188383e-06
+dff,level,imagesA_late,image_resp,Sst,6,0.03947867311624961,6,0.00032841046538186527
+dff,level,imagesA_late,image_resp,Pvalb,6,0.032858599466783656,6,0.0002458946053385205
+dff,level,imagesA_late,image_resp,Lamp5,6,0.018983287361480073,6,0.00011457936944971036
+dff,Vip - Sst,imagesA_late,image_resp,Vip - Sst,6,-0.021820126357974284,0,0.00458234019772597
+dff,level,novel_B_first,image_resp,Vip,5,0.020834252693339668,5,0.00049647620812075
+dff,level,novel_B_first,image_resp,Sst,5,0.03502868668513352,5,0.00028845636734095516
+dff,level,novel_B_first,image_resp,Pvalb,5,0.044925603818592216,5,0.0002825667068856973
+dff,level,novel_B_first,image_resp,Lamp5,5,0.027926674834311976,5,0.00051053366816044
+dff,Vip - Sst,novel_B_first,image_resp,Vip - Sst,5,-0.014194433991793858,0,0.01724725415578955
+dff,level,novel_B_repeat,image_resp,Vip,6,0.018441880887887868,6,0.00033002884092650275
+dff,level,novel_B_repeat,image_resp,Sst,6,0.03597202349321232,6,0.0003226676481631015
+dff,level,novel_B_repeat,image_resp,Pvalb,6,0.034225998841113256,6,1.8010412931329557e-05
+dff,level,novel_B_repeat,image_resp,Lamp5,6,0.02219928748755258,6,5.7835561504199966e-05
+dff,Vip - Sst,novel_B_repeat,image_resp,Vip - Sst,6,-0.01753014260532445,1,0.03247667321902772
+dff,level,familiar_A,ramp,Vip,5,0.022712474654523078,5,0.0022334998550319414
+dff,level,familiar_A,ramp,Sst,5,-0.07389526573914795,0,0.01412846161250129
+dff,level,familiar_A,ramp,Pvalb,5,-0.007330109578371297,2,0.11635295983877031
+dff,level,familiar_A,ramp,Lamp5,5,0.0018012834224084419,3,0.4808177568478026
+dff,Vip - Sst,familiar_A,ramp,Vip - Sst,5,0.09660774039367102,5,0.009571556051111532
+dff,level,imagesA_early,ramp,Vip,6,-0.0009912699944854982,2,0.7613616674851572
+dff,level,imagesA_early,ramp,Sst,6,-0.06872568256790478,0,0.0004672612946697852
+dff,level,imagesA_early,ramp,Pvalb,6,-0.02444971230669836,0,0.009158057747729927
+dff,level,imagesA_early,ramp,Lamp5,6,-0.015084980384364031,0,0.005041597096097534
+dff,Vip - Sst,imagesA_early,ramp,Vip - Sst,6,0.06773441257341926,6,0.0004237211800400144
+dff,level,imagesA_late,ramp,Vip,6,0.014220455997649345,6,0.0017412382201032175
+dff,level,imagesA_late,ramp,Sst,6,-0.07957219817312518,0,0.0023208820540885347
+dff,level,imagesA_late,ramp,Pvalb,6,-0.014548167364850602,0,0.008808951581340738
+dff,level,imagesA_late,ramp,Lamp5,6,-0.004801621559485752,1,0.09458159895636627
+dff,Vip - Sst,imagesA_late,ramp,Vip - Sst,6,0.09379265417077454,6,0.0010111091272829785
+dff,level,novel_B_first,ramp,Vip,5,-0.01953888003178595,0,0.0042951766266575665
+dff,level,novel_B_first,ramp,Sst,5,-0.06799526296987045,0,0.0020209290273919696
+dff,level,novel_B_first,ramp,Pvalb,5,-0.039354426621755735,0,0.0022170568034903973
+dff,level,novel_B_first,ramp,Lamp5,5,-0.032919683995411696,0,0.0003495252218383872
+dff,Vip - Sst,novel_B_first,ramp,Vip - Sst,5,0.0484563829380845,5,0.005751199670989739
+dff,level,novel_B_repeat,ramp,Vip,6,0.011569491398127331,5,0.021606164214994186
+dff,level,novel_B_repeat,ramp,Sst,6,-0.07648473667570334,0,0.00104469071005194
+dff,level,novel_B_repeat,ramp,Pvalb,6,-0.015334692399474971,1,0.00742578768902294
+dff,level,novel_B_repeat,ramp,Lamp5,6,-0.006657845255474117,0,0.05019308539959695
+dff,Vip - Sst,novel_B_repeat,ramp,Vip - Sst,6,0.08805422807383066,6,0.001162465989687169
+dff,level,familiar_A,skip_excess,Vip,5,0.10311852976643825,5,0.004742084498844806
+dff,level,familiar_A,skip_excess,Sst,5,-0.10876086100891806,0,0.005870324796316281
+dff,level,familiar_A,skip_excess,Pvalb,5,0.02096171712501067,4,0.023041222960013753
+dff,level,familiar_A,skip_excess,Lamp5,5,0.05772613527658179,5,0.002579324429060272
+dff,Vip - Sst,familiar_A,skip_excess,Vip - Sst,5,0.2118793907753563,5,0.001797642067194498
+dff,level,novel_B_first,skip_excess,Vip,5,-0.003856862539555872,2,0.5785831740923641
+dff,level,novel_B_first,skip_excess,Sst,5,-0.100148281352024,0,0.0020847041550229833
+dff,level,novel_B_first,skip_excess,Pvalb,5,-0.04934151617086978,0,0.021870338033857427
+dff,level,novel_B_first,skip_excess,Lamp5,5,-0.01452950309804955,1,0.026990962587803036
+dff,Vip - Sst,novel_B_first,skip_excess,Vip - Sst,5,0.09629141881246812,5,0.00029355794730549263
+dff,level,novel_B_repeat,skip_excess,Vip,6,0.09445757024526956,6,7.304505456751201e-05
+dff,level,novel_B_repeat,skip_excess,Sst,6,-0.12006196738854034,0,0.0008468850421446806
+dff,level,novel_B_repeat,skip_excess,Pvalb,6,0.0024085375645018212,3,0.741681972107211
+dff,level,novel_B_repeat,skip_excess,Lamp5,6,0.04471275297424266,6,0.00011080732940025864
+dff,Vip - Sst,novel_B_repeat,skip_excess,Vip - Sst,6,0.2145195376338099,6,0.00030439347258088623
+dff,contrast,imagesA_early -> imagesA_late,ramp,Vip,6,0.015211725992134844,6,0.0013262931791603182
+dff,contrast,imagesA_early -> imagesA_late,ramp,Sst,6,-0.010846515605220411,1,0.24597169828205848
+dff,contrast,imagesA_early -> imagesA_late,ramp,Pvalb,6,0.00990154494184776,6,0.012125206844797006
+dff,contrast,imagesA_early -> imagesA_late,ramp,Lamp5,6,0.010283358824878281,6,0.005714824869961573
+dff,contrast,imagesA_early -> imagesA_late,image_resp,Vip,6,0.006321952234593868,5,0.022223197746377363
+dff,contrast,imagesA_early -> imagesA_late,image_resp,Sst,6,0.00639877379875797,5,0.07107570574577592
+dff,contrast,imagesA_early -> imagesA_late,image_resp,Pvalb,6,1.2024360612869952e-05,3,0.9967082343342095
+dff,contrast,imagesA_early -> imagesA_late,image_resp,Lamp5,6,0.0010585596351859012,3,0.49559196697582153
+dff,contrast,imagesA_early -> imagesA_late,change_vs_shown,Vip,6,-0.010359068363396026,0,0.003919252047713075
+dff,contrast,imagesA_early -> imagesA_late,change_vs_shown,Sst,6,0.005044848005722443,4,0.4573370563609663
+dff,contrast,imagesA_early -> imagesA_late,change_vs_shown,Pvalb,6,-0.018442121163290793,0,0.01494526334846985
+dff,contrast,imagesA_early -> imagesA_late,change_vs_shown,Lamp5,6,-0.010769180878048387,0,0.004423319285358822
+dff,contrast,imagesA_late -> novel_B_first,ramp,Vip,5,-0.03413769833274376,0,0.0015341775012698042
+dff,contrast,imagesA_late -> novel_B_first,ramp,Sst,5,-0.001434783577636553,2,0.8800600562391214
+dff,contrast,imagesA_late -> novel_B_first,ramp,Pvalb,5,-0.027789405153096237,0,0.010681613178995433
+dff,contrast,imagesA_late -> novel_B_first,ramp,Lamp5,5,-0.028228588845327834,0,0.003013609335767259
+dff,contrast,imagesA_late -> novel_B_first,image_resp,Vip,5,0.0034511222558769746,5,0.04925730287402487
+dff,contrast,imagesA_late -> novel_B_first,image_resp,Sst,5,-0.005593317144663145,1,0.14335629142529116
+dff,contrast,imagesA_late -> novel_B_first,image_resp,Pvalb,5,0.011572030880979562,5,0.0042993847563120025
+dff,contrast,imagesA_late -> novel_B_first,image_resp,Lamp5,5,0.00802615947609081,5,0.003157445022523388
+dff,contrast,imagesA_late -> novel_B_first,change_vs_shown,Vip,5,0.008338158121214006,3,0.23459273153719612
+dff,contrast,imagesA_late -> novel_B_first,change_vs_shown,Sst,5,-0.02165193048181706,1,0.2881742134006456
+dff,contrast,imagesA_late -> novel_B_first,change_vs_shown,Pvalb,5,0.00801842390087339,3,0.341404660253993
+dff,contrast,imagesA_late -> novel_B_first,change_vs_shown,Lamp5,5,0.010342210565016233,4,0.24939663106670099
+dff,contrast,familiar_A -> novel_B_first,ramp,Vip,4,-0.03656453608038117,0,0.001680150035404327
+dff,contrast,familiar_A -> novel_B_first,ramp,Sst,4,-0.0030315109870295894,1,0.8429720975891177
+dff,contrast,familiar_A -> novel_B_first,ramp,Pvalb,4,-0.0341322000768752,0,0.016406002426727278
+dff,contrast,familiar_A -> novel_B_first,ramp,Lamp5,4,-0.032194381228465505,0,0.002645816646217194
+dff,contrast,familiar_A -> novel_B_first,image_resp,Vip,4,0.0018290050156453,2,0.6443757999622884
+dff,contrast,familiar_A -> novel_B_first,image_resp,Sst,4,-0.00835805060590357,1,0.25747072925388886
+dff,contrast,familiar_A -> novel_B_first,image_resp,Pvalb,4,0.015328980622780312,4,0.011274862545954176
+dff,contrast,familiar_A -> novel_B_first,image_resp,Lamp5,4,0.00726531004063941,3,0.10063348596352775
+dff,contrast,familiar_A -> novel_B_first,change_vs_shown,Vip,4,-0.0053092838975092324,2,0.6797044316044435
+dff,contrast,familiar_A -> novel_B_first,change_vs_shown,Sst,4,-0.020521113340146984,1,0.38665781301539626
+dff,contrast,familiar_A -> novel_B_first,change_vs_shown,Pvalb,4,0.0031344126479397713,2,0.8431192842053309
+dff,contrast,familiar_A -> novel_B_first,change_vs_shown,Lamp5,4,-0.004294147398069257,1,0.6682816227986091
+dff,contrast,familiar_A -> novel_B_first,skip_excess,Vip,4,-0.0984140519057316,0,0.041708945128215685
+dff,contrast,familiar_A -> novel_B_first,skip_excess,Sst,4,0.001109627513686342,2,0.9608926518593669
+dff,contrast,familiar_A -> novel_B_first,skip_excess,Pvalb,4,-0.07014104845995668,0,0.056277737595350735
+dff,contrast,familiar_A -> novel_B_first,skip_excess,Lamp5,4,-0.07619621215751812,0,0.012606501943450034
+dff,contrast,novel_B_first -> novel_B_repeat,ramp,Vip,5,0.02876568802775668,5,0.00012243096853486129
+dff,contrast,novel_B_first -> novel_B_repeat,ramp,Sst,5,0.0009615455474290587,2,0.8979896497620592
+dff,contrast,novel_B_first -> novel_B_repeat,ramp,Pvalb,5,0.024784701381390047,5,0.0053983533226153214
+dff,contrast,novel_B_first -> novel_B_repeat,ramp,Lamp5,5,0.025308629208899362,5,0.0015582545983741209
+dff,contrast,novel_B_first -> novel_B_repeat,image_resp,Vip,5,-0.004346466356408446,1,0.21521430022130295
+dff,contrast,novel_B_first -> novel_B_repeat,image_resp,Sst,5,0.004290534825948823,4,0.14491978937153374
+dff,contrast,novel_B_first -> novel_B_repeat,image_resp,Pvalb,5,-0.010678784207047813,0,0.01083973342308237
+dff,contrast,novel_B_first -> novel_B_repeat,image_resp,Lamp5,5,-0.006220840140883295,1,0.03511640145392793
+dff,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Vip,5,-0.008196660479822244,2,0.44782002125211673
+dff,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Sst,5,0.012693237724906405,4,0.31487822829484974
+dff,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Pvalb,5,-0.006321319339468898,2,0.5523703244737609
+dff,contrast,novel_B_first -> novel_B_repeat,change_vs_shown,Lamp5,5,-0.00670176125332902,2,0.547111308576754
+dff,contrast,novel_B_first -> novel_B_repeat,skip_excess,Vip,5,0.091637166751928,5,0.00010366378351065862
+dff,contrast,novel_B_first -> novel_B_repeat,skip_excess,Sst,5,-0.00418319891863674,2,0.7780088514091978
+dff,contrast,novel_B_first -> novel_B_repeat,skip_excess,Pvalb,5,0.04859276462537375,5,0.0029818654189727014
+dff,contrast,novel_B_first -> novel_B_repeat,skip_excess,Lamp5,5,0.061674549070952135,5,0.00032505395778040843

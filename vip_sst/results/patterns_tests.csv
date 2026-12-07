@@ -1,0 +1,87 @@
+analysis,signal,condition,measure,injected,n_mice,mean,n_pos,p
+recall,events,familiar,pre,0.0,6,0.07640442179276427,6,0.0007926406665754761
+recall,events,familiar without OPHYS_6,pre,0.0,6,0.0678933783756963,6,0.00039936449046100637
+recall,events,familiar_A,pre,0.0,4,0.06034360413381553,4,0.04746986326460046
+recall,events,novel_B_first,pre,0.0,5,0.0559653293135436,5,0.023098492675456262
+recall,events,novel_B_repeat,pre,0.0,6,0.08082122567702126,6,0.0009121168616661724
+recall_shown,events,familiar,pre,0.0,6,0.16559806781630912,6,0.00021373534319474443
+recall_shown,events,familiar without OPHYS_6,pre,0.0,6,0.16994590320264336,6,0.00022850829298469156
+recall_shown,events,familiar_A,pre,0.0,4,0.147909890482271,4,0.0037757535426547425
+recall_shown,events,novel_B_first,pre,0.0,5,0.16568887213976502,5,0.0024672764784349857
+recall_shown,events,novel_B_repeat,pre,0.0,6,0.16560760554073087,6,0.0002716645934292455
+recall,events,familiar,early,0.0,6,0.047028576344535424,6,0.000649897451594248
+recall,events,familiar without OPHYS_6,early,0.0,6,0.04462418256929812,6,0.004950280277024839
+recall,events,familiar_A,early,0.0,4,0.046506158134145256,4,0.06550168049882313
+recall,events,novel_B_first,early,0.0,5,0.05110379947433519,4,0.09215421782910073
+recall,events,novel_B_repeat,early,0.0,6,0.04757941087134735,6,0.008875277660708907
+recall_shown,events,familiar,early,0.0,6,0.42484827802683856,6,0.00023598772633841035
+recall_shown,events,familiar without OPHYS_6,early,0.0,6,0.4454517988236475,6,0.00039146238804028813
+recall_shown,events,familiar_A,early,0.0,4,0.38444360123128507,4,0.006224638843599579
+recall_shown,events,novel_B_first,early,0.0,5,0.5779216914038342,5,9.879355666249067e-05
+recall_shown,events,novel_B_repeat,early,0.0,6,0.42102428009200116,6,0.00020239087260432142
+recall,events,familiar,late,0.0,6,0.0839902267664146,6,0.0006073010013172749
+recall,events,familiar without OPHYS_6,late,0.0,6,0.09123087237787285,6,0.004342671949971606
+recall,events,familiar_A,late,0.0,4,0.0759332809585567,4,0.013138453321750515
+recall,events,novel_B_first,late,0.0,5,0.08064308046450903,5,0.012405522222909327
+recall,events,novel_B_repeat,late,0.0,6,0.08178261093961103,6,0.0011837904674065185
+recall_shown,events,familiar,late,0.0,6,0.17284810929774883,6,0.00032142144792609374
+recall_shown,events,familiar without OPHYS_6,late,0.0,6,0.17817922043849913,6,0.00021563851498342755
+recall_shown,events,familiar_A,late,0.0,4,0.16752146724802974,4,0.002945627359478218
+recall_shown,events,novel_B_first,late,0.0,5,0.1886889301175015,5,0.004686796969366875
+recall_shown,events,novel_B_repeat,late,0.0,6,0.16688050490197925,6,0.0005948527766563887
+recall,events,familiar,rise,0.0,6,-0.029375845448228837,0,0.0036585128702288413
+recall,events,familiar without OPHYS_6,rise,0.0,6,-0.023269195806398187,1,0.04998369442342617
+recall,events,familiar_A,rise,0.0,4,-0.013837445999670267,1,0.39397689642635797
+recall,events,novel_B_first,rise,0.0,5,-0.004861529839208414,3,0.8355287377315835
+recall,events,novel_B_repeat,rise,0.0,6,-0.0332418148056739,0,0.001251101744570099
+recall_sensitivity,events,familiar,rise,0.0,6,-0.022621751008318074,1,0.07648691888084448
+recall_sensitivity,events,familiar,rise,0.1,6,-0.007343646517994157,3,0.45605689037822633
+recall_sensitivity,events,familiar,rise,0.2,6,0.010660817738070665,5,0.2293235306572545
+recall_sensitivity,events,familiar,rise,0.3,6,0.02837602641562023,5,0.02244984500699775
+recall_sensitivity,events,familiar,rise,0.4,6,0.0470669255021553,5,0.007859215972741904
+recall_sensitivity,events,familiar,rise,0.5,6,0.0671099208399342,6,0.0034230542939997746
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.0,6,-0.010207994708826289,4,0.4842993019740269
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.1,6,0.006597996254640162,4,0.6076261378506628
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.2,6,0.023576027698051494,4,0.11205682638512458
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.3,6,0.04000076229986945,5,0.021051492200530125
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.4,6,0.057610187982211784,5,0.008460711432428096
+recall_sensitivity,events,familiar without OPHYS_6,rise,0.5,6,0.08120266154733066,6,0.0037939797279503236
+recall_sensitivity,events,familiar_A,rise,0.0,4,-0.004153669043374926,3,0.8347654195951217
+recall_sensitivity,events,familiar_A,rise,0.1,4,0.00414276861312707,3,0.8333758441781661
+recall_sensitivity,events,familiar_A,rise,0.2,4,0.01468131210088931,3,0.5181180993950015
+recall_sensitivity,events,familiar_A,rise,0.3,4,0.024106823655307117,3,0.3624073606147473
+recall_sensitivity,events,familiar_A,rise,0.4,4,0.03432424295475767,3,0.2409815500549054
+recall_sensitivity,events,familiar_A,rise,0.5,4,0.04596585654949626,3,0.18161350384126093
+recall_sensitivity,events,novel_B_first,rise,0.0,5,-0.01338348407544836,2,0.5748606942821819
+recall_sensitivity,events,novel_B_first,rise,0.1,5,0.029972943722943714,4,0.24313616190471846
+recall_sensitivity,events,novel_B_first,rise,0.2,5,0.08155924680478252,5,0.029543684039377707
+recall_sensitivity,events,novel_B_first,rise,0.3,5,0.14918567048031336,5,0.004353614807028891
+recall_sensitivity,events,novel_B_first,rise,0.4,5,0.22135493970315395,5,0.001729107184619742
+recall_sensitivity,events,novel_B_first,rise,0.5,5,0.2602559394970109,5,0.0012622232844986647
+recall_sensitivity,events,novel_B_repeat,rise,0.0,6,-0.025720651376635668,1,0.02814633831780416
+recall_sensitivity,events,novel_B_repeat,rise,0.1,6,-0.009562508860779013,2,0.27433910083700297
+recall_sensitivity,events,novel_B_repeat,rise,0.2,6,0.009975713513457628,4,0.17592595621167592
+recall_sensitivity,events,novel_B_repeat,rise,0.3,6,0.028554251728215244,6,0.010219852101084179
+recall_sensitivity,events,novel_B_repeat,rise,0.4,6,0.04882348158897409,6,0.005414987300760129
+recall_sensitivity,events,novel_B_repeat,rise,0.5,6,0.0697827980371801,6,0.003915839961629897
+recall_shown,events,familiar,rise,0.0,6,0.25925021021052946,6,0.00038666187792217577
+recall_shown,events,familiar without OPHYS_6,rise,0.0,6,0.2755058956210042,6,0.0010416527313543607
+recall_shown,events,familiar_A,rise,0.0,4,0.23653371074901405,4,0.02522322854676978
+recall_shown,events,novel_B_first,rise,0.0,5,0.41223281926406924,5,6.929978417517998e-05
+recall_shown,events,novel_B_repeat,rise,0.0,6,0.25541667455127026,6,0.00023265742752757502
+recall,events,familiar,late_minus_early,0.0,6,0.03696165042187918,6,0.012557957800024666
+recall,events,familiar without OPHYS_6,late_minus_early,0.0,6,0.046606689808574735,5,0.056604252329429436
+recall,events,familiar_A,late_minus_early,0.0,4,0.02942712282441143,3,0.27016913885402766
+recall,events,novel_B_first,late_minus_early,0.0,5,0.02953928099017385,5,0.025678469032690235
+recall,events,novel_B_repeat,late_minus_early,0.0,6,0.03420320006826367,6,0.02343956209347161
+recall_shown,events,familiar,late_minus_early,0.0,6,-0.2520001687290897,0,0.0002572955688156852
+recall_shown,events,familiar without OPHYS_6,late_minus_early,0.0,6,-0.2672725783851484,0,0.0008197609337950023
+recall_shown,events,familiar_A,late_minus_early,0.0,4,-0.21692213398325533,0,0.013516416326226865
+recall_shown,events,novel_B_first,late_minus_early,0.0,5,-0.38923276128633266,0,0.0002021707233883001
+recall_shown,events,novel_B_repeat,late_minus_early,0.0,6,-0.2541437751900219,0,0.0001501518355812794
+settling,dff,novel,last - first bin,0.0,5,0.09773505606491453,5,0.008232066974650277
+settling,dff,control,last - first bin,0.0,6,0.01113501580660949,3,0.41423824090011907
+settling,dff,novel - control,last - first bin,0.0,5,0.0809905146506458,5,0.026389899537986063
+settling,events,novel,last - first bin,0.0,5,0.18641031108999442,5,0.00020892659427973026
+settling,events,control,last - first bin,0.0,6,-0.016057993451111474,2,0.535323449493284
+settling,events,novel - control,last - first bin,0.0,5,0.20071940514632364,5,0.007926097570724665
