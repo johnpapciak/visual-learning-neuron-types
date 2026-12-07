@@ -22,7 +22,8 @@ Measures (the event selection, bins and windows are those of responses.py, from 
                   of the slot, with no baseline (sessions with MIN_EVENTS of both kinds), as in responses.py.
   active fraction excitatory cells: the share of cells with any detected event in [0, 0.5) s after a repeated
                   image, averaged over images; compared on the cells released in both sessions, as a natural-log
-                  ratio new / familiar. NEMO caps the number of active cells, which predicts a ratio of 1.
+                  ratio new / familiar. NEMO's k-cap limits the cells firing in each model step; this window
+                  spans many steps, so it is not a direct test of the cap.
 Signals: VBO's detected events (all lines) and dF/F (Vip and Sst).
 
 Statistics: mice are the unit. Per order, a one-sample t-test of the per-mouse differences against 0. The

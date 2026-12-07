@@ -2,17 +2,22 @@
 """Does NEMO anticipate the next image the way Vip does?
 
 Vip activity ramps up during the 0.5 s gray gap before an expected image (familiar images; the ramp drops for new
-images and returns). This script asks whether NEMO, run with its own public code and the parameters of its demo, produces
-such a ramp, with or without a clock input during the gap.
+images and returns). This script asks whether NEMO, run with its public simulator and the parameters of its demo
+notebook, produces such a ramp, with or without a clock input during the gap. NEMO's papers do not address this
+task; the mapping of the task onto the model below is ours.
 
-Model (NEMO's simulator by Dabagia, Papadimitriou & Vempala, imported unchanged). A V1-like area of 1000 neurons, of
-which k = 30 fire per step (k-cap), with recurrent connections, one-step Hebbian plasticity (beta 0.1) and weights
-normalized once per 0.75 s slot. Each slot is 37 steps of about 20 ms: the image for steps 0-11, gray for 12-36. The
+Model (NEMO's public simulator by Max Dabagia, github.com/mdabagia/nemo, imported unchanged). A V1-like area of
+1000 neurons with random recurrent connections (p = 0.4), of which k = 30 fire per step (k-cap); a synapse grows by
+1 + beta (beta 0.1) when its target fires one step after its source; incoming weights are renormalized once per
+0.75 s slot (our choice; the demo renormalizes after each presentation of its sequence). Our time step: each slot is 37
+steps of about 20 ms: the image for steps 0-11, gray for 12-36. The
 16 images (8 familiar, set A; 8 new, set B) and the gray screen are disjoint sets of 30 input neurons. The task
 stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image slots (B); images change on about
 5.7% of slots and are skipped on about 1.9% of familiar and new-image slots. A readout area reads V1's previous step.
   Sst and Vip. NEMO's inhibition is binary: an inhibited area is silent and does not learn. Inhibition stands for
-  Sst, disinhibition (its complement) for Vip (our mapping; NEMO's papers tie disinhibition to VIP cells only).
+  Sst, disinhibition (its complement) for Vip. This mapping is ours: in NEMO these populations are long-range
+  interneurons outside the areas, the k-cap stands for local inhibition, and PNAS 2020 relates disinhibition to VIP
+  cells only.
   Because NEMO's disinhibition is binary and set by the schedule, the Vip-like signal is read from the assemblies
   instead (a population driven by anticipating neurons would ramp). When to inhibit is left to the modeler; the
   schedules are: none;

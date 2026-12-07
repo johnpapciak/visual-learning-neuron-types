@@ -2,7 +2,8 @@
 """Do the inhibitory population patterns behave like NEMO assemblies? Two tests on single-cell patterns (all
 typed neurons of a session together), with the mouse as the unit.
 
-1. Recall during skipped images. In NEMO, a learned sequence of assemblies can replay its next item. At a
+1. Recall during skipped images. In NEMO, a learned sequence of assemblies can replay its next item (replay at a
+   skipped image is our extrapolation, not a published NEMO prediction). At a
    skipped image the expected item is the image being repeated (the last one shown, 0.75 s earlier). A decoder
    learns each image's evoked pattern (mean of 0.125-0.375 s after onset over ordinary flashes away from the
    test events; nearest centroid by Pearson correlation, neurons z-scored with training statistics) and is

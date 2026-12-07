@@ -399,7 +399,7 @@ def fig4() -> None:
     save(fig, "fig4_novelty")
 
 
-# ---------------------------------------------------------------- Figure 7: NEMO's predictions
+# ---------------------------------------------------------------- Figure 7: comparisons with NEMO
 def mean_band(ax, wide: pd.DataFrame, x, color: str, ls="-", label: str | None = None) -> None:
     m, e = wide.mean().to_numpy(), wide.apply(sem).to_numpy()
     ax.fill_between(x, m - e, m + e, color=color, alpha=0.15, lw=0)
@@ -463,7 +463,7 @@ def fig7() -> None:
     ax.set_xticks(range(2), [lab for _, lab in ORDERS], fontsize=7)
     ax.set_xlim(-0.6, 1.6)
     ax.set_ylabel("Active excitatory cells,\nnew / familiar (fold)")
-    ax.set_title("Active-cell cap: no")
+    ax.set_title("More cells respond to new images")
     axes = [ax]
 
     # (b) recall of the skipped image
@@ -482,7 +482,7 @@ def fig7() -> None:
     ax.set_ylim(-0.1, 0.58)
     ax.text(0.3, 0.42, "image\nshown", fontsize=7, color=INK2)
     ax.text(-0.2, -0.075, "image skipped", fontsize=7, color=INK2)
-    ax.set_title("Recall at skips: no")
+    ax.set_title("No replay at skipped images")
     axes.append(ax)
 
     # (c) settling of new-image patterns
@@ -499,7 +499,7 @@ def fig7() -> None:
     ax.set_xlabel("Times the image was shown")
     ax.set_ylabel("Similarity to the next\nday's pattern (r)")
     ax.legend(loc="lower right", handlelength=2.4, fontsize=6.5)
-    ax.set_title("Settling: yes")
+    ax.set_title("New-image patterns settle")
     axes.append(ax)
 
     # (d) timing: Vip's ramp in the data, none in NEMO (two stacked axes)
@@ -507,7 +507,7 @@ def fig7() -> None:
         sub = cells[3].subgridspec(2, 1, hspace=0.15)
         ax_data, ax_model = fig.add_subplot(sub[0]), fig.add_subplot(sub[1])
         nemo_timing(ax_data, ax_model)
-        ax_data.set_title("Timing: no ramp in NEMO")
+        ax_data.set_title("No ramp in NEMO's simulation")
         axes.append(ax_data)
     for ax, letter in zip(axes, "abcd"):
         panel_label(ax, letter, x=-0.28 if not timing else -0.2, y=1.12 if letter == "d" else 1.06)
