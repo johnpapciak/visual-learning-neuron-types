@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Can NEMO learn when the next image is due?
+"""Does NEMO anticipate the next image the way Vip does?
 
 Vip activity ramps up during the 0.5 s gray gap before an expected image (familiar images; the ramp drops for new
 images and returns). This script asks whether NEMO, run with its own public code and the parameters of its demo, produces
