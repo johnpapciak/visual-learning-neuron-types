@@ -14,7 +14,7 @@ Model (NEMO's public simulator by Max Dabagia, github.com/mdabagia/nemo, importe
 1 + beta (beta 0.1) when its target fires one step after its source; incoming weights are renormalized once per
 0.75 s slot (our choice; the demo renormalizes after each presentation of its sequence; the simulator normalizes
 each input pathway and the recurrent weights separately). Time step: each slot is 37 steps of about 20 ms, the
-duration NEMO's papers suggest for a step ("think of each step as 20 ms", arXiv:2108.02189): the image for steps
+duration NEMO's authors suggest for a step ("think of each step as 20 ms", arXiv:2108.02189): the image for steps
 0-11, gray for 12-36. The
 16 images (8 familiar, set A; 8 new, set B) and the gray screen are disjoint sets of 30 input neurons. The task
 stream has 1000 training slots (A), 1500 familiar slots (A) and 1500 new-image slots (B); images change on about
