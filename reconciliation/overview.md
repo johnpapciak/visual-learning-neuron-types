@@ -1,0 +1,225 @@
+# Consistency audit across Tasks 1–4: overview
+
+Read-only audit, 2026-12-10. Sources: `subclass_analysis.ipynb` + `results/neuron_features.csv` (Task 1, John);
+`origin/thilinabalasooriya-task-2` → `task-2/TASK2_FULL_RESULTS.md`, `task-2/task2_genes_beyond_label_v3.ipynb`
+(Task 2, Thilina), plus `visual_learning_eda_oe.ipynb` cells 40–60; `vip_sst/` (Task 3, Charan) and
+`combined_findings_draft.md`; `task4_oe/` (Task 4, Omar). The Task 3 ↔ Task 4 reconciliation in
+`crosscheck_vip_sst/comparison.md` (with its 2026-12-08 addendum) is taken as settled. Nothing outside this folder was
+modified or re-run. The only new numbers here are counts and sign tallies computed from `results/neuron_features.csv`
+and `vip_sst/results/group_*.csv` (noted where used).
+
+---
+
+## Verdict
+
+**Mostly cohesive.** The four tasks tell one story at the level of data. Subclass identity strongly separates responses
+to repeated and omitted images, and weakly separates change, running and hit-vs-miss responses (Task 1). Within a
+subclass, genes add a modest, reliable amount (Task 2). VIP carries a learned expectation signal and SST a stimulus
+signal (Task 3). Familiarity changes inhibitory responses in a stimulus-specific way, not a homeostatic one (Task 4).
+Where two tasks measure the same thing, they agree in direction. The contradictions are in **wording, labels and
+traceability**, not in the data:
+
+1. **Vip–Chat "replicated in five held-out mice" (Task 2)** conflicts with Task 3's group check. The link was found in
+   four mice (788406, 790322, 800995, 804363), so only 782149 and 800792 are independent: −0.02 and +0.10 to +0.24.
+   *Not independently replicated.*
+2. **"All subclasses lower on hits"** (`_oe` notebook, cell 60; one mouse, one session) conflicts with Task 1's
+   six-mouse table: the sign of hit − miss varies by mouse and is mostly positive on dF/F.
+3. **"Novel" covers more than the first B session.** Task 1's "Set B minus familiar A" pools both OPHYS_4 sessions,
+   and Task 2 calls the second OPHYS_4 "novel day 2". By the project definitions that session is "B, second exposure",
+   and VIP recovery is already visible in it.
+4. **Task 3 and the combined draft headline effects that do not survive BH:** VIP higher before hits (q = 0.057) and
+   Vip–Sst lower while running (q = 0.073). Their headline "not anticorrelated" also omits the agreed partial
+   correlation result.
+5. **Sst "omission/skipped-image" effects on dF/F.** Task 1's Sst − Vip reversal and Task 2's strongest gene effect
+   (Sst omission, 24.5 %) both use dF/F with a pre-image baseline. Tasks 3 and 4 show on events that SST has no
+   omission response, so these dF/F values mainly measure the missing image response. Wording can label this. Whether
+   Task 2's gene effect is really about image-response size needs a small re-run (see `task2_fixes.md`).
+6. **Neuron counts** differ because the tasks count different things: 1,785 / 2,087 / 2,212 / 2,277 typed neurons, and
+   163 vs 199 vs 210 Sst cells. All of these are explained below. "1,653 neurons in five of six mice" cannot be traced
+   to any saved output; retire it. The `_oe` notebook's per-mouse counts (Step 23) come from the known
+   hcr_id-only join bug.
+7. **Traceability.** Task 2's saved notebook outputs are from the one-mouse quick test (the printout says
+   `QUICK_TEST=True`). The full-run tables (`task2_outputs/`) and the depth-check script are not in the repo. Task 1's
+   notebook needs `results/session_manifest.csv`, which is also not in the repo.
+8. **Coverage.** `combined_findings_draft.md` covers Tasks 1–3 only; Task 4 is missing.
+
+No document claims ensemble or assembly results from the data; Task 4 lists pairwise co-activity as "Not done".
+Withdrawn claims (SST omission dip, VIP leads SST, homeostasis) are withdrawn consistently in Task 4's current
+documents and never appear in Tasks 1–3.
+
+**Not resolvable by wording alone:** (a) whether Task 2's Sst omission gene effect survives once image-response size
+is controlled (small re-run), and (b) Vip–Chat independent replication. A re-run with the correct held-out set is
+small, but only two independent mice exist, so it stays preliminary whatever the re-run gives.
+
+---
+
+## Claims table
+
+**Status key.** *solid* = BH q < 0.05 at the mouse level, same sign in ≥ 5/6 mice (or 5/5), robust to the measure
+checks done, and not contradicted by another task. *moderate* = same sign in ≥ 5/6 mice but q ≥ 0.05; or significant
+in one analysis but dependent on the measure, one mouse, or a non-specific quantity. *weak* = one measure or
+comparison only, ≤ 4/6 mice, or not independently replicated. *not supported* = tested and null or contradicted.
+*withdrawn* = claimed earlier and retracted after checks.
+
+T1–T4 = tasks; "+" supports, "−" contradicts, "·" not tested. CC = `crosscheck_vip_sst/comparison.md`.
+
+### Subclass and genes (Tasks 1–2)
+
+| # | Claim | Status | T1 | T2 | T3 | T4 | Source |
+|---|---|---|---|---|---|---|---|
+| 1 | Subclass strongly separates repeated-image (median within-mouse ε² 0.454) and omitted-image (0.311) responses; weakly separates change (0.049), running (0.075) and hit − miss (0.014). Familiar images; same order in O4 and O6 | **solid** (within-mouse KW, BH; every eligible omission and repeat test passes) | + | · | + (qualitative) | · | `subclass_analysis.ipynb` cells 7, 15, 16 |
+| 2 | Sst > Vip for repeated images (6/6); Vip > Sst for omitted images (6/6) | **solid** for the sign. Label: Sst's negative "omission response" on dF/F (baseline −1.0 to −0.1 s) is the missing image response, not suppression | + | · | + (Sst has no omission response on events) | + | T1 cell 15–16; `vip_sst/README.md` l. 108–111; `task4_oe/README.md` l. 78–84 |
+| 3 | Per-subclass changes across conditions, tested across mice | **not significant** (0/92 signed-rank tests pass BH; with 6 mice none can) | + | · | · | · | T1 cell 15 |
+| 4 | Pvalb change responses larger for novel B than familiar A | **moderate** (T1 mixed model +0.027 dF/F, first sessions, 5 mice; T4: 6/6, sign-flip p = 0.031, events t-test p = 0.13) | + | · | + (5/5 image response up) | + | T1 cell 13/16; `task4_oe/01…ipynb` §5; README l. 109–110 |
+| 5 | Hit − miss response differs little between subclasses and its sign varies by mouse | **moderate** (T1 ε² 0.014). "All subclasses lower on hits" (`_oe` cell 60, one mouse, events) is **not supported** across mice | + | + (genes add ≈ 0) | · | · | T1 cell 16; audit tally of `neuron_features.csv` (OPHYS_1: hit − miss < 0 in 2–4/6 mice per subclass) |
+| 6 | "Lamp5 has the largest change response" | **not supported** as a general claim: true in mouse 800995 only; Sst largest in 4/6 mice | − | · | · | · | `visual_learning_eda.ipynb` / `_oe` cell 40; audit tally of `neuron_features.csv` |
+| 7 | Within-subclass responses are reliable (split-half 0.85–0.99; day-to-day 0.55–0.90; hit − miss weakest, 0.46–0.62) | **moderate** (full-run tables not in repo; quick-test outputs agree) | · | + | · | · | `TASK2_FULL_RESULTS.md` §2 |
+| 8 | Genes add 5–25 % beyond the subclass label within Vip, Sst and Lamp5 (omission, change); positive in held-out mice | **moderate** (cell-level stats; full-run tables not in repo) | · | + | · | · | `TASK2_FULL_RESULTS.md` §0, §3 |
+| 9 | Strongest gene effect: Sst omission (24.5 %) | **weak**: dF/F 0–0.75 s minus −0.25–0 s, which for Sst mostly measures the missing image response | · | + | − (Sst skip excess ≈ 0 on events) | − | `TASK2_FULL_RESULTS.md` l. 68; `combined_findings_draft.md` l. 84–87 |
+| 10 | Genes add < 5 % for hit − miss (Pvalb, Vip, Lamp5; < 10–20 % for Sst) | **moderate** (power-bounded null) | + (label also ≈ 0) | + | · | · | `TASK2_FULL_RESULTS.md` §4 |
+| 11 | About half of each Pvalb gene effect is depth | **moderate** (extra check, script not in repo) | · | + | · | · | `TASK2_FULL_RESULTS.md` §5 |
+| 12 | Vip cells with more Chat raise their omission response more from first to second B session | **weak**: found in 4 mice (pooled ρ 0.22, 4/4); independent mice 800792 +0.10 to +0.24 (p ≈ 0.06), 782149 −0.02. Task 2's "replicated in 5 held-out mice" **contradicted** | · | + (claims replication) | − (only 2 independent mice) | · | `TASK2_FULL_RESULTS.md` §7; `vip_sst/results/group_chat.csv`; combined draft l. 60–66 |
+| 13 | Chat predicts the VIP pre-image ramp | **not supported** (p = 0.46) | · | + | · | · | `TASK2_FULL_RESULTS.md` §7 |
+| 14 | Earlier ridge null (R² ≈ 0) | **superseded**: one mouse (800995), one OPHYS_1 session, change response only, Pvalb/Vip, events 0–0.75 s, no reliability check. Single-mouse join, so not affected by the cell-51 bug. Consistent with Task 2's small change effects (Pvalb 5.0 %, Vip 6.3 %) | · | + | · | · | `_oe` cells 58–60 |
+
+### VIP vs SST (Tasks 3–4)
+
+| # | Claim | Status | T1 | T2 | T3 | T4 | Source |
+|---|---|---|---|---|---|---|---|
+| 15 | SST responds to every image | **solid** | + (repeat 6/6) | · | + | + | `vip_sst/README.md` l. 101; T4 README |
+| 16 | SST image response rises with familiarity | **weak** (raw T3→O1 6/6 q = 0.027; baseline-subtracted 4/6 n.s.; T3 4/6 p = 0.21) | · | · | − | + (weak) | CC §4.3 |
+| 17 | VIP learns a pre-image ramp: grows with training, drops for novel B, returns | **solid** (T3: 6/6 q = 0.020; 5/5 q = 0.023; 5/5 q = 0.023; T3 only) | · | · | + | · | CC §3.3 |
+| 18 | VIP rises during omitted images; SST shows no response and no rebound | **solid** (VIP +48 % to +100 % under every reference, 6/6; T3 skip excess 5/5 q = 0.003) | (+) | · | + | + | CC §4.1; T4 README l. 78–84 |
+| 19 | VIP omission response drops for novel B and recovers on the second B session (before O6) | **solid** (T4 6/6 q ≤ 0.026; T3 q = 0.050 / 0.051, borderline alone) | (+, T1: Vip A→B omission −0.023, 6/6, n.s.) | · | + | + | CC row 5, §3.2 |
+| 20 | Size of the novel-B VIP omission response relative to familiar | **moderate**: 25–42 % (T4) vs ≈ 50 % (T3) depending on measure | · | · | + | + | T4 README l. 86; CC row 5 |
+| 21 | Novel B raises Vip and Lamp5 image responses; SST does not jump | **solid** | · | · | + | + | CC row 7a |
+| 22 | Novel B raises Pvalb image responses | **moderate** (T4 6/6 q = 0.066; T3 5/5 q ≤ 0.037) | + | · | + | + | CC row 7a |
+| 23 | Pvalb/Vip/Lamp5 responses fall with training and with re-exposure | **moderate** (T4 q = 0.05–0.07; T3 q = 0.04–0.07) | · | · | + | + | CC row 7a |
+| 24 | Pvalb omission response drops for novel B | **moderate**: T4 raw omission level 6/6 q = 0.041; T3 skip excess on events 1/4 up, p = 0.20; dF/F measures 0/4 up | · | · | ± | + | T4 README l. 99; `vip_sst/results/group_omission_measures.csv` |
+| 25 | Raw / residual VIP–SST ≈ 0 to +0.09; negative in 6/6 mice only after removing Pvalb/Lamp5 activity (partial −0.12 / −0.18 / −0.25); specificity to VIP over Lamp5 not established | **solid** (settled) | · | · | + | + | CC §3.1 |
+| 26 | Vip–Sst is Sst's weakest pairing (below Pvalb–Sst, 6/6) | **solid** | · | · | + | + | CC row 1b |
+| 27 | Opposition is strongest while an image is on screen | **moderate** (T4 only, 5/6 q = 0.019; partial measure, not VIP-specific) | · | · | · | + | T4 README l. 76 |
+| 28 | Opposition strengthens T3 → O1 | **moderate** (residual q = 0.026; partial q = 0.07, q = 0.019 without 782149) | · | · | · | + | T4 README l. 113–116 |
+| 29 | Novelty weakens opposition in stationary periods and it recovers | **moderate** (T4 only, 5/5 q = 0.011 / 0.027; partial) | · | · | · | + | T4 README l. 90–91 |
+| 30 | Most single SST cells are anti-coupled to VIP | **moderate, only with the quantity named**: 149/199 partial; 49/199 residual (T4); 60/163 residual dF/F (T3); only 51/199 VIP- but not Lamp5-anti-coupled | · | · | + (a third) | + | CC §4.2 |
+| 31 | VIP-specific single-cell anti-coupling | **not supported** | · | · | · | + | T4 README l. 136 |
+| 32 | Gene / cluster / depth predicts SST coupling to VIP | **not supported** (trends q ≥ 0.07) | · | (different outcome) | · | + | T4 README l. 138 |
+| 33 | SST dips below grey during omitted images | **withdrawn** (reference-window artifact) | · | · | − | withdrawn | CC §4.1 |
+| 34 | VIP leads SST | **withdrawn** (2/6 mice on dF/F) | · | · | · | withdrawn | CC addendum |
+| 35 | Vip–Sst lower while running | **weak** (T3 p = 0.044, q = 0.073, p = 0.10 without 782149; T4 partial: stationary more negative, n.s.) | · | · | + | − (n.s.) | CC row 2, §3.3 |
+| 36 | Before detected changes, Sst is lower | **moderate** (T3 only, 0/6 above zero, q = 0.009; −0.15 SD) | · | · | + | · | CC §3.3 |
+| 37 | Before detected changes, Vip is higher | **weak** (q = 0.057) | · | · | + | · | CC §3.3 |
+| 38 | Running drives Vip but not Sst on grey screen; with images on, Sst follows running | **moderate** (T3 only, q = 0.019 / 0.028) | · | · | + | · | CC §3.3 |
+| 39 | Strict on/off disinhibition ruled out; data at most consistent with graded disinhibition | **moderate** (interpretation; no manipulation) | · | · | + | + | T3 README l. 29; T4 summary l. 120 |
+| 40 | Allen Visual Behavior: novelty (not image identity) raises Vip, cuts Sst | **moderate** (separate dataset, q = 0.009 / 0.019) | · | · | + | · | CC §5 |
+| 41 | More excitatory cells respond to new images (×1.53, Allen VB) | **moderate** (separate dataset; not a per-step cap test) | · | · | + | cited | CC §5 |
+| 42 | No replay of the skipped image in inhibitory decoding | **moderate** (T3 only, q = 0.010) | · | · | + | · | CC §3.3 |
+| 43 | New-image response patterns settle within the first session | **moderate** (T3 only, q = 0.016; inhibitory cells, not an ensemble analysis) | · | · | + | cited | CC §3.3 |
+| 44 | NEMO's learning rule produces no VIP-like ramp (321 runs, one small setup) | **moderate** (simulation; does not show NEMO cannot) | · | · | + | · | `vip_sst/README.md` §5 |
+
+### Plasticity and rule (Task 4)
+
+| # | Claim | Status | T1 | T2 | T3 | T4 | Source |
+|---|---|---|---|---|---|---|---|
+| 45 | Homeostatic set-point plasticity | **not supported** (same reversion with no stimulus change) | · | · | · | + | T4 README l. 129–132 |
+| 46 | Familiarity effects are stimulus-specific: novel B returns to or above early-training levels | **moderate** (5/6 per subclass, n.s.) | (+) | · | + | + | T4 README l. 111–112 |
+| 47 | For Vip and Lamp5, a cell's change is predicted mainly by stimulus history (held-out-mouse skill 0.26–0.30) | **solid** (6/6, q ≤ 0.011; T4 only) | · | · | · | + | T4 README l. 101–102 |
+| 48 | The VIP omission response lives in a stable set of cells (ρ = 0.81; recovery ≈ 83 % from already-responsive cells) | **solid** (T4 only) | · | · | · | + | T4 README l. 88–89 |
+| 49 | Candidate NEMO rule: novel cap ≈ 1.6–1.8 × familiar (solid inputs); SST threshold grows with familiarity (weak); VIP opposition ≈ 2× familiar/novel (moderate, not VIP-specific); omission release driven by VIP (solid input; δ_om free) | **proposal, not tested** | · | (within-subclass heterogeneity not modelled) | (NEMO has no per-subclass rule) | + | `task4_oe/inhibition_rule.md` |
+| 50 | Ensembles / assemblies measured in the data | **not done**: future work | · | · | · | listed as not done | T4 README l. 150 |
+
+---
+
+## Glossary (use these everywhere)
+
+### Stages
+
+| Label | Session type | Meaning | Use | Do not call it |
+|---|---|---|---|---|
+| T3 | TRAINING_3 | First image-training stage, set A | "early training" | — |
+| T4, T5 | TRAINING_4, TRAINING_5 | Later training on A | "late training". Task 3 pools them as `imagesA_late` | — |
+| O1 | OPHYS_1 (×2) | Imaging with familiar set A | "familiar A" | — |
+| O4 first | first OPHYS_4 | First exposure to set B | "**novel B**" (the only novel session) | — |
+| O4 second | second OPHYS_4 | Next day, set B again | "**B, second exposure**" | "novel", "novel day 2" |
+| O6 | OPHYS_6 (×2–3) | Set B repeated; reward largely absent, mice mostly stop licking | "**B repeated (likely extinction)**" | "novel" |
+
+Pooled labels, state them when used: Task 3 `novel_B_repeat` ("later B") = O4 second + O6. Task 1 "OPHYS_4_images_B"
+= both O4 sessions (median across them). Task 2 `novel_late` = O4 second only.
+
+**Familiar vs novel** refers to image-set exposure only. Familiar/novel comparisons are confounded with session order
+in this dataset; Allen Visual Behavior (Task 3 §2) is the only test that separates novelty from image identity.
+
+### Response measures (always name which one)
+
+| Task | Signal | Image/change response | Omission measure |
+|---|---|---|---|
+| 1 | dF/F | mean 0–0.4 s minus −1.0 to −0.1 s (baseline spans the previous flash) | same windows, after omitted onset |
+| 2 | dF/F | 0–0.5 s minus −0.25–0 s | 0–0.75 s minus −0.25–0 s |
+| 3 | events (dF/F for correlations, running, hits) | population 0.125–0.375 s minus −0.375 to −0.25 s | "skip excess": skipped minus shown, 0.375–0.75 s, no baseline |
+| 4 | events | per cell, mean 0–0.5 s, no baseline | raw 0–0.5 s level; "omission vs grey" (late grey before regular images, leak-affected); own pre-window |
+| `_oe` | events | summed 0–0.75 s minus 0.5 s pre-baseline | same |
+
+Agreement check: Task 4 vs Task 1 per-neuron Spearman r, median per condition, 0.59–0.73 for change responses and
+0.70–0.77 for omission responses (`task4_oe/01_step1_building_block.ipynb` §4).
+
+### Correlation terms
+
+* **Raw r**: correlation of population traces.
+* **Residual r**: after removing task-locked activity and running.
+* **Partial r**: residual, also controlling for Pvalb and Lamp5 population activity.
+* **Opposition strength** = −(partial VIP–SST r). Use it for population-level VIP–SST; it is not VIP-specific.
+* **Anticorrelation**: reserve for raw or residual r < 0. VIP–SST is not anticorrelated in this sense.
+* **Coupling / anti-coupling**: a single cell's correlation with a population. Always say "residual" or "partial".
+* **Disinhibition**: a circuit mechanism. Nothing here tests it directly; say "consistent with graded disinhibition".
+
+### Events
+
+* **Omitted image** (= *omission* = *skipped image* in Task 3): an expected flash that is not shown. Use "omitted
+  image" in the report; define "skipped" once if Task 3 figures keep it.
+* **Hit / miss**: change trials with / without a lick in the response window, auto-rewarded excluded. Task 1 and Task 2
+  measure the **post-change** response; Task 3 measures the **1.5 s before** the change. Name the window.
+
+### Statistics
+
+The mouse is the unit for every across-mouse claim (Tasks 1, 3, 4). Tasks 1 and 2 use cells as the unit within a
+mouse (KW tests; ridge / permutation within mouse). Task 2's Vip–Chat p = 4 × 10⁻⁸ is cell-level (438 cells);
+mouse-level it is 4/5 positive. BH correction: Tasks 1, 2 and 4 apply it; Task 3 does not (BH values in CC §3.3).
+With 5 or 6 mice an exact sign test cannot go below p = 0.0625 or 0.031.
+
+### Canonical counts
+
+| Quantity | Value | Where it comes from |
+|---|---|---|
+| Mice | **6**, all with HCR gene tables | all tasks |
+| Sessions in the shared table | 142 completed (all stages, including gratings and passive) | Task 1 |
+| Image sessions (T3 onward) | **78**, of which **76** can be typed (790322's first O1 and one 782149 T5 have no co-registration rows) | Task 4 |
+| Sessions with ≥ 5 SST cells | 69 of 76 (782149 contributes 7 of 14) | Task 4 |
+| Typed sessions after Task 3's stricter mapping | 65 | Task 3 |
+| **Typed inhibitory neurons in image sessions** | **2,212**: Pvalb 775, Vip 699, Lamp5 539, Sst 199 (key = mouse, hcr_id) | Task 4; reproduced from `neuron_features.csv` |
+| ... in all sessions | 2,277 (Pvalb 798, Vip 718, Lamp5 551, Sst 210); 2,318 with Sncg 41 | Task 1 |
+| ... in OPHYS sessions only | 2,087 | audit count |
+| ... with familiar (O1) data | 1,785 (Pvalb 601, Vip 601, Lamp5 441, Sst 142) | Task 2's familiar table, reproduced |
+| Sst cells in Task 3 | 163: HCR ids claimed by > 1 track or ROI are dropped; label must be confident in every session | Task 3 |
+| SST cells per session | 13–35 (Task 4 range), median 18 (Task 3); 782149 1–6 (median ≈ 4.5) | Tasks 3, 4 |
+
+**Quote:** "2,212 molecularly typed inhibitory neurons (775 Pvalb, 699 Vip, 539 Lamp5, 199 Sst) tracked across 76
+image sessions in 6 mice." Give the other counts only with their scope.
+
+**Retire:** "five of the six mice have typed neurons, 1,653 neurons". It is not in any file on `main` or the Task 2
+branch, and no subset of the shared table reproduces it (the closest are 1,654 and 1,656 for unrelated subsets). All
+six mice now have gene tables. The Task 2 notebook's demo generator notes an earlier state where one mouse had none,
+which is the likely origin. Also retire the `_oe` notebook's Step 23 counts (per-mouse 246–587, "1,110 to 2,110 per
+mouse", "~2,500", "~2,118"). Cell 51 joins labels on `hcr_id` alone, so HCR ids from different mice collide.
+
+---
+
+## Files in this folder
+
+| File | For |
+|---|---|
+| `overview.md` | This audit |
+| `narrative.md` | One-page project story for the presentation and report |
+| `task1_fixes.md` | Jack: 2 wording, 5 caveat, 1 optional small re-run |
+| `task2_fixes.md` | Thilina: 4 wording, 3 caveat, 2 small re-runs |
+| `task3_fixes.md` | Charan: 6 wording, 3 caveat (README and `combined_findings_draft.md`) |
+| `task4_fixes.md` | Omar: 2 wording, 3 caveat (Task 4 docs and `visual_learning_eda_oe.ipynb`) |

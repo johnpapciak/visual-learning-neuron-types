@@ -1,0 +1,10 @@
+test,n,mean,n_neg,t_p,signflip_p,q_BH
+Vip_Sst asymmetry,1,-0.025605283946031728,1,,,
+Lamp5_Sst asymmetry,1,0.025880163586126097,0,,,
+Pvalb_Sst asymmetry,1,0.019905639971843747,0,,,
+Vip_Sst asymmetry z,1,-2.9800292767235104,1,,,
+Lamp5_Sst asymmetry z,1,3.0196562898660817,0,,,
+Pvalb_Sst asymmetry z,1,2.1736153943868546,0,,,
+Vip_Sst asym - Lamp5_Sst asym,1,-0.05148544753215782,1,,,
+Vip_Sst asym - Pvalb_Sst asym,1,-0.04551092391787548,1,,,
+Vip_Sst lag of minimum (s),1,0.15037615384591602,0,,,

@@ -1,0 +1,9 @@
+quantity,null,rule,n_cells,anti_vip,pos_vip,anti_lamp5,anti_vip_and_lamp5,anti_vip_not_lamp5,anti_lamp5_not_vip,mice_with_anti_vip,share_anti_vip_range
+partial,z,bh,199,150,35,123,99,51,24,6,0.62-1.00
+partial,z,196,199,150,35,123,99,51,24,6,0.62-1.00
+partial,zcal,bh,199,149,34,123,98,51,25,6,0.62-1.00
+partial,zcal,196,199,149,34,123,98,51,25,6,0.62-1.00
+resid,z,bh,199,52,116,26,22,30,4,6,0.03-0.71
+resid,z,196,199,53,118,26,23,30,3,6,0.03-0.71
+resid,zcal,bh,199,49,114,23,21,28,2,6,0.03-0.71
+resid,zcal,196,199,49,115,23,21,28,2,6,0.03-0.71
