@@ -1,0 +1,37 @@
+Pvalb: genes explain 5.0% of within-subclass variance in change@familiar (95% CI 1.8%–7.8%; 6% of the explainable variance; FDR q = 3.2e-49; leave-one-mouse-out ΔR² = 5.1%).
+
+Pvalb: genes explain 11.6% of within-subclass variance in omission@familiar (95% CI 4.3%–18.2%; 12% of the explainable variance; FDR q = 7.8e-164; leave-one-mouse-out ΔR² = 9.7%).
+
+Pvalb: genes explain 7.6% of within-subclass variance in change_minus_repeat@familiar (95% CI 4.0%–11.1%; 9% of the explainable variance; FDR q = 2.7e-111; leave-one-mouse-out ΔR² = 6.6%).
+
+Pvalb: genes explain 7.5% of within-subclass variance in running_corr@familiar (95% CI 3.8%–10.6%; 8% of the explainable variance; FDR q = 2.5e-112; leave-one-mouse-out ΔR² = 5.9%).
+
+Sst: genes explain 24.5% of within-subclass variance in omission@familiar (95% CI 14.7%–33.5%; 30% of the explainable variance; FDR q = 5.2e-34; leave-one-mouse-out ΔR² = 17.0%).
+
+Sst: genes explain 5.2% of within-subclass variance in omission@delta_novel (95% CI -0.4%–11.1%; 6% of the explainable variance; FDR q = 0.029; leave-one-mouse-out ΔR² = 0.5%).
+
+Vip: genes explain 6.3% of within-subclass variance in change@familiar (95% CI 2.6%–10.6%; 9% of the explainable variance; FDR q = 1.3e-73; leave-one-mouse-out ΔR² = 6.9%).
+
+Vip: genes explain 18.1% of within-subclass variance in omission@familiar (95% CI 12.7%–23.4%; 21% of the explainable variance; FDR q = 0; leave-one-mouse-out ΔR² = 15.8%).
+
+Vip: genes explain 4.4% of within-subclass variance in change_minus_repeat@familiar (95% CI 1.4%–8.1%; 6% of the explainable variance; FDR q = 2.8e-35; leave-one-mouse-out ΔR² = 5.9%).
+
+Vip: genes explain 7.6% of within-subclass variance in running_corr@familiar (95% CI 3.4%–11.9%; 9% of the explainable variance; FDR q = 1.2e-84; leave-one-mouse-out ΔR² = 4.7%).
+
+Vip: genes explain 7.0% of within-subclass variance in omission@delta_novel (95% CI 3.4%–10.6%; 8% of the explainable variance; FDR q = 9.5e-61; leave-one-mouse-out ΔR² = 5.6%).
+
+Lamp5: genes explain 15.1% of within-subclass variance in change@familiar (95% CI 8.8%–20.6%; 17% of the explainable variance; FDR q = 2e-221; leave-one-mouse-out ΔR² = 11.6%).
+
+Lamp5: genes explain 7.9% of within-subclass variance in omission@familiar (95% CI 3.9%–11.7%; 9% of the explainable variance; FDR q = 2.5e-57; leave-one-mouse-out ΔR² = 6.0%).
+
+Lamp5: genes explain 16.3% of within-subclass variance in change_minus_repeat@familiar (95% CI 9.9%–22.2%; 19% of the explainable variance; FDR q = 3.8e-204; leave-one-mouse-out ΔR² = 13.2%).
+
+Lamp5: genes explain 3.4% of within-subclass variance in running_corr@familiar (95% CI 0.1%–6.5%; 4% of the explainable variance; FDR q = 1.8e-10; leave-one-mouse-out ΔR² = 2.5%).
+
+Lamp5: genes explain 4.4% of within-subclass variance in omission@delta_novel (95% CI 0.5%–7.7%; 5% of the explainable variance; FDR q = 4.3e-13; leave-one-mouse-out ΔR² = 0.9%).
+
+Sncg: inconclusive. Targets are too unreliable (ceiling ≤ 0.3) or n too small for a bounded null.
+
+Vip–Chat (omission@delta_novel): replicates in held-out mice (β = 0.00968 ± 0.0018, one-sided p = 4.02e-08, n = 438 cells / 5 mice; positive in 4/5 mice).
+
+Vip–Chat (preflash_ramp@familiar): does not replicate in held-out mice (β = 5.64e-05 ± 0.00056, one-sided p = 0.46, n = 512 cells / 5 mice; positive in 1/5 mice).
