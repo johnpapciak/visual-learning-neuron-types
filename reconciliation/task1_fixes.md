@@ -1,4 +1,4 @@
-# Task 1 fixes (for Jack): `subclass_analysis.ipynb`
+# Task 1 fixes (for John): `subclass_analysis.ipynb`
 
 **Context.** A read-only consistency audit across all four tasks (`reconciliation/overview.md`). Your core results
 hold and are consistent with the other tasks:

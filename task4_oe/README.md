@@ -83,7 +83,8 @@ removing the image-locked response, running speed, and activity shared with Pval
      image. The dip is absent against the omission trials' own pre-window (+7 %, 1/6 mice lower) and in dF/F
      (`crosscheck_vip_sst/comparison.md` §4.1).
 5. **The VIP omission response needs a familiar sequence and lives in a stable set of cells.**
-   * It drops with novel images: to 25–42 % of its familiar size (6/6, q = 0.004–0.013).
+   * It drops with novel images: to 25–50 % of its familiar size depending on the measure (25 % population omitted −
+     expected; 42 % per cell vs grey; ≈ 50 % `vip_sst/` skip excess) (6/6, q = 0.004–0.013).
    * It recovers to 78–83 % after one more session (6/6, q = 0.016–0.026).
    * Recovery is mostly the *same* cells strengthening: ≈ 83 % from cells that were already responsive (q = 0.018).
    * The responding cells are largely the same with familiar A and re-familiarised B (ρ = 0.81, q < 0.0001).
@@ -96,7 +97,8 @@ removing the image-locked response, running speed, and activity shared with Pval
    * Without removing Pvalb/Lamp5 activity, the count drops to 49/199 (`vip_sst/`: 60/163 on dF/F).
 8. **Familiarity changes responses in opposite directions for different subclasses.**
    * Vip and Lamp5 image responses jump with novel images (+78 %, +83 %; 6/6, q = 0.020–0.027).
-   * Vip and Pvalb omission responses drop with novel images (6/6, q = 0.041).
+   * Vip omission responses drop with novel images (6/6, q = 0.041; confirmed by `vip_sst/`). Pvalb's do too on this
+     measure (6/6), but not on `vip_sst/`'s skipped-minus-shown events measure (1/4 mice up).
    * (The SST rise with training is now under Moderate.)
 9. **Which pattern fits each subclass.** For Vip and Lamp5, a cell's change is predicted mainly by stimulus history
    (familiarity) (held-out-mouse skill 0.26–0.30, 6/6, q ≤ 0.011).
@@ -147,7 +149,9 @@ removing the image-locked response, running speed, and activity shared with Pval
     not established (`crosscheck_vip_sst/step5_lag_dff.py`).
 * **Changes in the VIP–SST lead–lag pattern with learning** (q ≥ 0.17).
 
-**Not done:** the optional analysis of co-activity between pairs of tracked neurons (the first step toward assemblies).
+**Future work (not done):** ensemble analysis, starting with co-activity between pairs of tracked neurons. No result in
+this project measures ensembles or assemblies directly; the rule's assembly predictions (§6 of `inhibition_rule.md`) are
+untested.
 
 ### Cross-check with `vip_sst/`
 
@@ -189,7 +193,8 @@ Replace NEMO's fixed top-k cap with four parts (`inhibition_rule.md`):
    with no assumed lead of VIP over SST (directionality was not supported on dF/F). (Specificity to VIP over Lamp5 is not
    established.)
 4. A **transient release** when an expected input is missing, driven by the VIP rise: the active set widens on a fixed
-   subset of cells. This release is only 25–42 % as large for novel sequences. The size of the SST drop is a free
+   subset of cells. This release is only 25–50 % as large for novel sequences, depending on the measure (25 % population
+   omitted − expected; 42 % per cell vs grey; ≈ 50 % `vip_sst/` skip excess). The size of the SST drop is a free
    parameter; the earlier 24 % value was a reference-window artifact.
 
 The rule makes four predictions that differ from fixed top-k:

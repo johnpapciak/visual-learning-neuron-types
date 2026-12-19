@@ -37,8 +37,9 @@ We keep the connectivity and the Hebbian plasticity, and replace the fixed cap w
    not significantly stronger than the same measure for Lamp5–SST, so specificity to VIP is not established.
 4. **A missing expected input causes a brief release, driven by VIP.** When an expected input is **missing** from a
    familiar sequence, VIP rises (+48 % to +100 % under every reference window, 6/6 mice). The rule lets this VIP rise
-   transiently widen the active set on a fixed subset of cells. In a novel sequence the VIP rise is much smaller (25–42 %
-   as large) and returns after one more exposure. How much SST itself drops is **free**: the measured SST dip was a
+   transiently widen the active set on a fixed subset of cells. In a novel sequence the VIP rise is much smaller (25–50 %
+   as large, depending on the measure: 25 % population omitted − expected; 42 % per cell vs grey; ≈ 50 % `vip_sst/` skip
+   excess) and returns after one more exposure. How much SST itself drops is **free**: the measured SST dip was a
    reference-window artifact.
 
 Hebbian plasticity is unchanged. **Homeostatic set-point plasticity is deliberately not included**: it was tested and not
@@ -119,7 +120,7 @@ set-B session; "O6" = set B repeated, largely unrewarded.
 | VIP → SST order (`d`) | **free** (0 or 1 step) | Events: VIP–SST correlation most negative ≈ 0.07 s after VIP, asymmetry larger than both control pairs (6/6, q = 0.031–0.034), below one imaging frame. dF/F (same sessions, controls and tests): VIP–SST more asymmetric than both controls in only 2/6 mice. VIP − Lamp5: 5/6 more negative, q = 0.33. VIP − Pvalb: 3/6, q = 0.49 | **not supported** (events only; may reflect cell-type deconvolution kinetics) | `03` B; `crosscheck_vip_sst/step5_lag_dff.py`, `out/step5_family_dff_all_mice.csv` |
 | `g_om` | VIP **+48 % to +100 %** depending on the reference | VIP during a missing image (0–0.25 s) vs grey before regular images (+60 %; +88 % for 0.25–0.75 s), vs the omission trials' own pre-window (+48 %) and vs the pre-task grey screen (+100 %) | **significant** under every reference (6/6) | `03` Quick 1; `step2_fig2_expected_omitted.png`; `crosscheck_vip_sst/comparison.md` §4.1 |
 | `δ_om` | **free** (0 allowed) | No SST drop was measured. The earlier −24 % was against grey before regular images, which deconvolution inflates with the next image's response. Against the omission trials' own pre-window SST is +7 % (1/6 mice lower), and `vip_sst/`'s dF/F shows no deficit | free (earlier value withdrawn) | `crosscheck_vip_sst/comparison.md` §4.1 |
-| `G_nov` | **≈ 0.25–0.42** | VIP omission response in the first novel-B session relative to familiar A: 0.25 (population, omitted − expected) or 0.42 (per cell, omission − grey) | **significant** drop (6/6, q = 0.004–0.013) | `02` §2.3, `04` §3.5; `step3_fig4_vip_omission_sst_opposition.png` |
+| `G_nov` | **≈ 0.25–0.5** | VIP omission response in the first novel-B session relative to familiar A: 0.25 (population, omitted − expected), 0.42 (per cell, omission − grey) or ≈ 0.5 (`vip_sst/` skip excess) | **significant** drop (6/6, q = 0.004–0.013) | `02` §2.3, `04` §3.5; `step3_fig4_vip_omission_sst_opposition.png` |
 | recovery of `G` | 0.78–0.83 after one re-exposure; 0.90–0.93 in O6 | Same measures, second B session and O6 | **significant** (6/6, q = 0.016–0.026) | `02` §2.3, `04` §3.5 |
 | `R` (fixed subset) | the same cells across inputs | The cells carrying VIP omission responses are the same with familiar A and re-familiarised B (Spearman ρ = 0.81; log odds ratio 3.4). ≈ 83 % of the recovery comes from cells that were already responsive. 73 % (novel) to 94 % (familiar) of VIP cells pass the per-cell test | **significant** (6/6, q ≤ 0.001; stayers > joiners q = 0.023) | `04` §3.5 |
 | size of `R` among excitatory cells | free | We do not observe which excitatory cells the VIP → SST pathway releases | free | — |
@@ -163,7 +164,9 @@ independent test: the same transitions enter both numbers.
   With images on, running drives SST up as strongly as VIP (r 0.36, 6/6 mice). A running-driven VIP term that lowers the
   SST threshold conflicts with this, so running is not used to set `vip_state`.
 * **SST molecular subtypes** are not included. No gene, cluster or depth predictor of coupling to VIP survived correction (Calb2-type
-  cells: a trend, q = 0.16; `03` C).
+  cells: a trend, q = 0.16; `03` C). Within-subclass heterogeneity in response size is real (Task 2: genes explain
+  5–25 % of within-subclass differences in omitted-image and change responses, strongest in Vip). The rule models each
+  subclass as one population and leaves this out; adding gene-graded gains within VIP is future work.
 
 ---
 
@@ -184,7 +187,8 @@ independent test: the same transitions enter both numbers.
    Visual Behavior): new-image response patterns settle within the first session (+0.20 more than an already-familiar
    control, 5/5 mice). The SST-threshold mechanism proposed for it has weak evidence (component 2).
 3. **A missing expected input transiently widens the active set, mainly for familiar sequences.** On an omission step the active
-   set grows, with the extra cells drawn from the fixed subset *R*. For a novel sequence the widening is only 25–42 % as large,
+   set grows, with the extra cells drawn from the fixed subset *R*. For a novel sequence the widening is only 25–50 % as large
+   (depending on the measure: 25 % population omitted − expected; 42 % per cell vs grey; ≈ 50 % `vip_sst/` skip excess),
    and it recovers after one re-exposure. (Fixed top-k: no input means only recurrent dynamics at the same *k*, regardless of
    familiarity.) The release is driven by the measured VIP rise. A measured SST drop does not contribute (`δ_om` free).
 4. **State-dependent gating is stronger for familiar inputs.** VIP opposes SST more strongly for familiar inputs, so raising a

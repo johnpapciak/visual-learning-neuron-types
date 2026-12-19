@@ -95,3 +95,53 @@ Total: about 1 h of wording and caveats, plus two small re-runs (~1–2 h togeth
 **9. Vip–Chat with the correct held-out set** (small re-run, ~15 min from `per_cell_model_table.csv`)
 * Set `DISCOVERY_MOUSE` to the four discovery mice and rerun Step 7 on 782149 + 800792. Report it as a two-mouse
   check whatever it gives.
+
+---
+
+## Task 2 update (2026-12-19)
+
+Checked commit `0cfdeec` on `origin/thilinabalasooriya-task-2` (read-only, via `git show`). I verified every number
+below against the committed tables. I did not re-execute the notebooks: the re-run notebook's saved output includes
+its own passing check that it reproduces the official Step 4 omission results exactly.
+
+| Fix | Status | Evidence |
+|---|---|---|
+| 1. Vip–Chat not "replicated" | **Applied** | §0, §7, §10, abstract; slide 2 title "not yet replicated" |
+| 2. Hit − miss vs Task 1 | **Applied** | §0, §4, §10.6 |
+| 3. NEMO sentence | **Applied** | §10.6 ("one population per subclass … NEMO has no per-subclass rule") |
+| 4. "Novel day 2" | **Applied** | "B day 2 (second exposure)" throughout; code names kept |
+| 5. Sst omission caveat | **Applied** | §0, §3.1, §3.2, §6 |
+| 6. Traceability | **Applied** | `task-2/outputs/` (step 1–8 plus per-cell and per-ROI tables); v3 notebook re-saved with full-run outputs (`QUICK_TEST=False`, 64/140 significant, 2,002 cells, 20 shared genes); `post_reconciliation/task2_depth_check.py` and `depth_check.csv` |
+| 7. Cell-level p | **Applied** | §7 footnote, §9.4 |
+| 8. Image-size re-run | **Applied** | `fix8_omission_vs_image_size.csv` |
+| 9. Vip–Chat, correct held-out set | **Applied** | `fix9_vip_chat_independent.csv`, `fix9_vip_chat_per_mouse.csv` |
+
+**Re-run results**
+* **Sst, omitted image (familiar):** 24.5 % → **20.8 %** with each cell's repeat response controlled (CI 12.6–29.4 %,
+  held-out mouse 17.4 %), and 20.4 % with repeat and change controlled. By the decision rule in fix 8, the effect stands.
+  * It no longer conflicts with Tasks 3 and 4, because it is now described as the shape of Sst's dF/F after an omitted
+    image, possibly calcium kinetics (top genes Calb1/Calb2), not an Sst omission response.
+  * Whether it is omission coding is still open. Only an events-based re-run decides that, and it needs the 23 NWB
+    files (§11.2, optional).
+* **Vip, omitted image:** 18.1 % → 12.7 %. **Lamp5, omitted image:** 7.9 % → 2.8 % with the change response
+  controlled, so it is now reported as part of Lamp5's change effect.
+* **Vip–Chat, independent mice (782149 + 800792, 131 cells):** β = 0.0036 ± 0.0039, one-sided p = 0.18, positive in 1/2
+  (ρ −0.04 and +0.12). It is now described as a lead, "consistent with the link but not an independent replication".
+  Note: 782149's ρ is −0.04 in the committed table (−0.02 in the earlier write-up).
+
+**Still open (wording, ~10 min)**
+1. **Abstract, `TASK2_FULL_RESULTS.md` l. 333:** "The largest effects were for Sst and Vip omitted-image responses (21%
+   and 13% after controlling for image-response size)." Calling it an Sst "omitted-image response" contradicts
+   Tasks 3/4 and your own §3.1. Suggested: "… for Vip omitted-image responses (13 %) and for Sst cells' dF/F after an
+   omitted image (21 %; possibly calcium kinetics, since Sst shows no omission response on events), after controlling
+   for image-response size."
+2. **Slide 2 (`Task2_slides_7-9_v2.pptx`):** "Task 1. Omitted images separated subclasses best, and they are also where
+   genes explain most within a subclass." In Task 1, *repeated* images separate subclasses best (median ε² 0.454),
+   then omitted images (0.311). Suggested: "Task 1. Omitted images are among the responses that separate subclasses
+   most (second to repeated images), and they are also where genes explain most within a subclass."
+
+**Optional, not required for consistency:** the events-based Sst re-run (§11.2); a run with a different `SEED` (§11.4).
+
+**Effect on the audit:** `overview.md` claim rows 7, 8, 9, 11 and 12 and `narrative.md` point 2 were updated. Row 9
+is now "moderate" for the dF/F statement and "not supported" as omission coding. Row 12 stays "weak" and is no longer
+contradicted.

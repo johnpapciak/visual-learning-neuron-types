@@ -51,6 +51,14 @@ documents and never appear in Tasks 1–3.
 is controlled (small re-run), and (b) Vip–Chat independent replication. A re-run with the correct held-out set is
 small, but only two independent mice exist, so it stays preliminary whatever the re-run gives.
 
+**Update 2026-12-19 (Task 2 revision, commit `0cfdeec` on `origin/thilinabalasooriya-task-2`).** Items 1 and 7
+are resolved. Vip–Chat is now described as a lead that is not replicated (independent mice: p = 0.18, 1/2 positive).
+The full-run tables, the re-saved full-run notebook and the depth-check script are committed. Item 5 is resolved for
+Task 2 by wording plus a re-run: the Sst effect survives image-size control (20.8 %) and is now described as dF/F
+shape, possibly calcium kinetics. Whether it is omission coding stays open (an events re-run needs the NWB data).
+Two new wording issues remain; see the update note in `task2_fixes.md`. Items 2–4, 6 and 8 concern other tasks and
+are unchanged.
+
 ---
 
 ## Claims table
@@ -73,12 +81,12 @@ T1–T4 = tasks; "+" supports, "−" contradicts, "·" not tested. CC = `crossch
 | 4 | Pvalb change responses larger for novel B than familiar A | **moderate** (T1 mixed model +0.027 dF/F, first sessions, 5 mice; T4: 6/6, sign-flip p = 0.031, events t-test p = 0.13) | + | · | + (5/5 image response up) | + | T1 cell 13/16; `task4_oe/01…ipynb` §5; README l. 109–110 |
 | 5 | Hit − miss response differs little between subclasses and its sign varies by mouse | **moderate** (T1 ε² 0.014). "All subclasses lower on hits" (`_oe` cell 60, one mouse, events) is **not supported** across mice | + | + (genes add ≈ 0) | · | · | T1 cell 16; audit tally of `neuron_features.csv` (OPHYS_1: hit − miss < 0 in 2–4/6 mice per subclass) |
 | 6 | "Lamp5 has the largest change response" | **not supported** as a general claim: true in mouse 800995 only; Sst largest in 4/6 mice | − | · | · | · | `visual_learning_eda.ipynb` / `_oe` cell 40; audit tally of `neuron_features.csv` |
-| 7 | Within-subclass responses are reliable (split-half 0.85–0.99; day-to-day 0.55–0.90; hit − miss weakest, 0.46–0.62) | **moderate** (full-run tables not in repo; quick-test outputs agree) | · | + | · | · | `TASK2_FULL_RESULTS.md` §2 |
-| 8 | Genes add 5–25 % beyond the subclass label within Vip, Sst and Lamp5 (omission, change); positive in held-out mice | **moderate** (cell-level stats; full-run tables not in repo) | · | + | · | · | `TASK2_FULL_RESULTS.md` §0, §3 |
-| 9 | Strongest gene effect: Sst omission (24.5 %) | **weak**: dF/F 0–0.75 s minus −0.25–0 s, which for Sst mostly measures the missing image response | · | + | − (Sst skip excess ≈ 0 on events) | − | `TASK2_FULL_RESULTS.md` l. 68; `combined_findings_draft.md` l. 84–87 |
+| 7 | Within-subclass responses are reliable (split-half 0.85–0.99; day-to-day 0.55–0.90; hit − miss weakest, 0.46–0.62) | **moderate** (one analysis; now traceable to `task-2/outputs/step1_reliability.csv`, `step2_pooling.csv`) | · | + | · | · | `TASK2_FULL_RESULTS.md` §2 |
+| 8 | Genes add 5–25 % beyond the subclass label within Vip, Sst and Lamp5; positive in held-out mice. After controlling each cell's image-response size: Vip omitted image 18.1 → 12.7 %; Lamp5's omitted-image effect merges into its change effect (7.9 → 2.8 %); Lamp5 change 15.1 % | **moderate** (cell-level stats; traceable to `task-2/outputs/step4_main_results.csv` and `post_reconciliation/outputs/fix8_*.csv`) | · | + | · | · | `TASK2_FULL_RESULTS.md` §0, §3.1 |
+| 9 | Genes predict Sst cells' dF/F after an omitted image beyond image-response size (24.5 % → 20.8 % with each cell's repeat response controlled; held-out mouse 17.4 %) | **moderate** for this statement. **Not supported** as Sst *omission coding*: Sst has no omission response on events, and the top genes (Calb1, Calb2) are calcium buffers, so the effect may be dF/F kinetics. Only an events-based re-run (needs the NWB data) can decide | · | + (now worded as dF/F, interpretation open) | · (no conflict with the current wording) | · | `TASK2_FULL_RESULTS.md` §3.1; `post_reconciliation/outputs/fix8_omission_vs_image_size.csv` |
 | 10 | Genes add < 5 % for hit − miss (Pvalb, Vip, Lamp5; < 10–20 % for Sst) | **moderate** (power-bounded null) | + (label also ≈ 0) | + | · | · | `TASK2_FULL_RESULTS.md` §4 |
-| 11 | About half of each Pvalb gene effect is depth | **moderate** (extra check, script not in repo) | · | + | · | · | `TASK2_FULL_RESULTS.md` §5 |
-| 12 | Vip cells with more Chat raise their omission response more from first to second B session | **weak**: found in 4 mice (pooled ρ 0.22, 4/4); independent mice 800792 +0.10 to +0.24 (p ≈ 0.06), 782149 −0.02. Task 2's "replicated in 5 held-out mice" **contradicted** | · | + (claims replication) | − (only 2 independent mice) | · | `TASK2_FULL_RESULTS.md` §7; `vip_sst/results/group_chat.csv`; combined draft l. 60–66 |
+| 11 | About half of each Pvalb gene effect is depth | **moderate** (now traceable: `post_reconciliation/task2_depth_check.py`, `depth_check.csv`) | · | + | · | · | `TASK2_FULL_RESULTS.md` §5 |
+| 12 | Vip cells with more Chat raise their omission response more from first to second B session | **weak** (lead for future work): found in 4 mice (pooled ρ 0.22, 4/4). Independent mice only (782149 + 800792, 131 cells): β = 0.0036 ± 0.0039, one-sided p = 0.18, positive in 1/2 (ρ −0.04 and +0.12) | · | + (now: not replicated) | + (agrees) | · | `TASK2_FULL_RESULTS.md` §7; `post_reconciliation/outputs/fix9_*.csv`; `vip_sst/results/group_chat.csv` |
 | 13 | Chat predicts the VIP pre-image ramp | **not supported** (p = 0.46) | · | + | · | · | `TASK2_FULL_RESULTS.md` §7 |
 | 14 | Earlier ridge null (R² ≈ 0) | **superseded**: one mouse (800995), one OPHYS_1 session, change response only, Pvalb/Vip, events 0–0.75 s, no reliability check. Single-mouse join, so not affected by the cell-51 bug. Consistent with Task 2's small change effects (Pvalb 5.0 %, Vip 6.3 %) | · | + | · | · | `_oe` cells 58–60 |
 
@@ -199,6 +207,7 @@ With 5 or 6 mice an exact sign test cannot go below p = 0.0625 or 0.031.
 | ... in all sessions | 2,277 (Pvalb 798, Vip 718, Lamp5 551, Sst 210); 2,318 with Sncg 41 | Task 1 |
 | ... in OPHYS sessions only | 2,087 | audit count |
 | ... with familiar (O1) data | 1,785 (Pvalb 601, Vip 601, Lamp5 441, Sst 142) | Task 2's familiar table, reproduced |
+| ... in Task 2's full model table | 2,002 (all five subclasses including Sncg; O1 and both O4 sessions) | Task 2 v3 notebook, saved full-run output |
 | Sst cells in Task 3 | 163: HCR ids claimed by > 1 track or ROI are dropped; label must be confident in every session | Task 3 |
 | SST cells per session | 13–35 (Task 4 range), median 18 (Task 3); 782149 1–6 (median ≈ 4.5) | Tasks 3, 4 |
 
@@ -219,7 +228,7 @@ mouse", "~2,500", "~2,118"). Cell 51 joins labels on `hcr_id` alone, so HCR ids 
 |---|---|
 | `overview.md` | This audit |
 | `narrative.md` | One-page project story for the presentation and report |
-| `task1_fixes.md` | Jack: 2 wording, 5 caveat, 1 optional small re-run |
-| `task2_fixes.md` | Thilina: 4 wording, 3 caveat, 2 small re-runs |
+| `task1_fixes.md` | John: 2 wording, 5 caveat, 1 optional small re-run |
+| `task2_fixes.md` | Thilina: 4 wording, 3 caveat, 2 small re-runs (all applied as of 2026-12-19; 2 wording items remain, see its update note) |
 | `task3_fixes.md` | Charan: 6 wording, 3 caveat (README and `combined_findings_draft.md`) |
 | `task4_fixes.md` | Omar: 2 wording, 3 caveat (Task 4 docs and `visual_learning_eda_oe.ipynb`) |

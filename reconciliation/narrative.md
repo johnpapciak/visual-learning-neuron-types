@@ -15,8 +15,13 @@ OPHYS_4), B repeated with reward largely absent (OPHYS_6).*
 
 **2. Within a subclass, genes add a modest amount beyond the label (Task 2).**
 * Cell-to-cell differences are reliable across days.
-* A 14–16-gene panel predicts about 5–25 % of them for omitted-image and change responses in Vip, Sst and Lamp5,
-  including in mice left out of the fit. About half of each Pvalb effect is explained by cortical depth.
+* A 14–16-gene panel predicts about 5–25 % of them, including in mice left out of the fit. This holds even after
+  controlling each cell's image-response size:
+  * Vip omitted-image responses: 13 %;
+  * Lamp5 change responses: 15 %;
+  * Sst cells' dF/F after an omitted image: 21 %. Sst has no omission response on events, so this may reflect
+    calcium-signal kinetics rather than omission coding.
+* About half of each Pvalb effect is explained by cortical depth.
 * Hit-versus-miss coding is barely separated by subclass (0.01) and not predicted by genes (< 5 %, an effect size the
   design could detect).
 * A link between Chat and the familiarization of Vip omission responses is a lead for future work, not a replicated
