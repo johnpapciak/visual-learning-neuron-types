@@ -84,8 +84,9 @@ removing the image-locked response, running speed, and activity shared with Pval
      (`crosscheck_vip_sst/comparison.md` §4.1).
 5. **The VIP omission response needs a familiar sequence and lives in a stable set of cells.**
    * It drops with novel images: to 25–50 % of its familiar size depending on the measure (25 % population omitted −
-     expected; 42 % per cell vs grey; ≈ 50 % `vip_sst/` skip excess) (6/6, q = 0.004–0.013).
-   * It recovers to 78–83 % after one more session (6/6, q = 0.016–0.026).
+     expected; 42 % per cell vs grey; ≈ 50 % `vip_sst/` skip excess). Drop: population omitted − expected 5/5 mice,
+     q = 0.013; per cell vs grey 6/6, q = 0.004.
+   * It recovers to 78–83 % after one more session (population 5/5, q = 0.026; per cell 6/6, q = 0.016).
    * Recovery is mostly the *same* cells strengthening: ≈ 83 % from cells that were already responsive (q = 0.018).
    * The responding cells are largely the same with familiar A and re-familiarised B (ρ = 0.81, q < 0.0001).
 6. **Novelty weakens VIP–SST opposition in quiet periods.** When stationary, the partial correlation rises by +0.15 with novel
@@ -98,10 +99,11 @@ removing the image-locked response, running speed, and activity shared with Pval
 8. **Familiarity changes responses in opposite directions for different subclasses.**
    * Vip and Lamp5 image responses jump with novel images (+78 %, +83 %; 6/6, q = 0.020–0.027).
    * Vip omission responses drop with novel images (6/6, q = 0.041; confirmed by `vip_sst/`). Pvalb's do too on this
-     measure (6/6), but not on `vip_sst/`'s skipped-minus-shown events measure (1/4 mice up).
+     measure (6/6), but not on `vip_sst/`'s skipped-minus-shown events measure (3/4 mice down, not significant).
    * (The SST rise with training is now under Moderate.)
-9. **Which pattern fits each subclass.** For Vip and Lamp5, a cell's change is predicted mainly by stimulus history
-   (familiarity) (held-out-mouse skill 0.26–0.30, 6/6, q ≤ 0.011).
+9. **Which pattern fits each subclass.** Stimulus history significantly predicts how Vip and Lamp5 cells change
+   (held-out skill 0.26–0.30, 6/6, q ≤ 0.011), though not significantly better than a cell's starting level
+   (Vip q = 0.23, Lamp5 q = 0.072).
 
 ### Moderate (same sign in ≥ 5/6 mice, but not significant after correction, or dependent on one mouse or test family)
 
@@ -128,10 +130,11 @@ removing the image-locked response, running speed, and activity shared with Pval
 
 ### Not supported
 
-* **Homeostatic set-point plasticity.** Cells above their population's level decrease and cells below increase (slopes ≈ −0.3,
-  q ≤ 0.004). But the same reversion appears **between two sessions with no stimulus change** (−0.28 to −0.32), so it is
-  general day-to-day reversion. It cannot be separated from measurement variation and is not tied to learning. It is left
-  out of the rule.
+* **Homeostatic set-point plasticity (inconclusive).** Cells above their population's level decrease and cells below
+  increase (slopes ≈ −0.3, q ≤ 0.004). But reversion also appears **between two sessions with no stimulus change**
+  (no-change controls combined: −0.28 to −0.32, q ≤ 0.046), although between the two familiar OPHYS 1 sessions it is only
+  weak and not significant (−0.07 to −0.20). So the reversion can't be attributed to learning: it cannot be separated
+  from day-to-day measurement variation with these data. It is left out of the rule.
 * **A raw VIP–SST anticorrelation.** The raw correlation is slightly positive.
 * **An SST dip below grey while an expected image is missing.** It came from the reference window (Solid 4).
 * **A trial-by-trial "VIP ramps, then SST dips" before expected images** (ramp coupling +0.06, n.s.).
@@ -146,7 +149,7 @@ removing the image-locked response, running speed, and activity shared with Pval
     VIP minus Lamp5: 5/6 more negative, q = 0.33. VIP minus Pvalb: 3/6, q = 0.49. The VIP–SST asymmetry itself: 3/6,
     q = 0.36.
   * The events result may come from cell-type differences in deconvolution and is below one frame, so directionality is
-    not established (`crosscheck_vip_sst/step5_lag_dff.py`).
+    not established (`crosscheck_vip_sst/comparison.md`, addendum; tables in `crosscheck_vip_sst/out/step5_*.csv`).
 * **Changes in the VIP–SST lead–lag pattern with learning** (q ≥ 0.17).
 
 **Future work (not done):** ensemble analysis, starting with co-activity between pairs of tracked neurons. No result in
@@ -187,9 +190,12 @@ This analysis was cross-checked against an independent analysis of the same data
 Replace NEMO's fixed top-k cap with four parts (`inhibition_rule.md`):
 
 1. An **effective cap that is about 1.6–1.8 × larger for novel inputs** and shrinks, input by input, over roughly one
-   session's exposure (fast PV/Lamp5-like inhibition).
+   session's exposure (fast inhibition; its novelty dependence is set by the Vip and Lamp5 novelty responses, as Pvalb's
+   rise is not significant alone).
 2. A **slower SST-like threshold that grows with familiarity** (weak evidence: it depends on the response measure).
-3. **VIP opposition to SST that about doubles from novel to familiar inputs**, is ~1.5 × stronger while an input is present,
+3. **VIP opposition to SST that may roughly double from novel to familiar inputs** (weak: the ≈ 2× compares means over
+   different mouse sets, and the paired familiar → novel change is not significant, +0.079, 5/5, q = 0.14), is ~1.5 ×
+   stronger while an input is present,
    with no assumed lead of VIP over SST (directionality was not supported on dF/F). (Specificity to VIP over Lamp5 is not
    established.)
 4. A **transient release** when an expected input is missing, driven by the VIP rise: the active set widens on a fixed
@@ -235,25 +241,11 @@ The rule makes four predictions that differ from fixed top-k:
 
 ---
 
-## Reproducing
+## Reproducibility note
 
-Environment: conda env `coms` (`environment.yml`), plus `nbconvert` (already in the env). Data stream from the public
-`aind-open-data` bucket. Run from the repository root:
-
-```bash
-python task4_oe/step1_roi_precheck.py      # ~1.5 min: ROI mapping check, all 78 sessions
-python task4_oe/step1_extract.py           # ~6 min, 4 workers: Step 1 products → data/sessions/
-python task4_oe/step2b_extract_sst.py      # several minutes, 4 workers: per-neuron SST traces → data/neuron_traces/
-python task4_oe/step2b_compute.py          # ~1.5 min: Step 2b measures → data/step2b_*.csv
-cd task4_oe && python build_notebooks.py 01 02 03 04
-for nb in 01_step1_building_block 02_step2_vip_sst 03_step2b_vip_sst_deeper 04_step3_plasticity; do
-  jupyter nbconvert --to notebook --execute --inplace $nb.ipynb; done
-```
-
-Use the `coms` environment's `jupyter`. Notebook 02 computes and caches `data/step2_session_measures.csv` on its first run.
-Notebook 04 recomputes the Step 3 neuron table in memory if `data/step3_neuron_sessions.csv.gz` is missing (it does not save
-it). The notebooks are generated from `build_notebooks.py`,
-`build_nb02.py`, `build_nb03.py` and `build_nb04.py`, so edit those rather than the `.ipynb` files.
+The notebooks, figures and Markdown files in this folder are the final record; use them as they are. The notebooks were
+generated and executed by local extraction and notebook-generator scripts that are not included in the repository, so
+they are not meant to be re-run or regenerated. Their saved outputs carry every number quoted here.
 
 ---
 
@@ -271,8 +263,6 @@ it). The notebooks are generated from `build_notebooks.py`,
 | `t4lib.py` | Shared paths, session table, S3 access, ROI check, extraction, common time axis |
 | `t4step2.py`, `t4step2b.py`, `t4step3.py` | Analysis functions for Steps 2, 2b, 3 |
 | `t4plot.py` | Figure style (validated colour-blind-safe palette, direct labels) |
-| `step1_roi_precheck.py`, `step1_extract.py`, `step2b_extract_sst.py`, `step2b_compute.py` | Extraction and computation scripts |
-| `build_notebooks.py`, `build_nb02.py`, `build_nb03.py`, `build_nb04.py` | Notebook sources |
 | `figures/step1_aligned_population.png` | Population traces around images, changes, omissions (familiar vs novel) |
 | `figures/step2_fig1_vip_sst_correlation.png` | VIP–SST correlation: example, partial correlation by pair, vs null |
 | `figures/step2_fig2_expected_omitted.png` | VIP and SST around expected and omitted images; split by VIP ramp |
@@ -284,4 +274,4 @@ it). The notebooks are generated from `build_notebooks.py`,
 | `figures/step3_fig2_homeostasis.png` | Homeostatic test with no-stimulus-change controls |
 | `figures/step3_fig3_stimulus_vs_homeostatic.png` | Stimulus-specific changes and model comparison |
 | `figures/step3_fig4_vip_omission_sst_opposition.png` | VIP omission responses in tracked cells; per-cell SST opposition |
-| `data/` → `~/task4_data` (git-ignored) | `sessions/` per-session products; `neuron_traces/` SST traces; `sessions.csv`, `extract_summary.csv`, `roi_precheck.csv`, `step2*_*.csv`, `step3_neuron_sessions.csv.gz` |
+| `data/` → `~/task4_data` (local only, git-ignored; not shared) | `sessions/` per-session products; `neuron_traces/` SST traces; `sessions.csv`, `extract_summary.csv`, `roi_precheck.csv`, `step2*_*.csv`, `step3_neuron_sessions.csv.gz` |

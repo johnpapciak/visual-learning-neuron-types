@@ -23,8 +23,8 @@ NEMO (the assembly calculus) has these parts:
 
 We keep the connectivity and the Hebbian plasticity, and replace the fixed cap with four inhibitory components.
 
-1. **Fast inhibition sets a familiarity-dependent cap.** Fast, PV-like inhibition (Pvalb, and Lamp5, which behaved the
-   same way) fixes how many cells may fire. That number is not fixed: it is **larger for a novel input and shrinks as that
+1. **Fast inhibition sets a familiarity-dependent cap.** Fast inhibition fixes how many cells may fire. Its novelty
+   dependence is set by the Vip and Lamp5 novelty responses (Pvalb's rise is not significant alone). That number is not fixed: it is **larger for a novel input and shrinks as that
    particular input becomes familiar**. A new input gets a large active set again, even after other inputs have become
    familiar.
 2. **A slower SST-like threshold grows with familiarity.** SST-like inhibition sets a threshold that a cell's input must
@@ -32,7 +32,8 @@ We keep the connectivity and the Hebbian plasticity, and replace the fixed cap w
    familiar assemblies. *Evidence is weak.* The SST rise is significant for the raw response at OPHYS 1 only. It is 4/6
    mice and n.s. after subtracting pre-image activity, matching `vip_sst/`.
 3. **VIP opposes SST, more so with familiarity.** VIP-like activity lowers the SST threshold (disinhibition). This
-   **opposition is weaker for novel inputs and becomes stronger with familiarity**. Whether VIP acts before SST is
+   **opposition is weaker for novel inputs and becomes stronger with familiarity** (*evidence for the size of this change
+   is weak*, §3). Whether VIP acts before SST is
    **free**: an apparent 0.07 s lead on events did not hold on dF/F. The opposition is measured as a partial correlation after removing Pvalb/Lamp5 activity, and it is
    not significantly stronger than the same measure for Lamp5–SST, so specificity to VIP is not established.
 4. **A missing expected input causes a brief release, driven by VIP.** When an expected input is **missing** from a
@@ -108,20 +109,20 @@ set-B session; "O6" = set B repeated, largely unrewarded.
 | Parameter | Value | Measurement it comes from | Evidence | Source |
 |---|---|---|---|---|
 | `k_fam` | free (NEMO's k) | — | free | — |
-| `d_nov` | **0.62–0.83** (novel cap ≈ 1.6–1.8 × familiar) | Fast-interneuron image responses at the switch familiar A → novel B: Pvalb +62 %, Vip +78 %, Lamp5 +83 % | Vip and Lamp5 **significant** (q = 0.027, 0.020; 6/6 mice); Pvalb **consistent** (6/6, q = 0.066) | `04` §3.3; `step3_fig3_stimulus_vs_homeostatic.png`, `step3_fig1_responses.png` |
+| `d_nov` | **0.62–0.83** (novel cap ≈ 1.6–1.8 × familiar) | Vip and Lamp5 novelty responses at the switch familiar A → novel B (Vip +78 %, Lamp5 +83 %); Pvalb's rise (+62 %) is not significant alone | Vip and Lamp5 **significant** (q = 0.027, 0.020; 6/6 mice); Pvalb **consistent** (6/6, q = 0.066) | `04` §3.3; `step3_fig3_stimulus_vs_homeostatic.png`, `step3_fig1_responses.png` |
 | — (check) | familiar A vs early training: −19 % to −28 % | T3 → O1: Pvalb −19 %, Vip −28 %, Lamp5 −25 % | **consistent** (5–6/6 mice, q = 0.05–0.07) | `04` §3.3 |
 | — (check) | Task 1 cross-check | Pvalb change responses larger for novel B than familiar A with the new event measure | **consistent** (6/6 mice, sign-flip p = 0.031) | `01` §5 |
 | `τ_f` | **≈ 1.1–1.6 sessions of exposure** (≈ 650–950 presentations per image) | One session of B already lowers responses by 18–27 % (Pvalb −18 %, Vip −27 %, Lamp5 −25 %). With `d_nov` above, this implies f ≈ 0.47–0.60 after one session | Vip, Lamp5 **consistent** (6/6, q = 0.051); Pvalb consistent (5/6, q = 0.12) | `04` §3.3 |
 | `a_sst` | **≈ 0.15–0.5** (≈ 0.3 from the one significant comparison, T3 → O1, taking f(T3) ≈ 0.55) | SST image responses *rise* with familiarity: +13 % T3 → O1; +24 % O4 → O4 2nd; −13 % familiar A → novel B (1/0.87 − 1 ≈ 0.15) | **weak**: T3 → O1 significant only for the raw 0–0.5 s response (6/6, q = 0.027). After subtracting pre-image activity: +12 %, 4/6, n.s. T3 → T4+T5: +8 %, 4/6, n.s. This matches `vip_sst/` (4/6, p = 0.21). Others **consistent** (5/6, n.s.) | `04` §3.1, §3.3; `step3_fig1_responses.png`; `crosscheck_vip_sst/comparison.md` §4.3 |
 | `θ0` | free | Absolute inhibitory weight is not measurable from activity | free | — |
-| `o_fam / o_nov` | **≈ 2.0** (opposition strength 0.154 vs 0.077) | Opposition strength = −(partial VIP–SST r): T3 0.102 → O1 0.154; novel B 0.077; B 2nd 0.123; O6 0.127 | Increase T3 → O1: residual r **significant** (6/6, q = 0.026); partial **consistent** (q = 0.07; q = 0.019 without mouse 782149). Novel weakening **significant in stationary periods** (+0.15, 5/5, q = 0.011), consistent overall (5/5, q = 0.14). Same SST cells: +0.015 (6/6, q = 0.026–0.059). Caveat: the partial is not significantly more negative for VIP–SST than for Lamp5–SST (p = 0.15; `vip_sst/` p = 0.076), so the ratio may partly reflect the removal of shared activity | `02` §2.3 table; `03` A; `04` §3.6; `step2_fig3_across_conditions.png`, `step2b_figA_epochs.png`, `step3_fig4_vip_omission_sst_opposition.png` |
+| `o_fam / o_nov` | **≈ 2.0** (opposition strength 0.154 vs 0.077) | Opposition strength = −(partial VIP–SST r): T3 0.102 → O1 0.154; novel B 0.077; B 2nd 0.123; O6 0.127. The ≈ 2× compares means over different mouse sets (O1: 6 mice; novel B: 5) | **weak**: the paired familiar → novel change is not significant (+0.079, 5/5, q = 0.14). Increase T3 → O1: residual r **significant** (6/6, q = 0.026); partial **consistent** (q = 0.07; q = 0.019 without mouse 782149). Novel weakening **significant in stationary periods** (+0.15, 5/5, q = 0.011), consistent overall (5/5, q = 0.14). Same SST cells: +0.015 (6/6, q = 0.026–0.059). Caveat: the partial is not significantly more negative for VIP–SST than for Lamp5–SST (p = 0.15; `vip_sst/` p = 0.076), so the ratio may partly reflect the removal of shared activity | `02` §2.3 table; `03` A; `04` §3.6; `step2_fig3_across_conditions.png`, `step2b_figA_epochs.png`, `step3_fig4_vip_omission_sst_opposition.png` |
 | `o_nov` (absolute) | free | Partial r is a correlation, not a weight; only the ratio is constrained | free | — |
 | `λ_img` | **≈ 1.5** | Opposition is stronger while an image is on screen (partial r −0.16) than in grey (−0.11) | **significant** (5/6, q = 0.019) | `03` A; `step2b_figA_epochs.png` |
-| VIP → SST order (`d`) | **free** (0 or 1 step) | Events: VIP–SST correlation most negative ≈ 0.07 s after VIP, asymmetry larger than both control pairs (6/6, q = 0.031–0.034), below one imaging frame. dF/F (same sessions, controls and tests): VIP–SST more asymmetric than both controls in only 2/6 mice. VIP − Lamp5: 5/6 more negative, q = 0.33. VIP − Pvalb: 3/6, q = 0.49 | **not supported** (events only; may reflect cell-type deconvolution kinetics) | `03` B; `crosscheck_vip_sst/step5_lag_dff.py`, `out/step5_family_dff_all_mice.csv` |
+| VIP → SST order (`d`) | **free** (0 or 1 step) | Events: VIP–SST correlation most negative ≈ 0.07 s after VIP, asymmetry larger than both control pairs (6/6, q = 0.031–0.034), below one imaging frame. dF/F (same sessions, controls and tests): VIP–SST more asymmetric than both controls in only 2/6 mice. VIP − Lamp5: 5/6 more negative, q = 0.33. VIP − Pvalb: 3/6, q = 0.49 | **not supported** (events only; may reflect cell-type deconvolution kinetics) | `03` B; `crosscheck_vip_sst/comparison.md` (addendum), `crosscheck_vip_sst/out/step5_family_dff_all_mice.csv` |
 | `g_om` | VIP **+48 % to +100 %** depending on the reference | VIP during a missing image (0–0.25 s) vs grey before regular images (+60 %; +88 % for 0.25–0.75 s), vs the omission trials' own pre-window (+48 %) and vs the pre-task grey screen (+100 %) | **significant** under every reference (6/6) | `03` Quick 1; `step2_fig2_expected_omitted.png`; `crosscheck_vip_sst/comparison.md` §4.1 |
 | `δ_om` | **free** (0 allowed) | No SST drop was measured. The earlier −24 % was against grey before regular images, which deconvolution inflates with the next image's response. Against the omission trials' own pre-window SST is +7 % (1/6 mice lower), and `vip_sst/`'s dF/F shows no deficit | free (earlier value withdrawn) | `crosscheck_vip_sst/comparison.md` §4.1 |
-| `G_nov` | **≈ 0.25–0.5** | VIP omission response in the first novel-B session relative to familiar A: 0.25 (population, omitted − expected), 0.42 (per cell, omission − grey) or ≈ 0.5 (`vip_sst/` skip excess) | **significant** drop (6/6, q = 0.004–0.013) | `02` §2.3, `04` §3.5; `step3_fig4_vip_omission_sst_opposition.png` |
-| recovery of `G` | 0.78–0.83 after one re-exposure; 0.90–0.93 in O6 | Same measures, second B session and O6 | **significant** (6/6, q = 0.016–0.026) | `02` §2.3, `04` §3.5 |
+| `G_nov` | **≈ 0.25–0.5** | VIP omission response in the first novel-B session relative to familiar A: 0.25 (population, omitted − expected), 0.42 (per cell, omission − grey) or ≈ 0.5 (`vip_sst/` skip excess) | **significant** drop (population 5/5, q = 0.013; per cell 6/6, q = 0.004) | `02` §2.3, `04` §3.5; `step3_fig4_vip_omission_sst_opposition.png` |
+| recovery of `G` | 0.78–0.83 after one re-exposure; 0.90–0.93 in O6 | Same measures, second B session and O6 | **significant** (second B session: population 5/5, q = 0.026; per cell 6/6, q = 0.016. O6: population 5/5, q = 0.002; per cell 6/6, q = 0.004) | `02` §2.3, `04` §3.5 |
 | `R` (fixed subset) | the same cells across inputs | The cells carrying VIP omission responses are the same with familiar A and re-familiarised B (Spearman ρ = 0.81; log odds ratio 3.4). ≈ 83 % of the recovery comes from cells that were already responsive. 73 % (novel) to 94 % (familiar) of VIP cells pass the per-cell test | **significant** (6/6, q ≤ 0.001; stayers > joiners q = 0.023) | `04` §3.5 |
 | size of `R` among excitatory cells | free | We do not observe which excitatory cells the VIP → SST pathway releases | free | — |
 | `r_om` | **≈ 0.2–1.0** | Fast-interneuron activity during a missing image vs an expected image in familiar sessions: Pvalb 0.0105 vs 0.0088 (+19 %), Lamp5 0.0134 vs 0.0067 (+100 %) | **descriptive** (not tested) | `04` §3.1 tables |
@@ -165,7 +166,8 @@ independent test: the same transitions enter both numbers.
   SST threshold conflicts with this, so running is not used to set `vip_state`.
 * **SST molecular subtypes** are not included. No gene, cluster or depth predictor of coupling to VIP survived correction (Calb2-type
   cells: a trend, q = 0.16; `03` C). Within-subclass heterogeneity in response size is real (Task 2: genes explain
-  5–25 % of within-subclass differences in omitted-image and change responses, strongest in Vip). The rule models each
+  5–25 % of within-subclass differences in omitted-image and change responses, largest for Sst's dF/F trace shape (possibly calcium kinetics) and
+  Vip omission responses). The rule models each
   subclass as one population and leaves this out; adding gene-graded gains within VIP is future work.
 
 ---

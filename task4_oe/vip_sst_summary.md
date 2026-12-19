@@ -62,15 +62,12 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
    * It is strongest while an image is on screen (partial r −0.16 vs −0.11 in grey; 5/6 mice, q = 0.019).
    * It is slightly stronger when the mouse is disengaged (6/6, q = 0.020).
    * *Figure: `step2b_figA_epochs.png`*
-5. **Opposition strengthens with training.** From T3 to OPHYS 1 the residual correlation falls by 0.12 (6/6 mice, q = 0.026).
-   The partial correlation becomes more negative (−0.10 → −0.15). That partial change passes correction without mouse 782149
-   (q = 0.019) but not with it (q = 0.07).
-6. **Novel images weaken the opposition, mainly during quiet periods.**
+5. **Novel images weaken the opposition, mainly during quiet periods.**
    * When stationary, the partial correlation rises by +0.15 from familiar A to novel B (5/5 mice, q = 0.011).
    * It strengthens again on the second B session (−0.10, 5/5, q = 0.027).
    * During image and grey epochs, the same direction is seen in 5/5 mice but is not significant (q ≈ 0.10).
    * *Figure: `step2b_figA_epochs.png`*
-7. **After removing Pvalb/Lamp5 activity, most single SST cells are anti-coupled to VIP, along a continuum.**
+6. **After removing Pvalb/Lamp5 activity, most single SST cells are anti-coupled to VIP, along a continuum.**
    * Of 199 SST cells, 149 are significantly anti-coupled to the VIP population under a calibrated null, and 34
      positively coupled. The mean cell is anti-coupled in 6/6 mice (q = 0.048).
    * 123 cells are also anti-coupled to Lamp5. Only 51 are anti-coupled to VIP but not to Lamp5.
@@ -81,6 +78,9 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
 
 ## Trends (consistent sign, but not significant after correction)
 
+* **Opposition strengthens with training (population).** From T3 to OPHYS 1 the residual correlation falls by 0.12
+  (6/6 mice, q = 0.026). The partial correlation becomes more negative (−0.10 → −0.15), but that change passes correction
+  only without mouse 782149 (q = 0.019; q = 0.07 with all mice).
 * **The same SST cells' opposition to VIP strengthens from T3 to OPHYS 1** (132 tracked cells, 6/6 mice, p = 0.010,
   **q = 0.059**). Their coupling to Lamp5 does not change (3/6). The opposition weakens with novel B (4/6 mice, q = 0.17).
 * **Molecular correlates of a cell's opposition.**

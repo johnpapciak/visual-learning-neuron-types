@@ -2,8 +2,9 @@
 
 **Analyses compared:** `task4_oe/` ("A", Omar) and `vip_sst/` ("B", Charan). Same dataset (Allen Visual Learning,
 6 HCR-typed mice). This note aims to reconcile the two, not to judge between them. Every number below comes from a
-saved output of A or B, or from a script in this folder (`step2_compare.py`, `step3a_omission_dip.py`,
-`step3b_cell_coupling.py`, `step3c_sst_baseline.py`; tables in `out/`, logs in `out_step*.log`). Neither analysis
+saved output of A or B, or from a local script (`step2_compare.py`, `step3a_omission_dip.py`,
+`step3b_cell_coupling.py`, `step3c_sst_baseline.py`). The scripts and their logs are local only and not shared; the
+tracked tables in `out/` carry every number. Neither analysis
 folder was modified or re-run. B's derived data are not on this machine (about a 10 GB download), so B's numbers are
 taken from its saved CSVs and its code was not re-run.
 
@@ -354,9 +355,11 @@ Each item, and how it bears on A's candidate rule (`task4_oe/inhibition_rule.md`
   hundreds of presentations (B) and A's τ_f.
 
 **Conflicting or differently set parameters**
-* **Step size and the VIP lead.** A sets "VIP acts one step ahead" from a 0.07 s lag. At B's ≈ 20 ms step that is
-  3–4 steps, and the lag is below one imaging frame (A's own caveat).
-* **δ_om (SST release 0.24).** Not supported as a timed release (4.1). B finds no Sst excess at skips.
+* **Step size and the VIP lead (withdrawn).** A originally set "VIP acts one step ahead" from a 0.07 s lag. At B's
+  ≈ 20 ms step that is 3–4 steps, and the lag is below one imaging frame (A's own caveat). The lead did not hold on dF/F
+  (addendum), and A's rule now leaves the VIP lead free.
+* **δ_om (SST release 0.24; withdrawn).** Not supported as a timed release (4.1). B finds no Sst excess at skips. A's rule
+  now leaves δ_om free.
 * **o_fam / o_nov ≈ 2** from partial correlations. B's work and 3.1 show the partial is not specific to VIP vs Lamp5,
   so the ratio may reflect shared-activity removal as much as VIP→SST.
 * **a_sst.** B finds no Sst change with training or novel B in this dataset (p = 0.21, 0.71), but a novelty cut in
@@ -379,7 +382,9 @@ Each item, and how it bears on A's candidate rule (`task4_oe/inhibition_rule.md`
 
 ## 6. Sentences in A's documents that the re-computations affect
 
-None of these files was edited. Quoted text is verbatim; the suggestion follows each.
+None of these files was edited at the time of this comparison; they were updated afterwards (see the addendum and the
+current `task4_oe/` documents), so the issues below are resolved there. Quoted text is verbatim from the versions at that
+time, and the line numbers are historical. The suggestion follows each.
 
 **From re-computation 1 (SST omission dip)**
 
@@ -440,19 +445,19 @@ The count itself is confirmed (149/199 with a calibrated null). Only the wording
 | File | What it is |
 |---|---|
 | `step1_inventory.md` | Step 1 inventory (methods table, comparability) |
-| `step2_compare.py` → `out/step2_*.csv`, `out_step2.log` | A re-pooled to B's stages; B with BH and without 782149 |
-| `step3a_omission_dip.py` → `out/step3a_*.csv`, `out_step3a.log` | SST/VIP omission window vs five references; leak diagnostic |
-| `step3b_cell_coupling.py` → `out/step3b_*.csv(.gz)`, `out_step3b.log` | Single-cell coupling to VIP and Lamp5, partial and residual, calibrated null (≈ 4 min) |
-| `step3c_sst_baseline.py` → `out/step3c_baseline_check.csv`, `out_step3c.log` | Raw vs baseline-subtracted responses by stage |
+| `out/step2_*.csv` (local script `step2_compare.py`) | A re-pooled to B's stages; B with BH and without 782149 |
+| `out/step3a_*.csv` (local script `step3a_omission_dip.py`) | SST/VIP omission window vs five references; leak diagnostic |
+| `out/step3b_*.csv(.gz)` (local script `step3b_cell_coupling.py`) | Single-cell coupling to VIP and Lamp5, partial and residual, calibrated null (≈ 4 min) |
+| `out/step3c_baseline_check.csv` (local script `step3c_sst_baseline.py`) | Raw vs baseline-subtracted responses by stage |
 
-All scripts run from the repo root with `python -B` (no bytecode written into `task4_oe/`). They only read
-`task4_oe/data` and `vip_sst/results`.
+The `step*.py` scripts and their logs (`out_step*.log`) are local only and not included in the repository. They read
+only `task4_oe/data` and `vip_sst/results`. The tracked tables in `out/` carry every number in this note.
 
 ---
 
 ## Addendum (2026-12-08): VIP–SST directionality on dF/F
 
-The lag/asymmetry analysis (A's Step 2b B) was rerun on dF/F (`step5_lag_dff.py`). The dF/F traces were streamed from the
+The lag/asymmetry analysis (A's Step 2b B) was rerun on dF/F (local script `step5_lag_dff.py`, not shared). The dF/F traces were streamed from the
 public bucket for the 69 sessions with ≥ 5 SST cells and cached in `~/crosscheck_vip_sst_data/dff_pop/`. Everything else
 was kept the same: time grid, cells (counts match the event populations in 69/69 sessions), controls, null and
 mouse-level BH family. Run on the cached events, the same script reproduces A's original values (max difference ≈ 1e-16).
@@ -473,4 +478,4 @@ mouse-level BH family. Run on the cached events, the same script reproduces A's 
   "more asymmetric than both controls" becomes 0/6). For a circular cross-correlation this is guaranteed, so it confirms
   the sign convention rather than testing biology.
 * The documents in `task4_oe/` were updated accordingly. Per-session and per-mouse tables:
-  `out/step5_ccf_dff*.csv`, `out/step5_family_dff*.csv`; logs `out_step5_*.log`.
+  `out/step5_ccf_dff*.csv`, `out/step5_family_dff*.csv` (the script and its logs are local only).
