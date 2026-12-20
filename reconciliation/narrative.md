@@ -60,7 +60,7 @@ Task 4).**
   residual correlation; the partial correlation reaches q = 0.07), and weakens for novel images in quiet periods.
 * These measurements set a **candidate inhibition rule for the NEMO assembly model**, replacing its fixed top-k cap:
   * an effective cap about 1.6–1.8 × larger for novel inputs that shrinks with exposure (1.6× lower bound from Pvalb's
-    +62 %, moderate; ≈ 1.8× from Vip and Lamp5, +78–83 %);
+    +62 %, moderate; ≈ 1.8× from Vip and Lamp5, +78–83 %; ≈ 1.4–1.5× on stationary trials only);
   * VIP opposition to SST that may roughly double with familiarity (weak evidence);
   * a VIP-driven widening of the active set when an expected input is missing.
 * The rule is a proposal with testable predictions, not a simulated result. NEMO itself makes no Vip or Sst

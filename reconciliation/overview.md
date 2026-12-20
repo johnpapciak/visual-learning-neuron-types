@@ -267,7 +267,12 @@ The limitations everyone should state are listed in `narrative.md`. Two robustne
     regressed out and on stationary presentations only.
   * Running differs little between conditions (+0.4 to +4.4 cm/s, n.s.).
   * On stationary presentations the effects are smaller: novelty rise +41–46 % instead of +62–83 %, which puts the rule's
-    cap at ≈ 1.4–1.5×; and Vip's second-B decrease is n.s. These are robustness bounds, not corrected estimates.
+    cap at ≈ 1.4–1.5×; and Vip's second-B decrease is n.s. (q = 0.14). These are robustness bounds, not corrected
+    estimates.
+  * q values are computed in Step 3's 20-test family, the same family as the claims table. The Vip and Lamp5 novelty
+    rises stay significant in every version (q ≤ 0.027), so #21 holds. The T3 → O1 decrease for Vip and Lamp5 stays
+    borderline (q = 0.051 raw, 0.046 with running regressed out, 0.059 stationary only), so #23 stays moderate. Pvalb's
+    novelty rise is q = 0.046–0.066, so #22 stays moderate.
 
 ## Files in this folder
 

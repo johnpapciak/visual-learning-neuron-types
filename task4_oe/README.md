@@ -196,7 +196,7 @@ Replace NEMO's fixed top-k cap with four parts (`inhibition_rule.md`):
 
 1. An **effective cap that is about 1.6–1.8 × larger for novel inputs** and shrinks, input by input, over roughly one
    session's exposure (fast inhibition; 1.6× is the lower bound from Pvalb's +62 %, moderate; ≈ 1.8× from Vip and Lamp5,
-   +78–83 %).
+   +78–83 %; ≈ 1.4–1.5× on stationary trials only, `05_robustness_checks.ipynb`).
 2. A **slower SST-like threshold that grows with familiarity** (weak evidence: it depends on the response measure).
 3. **VIP opposition to SST that may roughly double from novel to familiar inputs** (weak: the ≈ 2× compares means over
    different mouse sets, and the paired familiar → novel change is not significant, +0.079, 5/5, q = 0.14), is ~1.5 ×
@@ -240,7 +240,10 @@ The rule makes four predictions that differ from fixed top-k:
   * *Running:* the T3 → O1, novelty and second-B changes keep their direction with per-presentation running regressed out
     and on stationary presentations only. Running differs little between conditions (+0.4 to +4.4 cm/s, n.s.).
     On stationary presentations the changes are smaller: the novelty rise is +41 % to +46 % instead of +62 % to +83 %
-    (cap ≈ 1.4–1.5× instead of 1.6–1.8×), and Vip's second-B decrease is not significant (−10 %, q = 0.12).
+    (cap ≈ 1.4–1.5× instead of 1.6–1.8×), and Vip's second-B decrease is not significant (−10 %, q = 0.14).
+    In Step 3's correction family (20 tests, the family behind the results above) the Vip and Lamp5 novelty rises stay significant in
+    every version (q ≤ 0.027), while the T3 → O1 decrease for Vip and Lamp5 stays borderline (q = 0.051 raw, 0.046 with
+    running regressed out, 0.059 stationary only), so it remains Moderate.
 * **Few animals.** 5–6 mice per test limits power. Several effects are consistent in every mouse yet not significant after
   correction.
 * **Confounds.** Familiar vs novel comparisons are confounded with session order and exposure history. OPHYS 6 is largely
@@ -274,6 +277,7 @@ they are not meant to be re-run or regenerated. Their saved outputs carry every 
 | `03_step2b_vip_sst_deeper.ipynb` | Step 2b: epochs, directionality, single SST cells |
 | `04_step3_plasticity.ipynb` | Step 3: plasticity of tracked neurons |
 | `05_robustness_checks.ipynb` | Step 5: robustness checks (homeostasis vs controls; running control) |
+| `07_paper_figures.ipynb` | Paper figures, rebuilt from cached data; statistics copied from the notebooks above and the cross-check tables, and checked against the plotted values |
 | `t4lib.py` | Shared paths, session table, S3 access, ROI check, extraction, common time axis |
 | `t4step2.py`, `t4step2b.py`, `t4step3.py` | Analysis functions for Steps 2, 2b, 3 |
 | `t4plot.py` | Figure style (validated colour-blind-safe palette, direct labels) |
@@ -290,4 +294,15 @@ they are not meant to be re-run or regenerated. Their saved outputs carry every 
 | `figures/step3_fig4_vip_omission_sst_opposition.png` | VIP omission responses in tracked cells; per-cell SST opposition |
 | `figures/step5_fig1_homeostasis_vs_controls.png` | Reversion slope per mouse: learning vs no-stimulus-change controls |
 | `figures/step5_fig2_running_control.png` | Familiarity and novelty changes: raw, running regressed out, stationary only |
+| `figures/paper/figA_vip_omission_plastic.{pdf,png}` | Paper Fig. A: omitted-image response vs each omission trial's own pre-window; tracked VIP cells; source of the recovery |
+| `figures/paper/figB_vip_sst_relationship.{pdf,png}` | Paper Fig. B: raw, residual and partial VIP–SST r; partial r by epoch; residual and partial r across stages |
+| `figures/paper/figC_familiarity_plasticity.{pdf,png}` | Paper Fig. C: responses by subclass across stages; within-cell change per transition; panel group reserved for the rule schematic and NEMO results |
+| `figures/paper/figS1_robustness.{pdf,png}` | Paper Fig. S1: homeostasis vs no-change controls; running control |
+| `figures/paper/figS2_lag_check_events_vs_dff.{pdf,png}` | Paper Fig. S2: lead–lag asymmetry on events vs dF/F (the check that withdrew "VIP leads SST") |
+| `figures/paper/captions.md` | Draft captions for the paper figures |
+
+For the paper, use `figures/paper/`. It supersedes `step2_fig2_expected_omitted.png` (its SST traces read as the
+withdrawn omission dip), panel 4 of `step2_fig3_across_conditions.png` (SST omitted − expected is the missing image
+response, not suppression) and `step2b_figB_directionality.png` (the withdrawn "VIP leads SST" result). Those older
+figures are kept unchanged as the record of Steps 2 and 2b.
 | `data/` → `~/task4_data` (local only, git-ignored; not shared) | `sessions/` per-session products; `neuron_traces/` SST traces; `sessions.csv`, `extract_summary.csv`, `roi_precheck.csv`, `step2*_*.csv`, `step3_neuron_sessions.csv.gz` |

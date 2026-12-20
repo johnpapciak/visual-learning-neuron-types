@@ -27,7 +27,7 @@ We keep the connectivity and the Hebbian plasticity, and replace the fixed cap w
    not fixed: it is **larger for a novel input and shrinks as that particular input becomes familiar**. A new input gets
    a large active set again, even after other inputs have become familiar. The size of the novelty effect comes from the
    fast-interneuron novelty responses: 1.6× is the lower bound from Pvalb's +62 % (moderate); ≈ 1.8× from Vip and Lamp5
-   (+78–83 %).
+   (+78–83 %). On stationary trials only the multiplier is ≈ 1.4–1.5× (`05_robustness_checks.ipynb`).
 2. **A slower SST-like threshold grows with familiarity.** SST-like inhibition sets a threshold that a cell's input must
    exceed. This threshold is input-specific and **grows as the input becomes familiar**, so weakly driven cells drop out of
    familiar assemblies. *Evidence is weak.* The SST rise is significant for the raw response at OPHYS 1 only. It is 4/6
@@ -176,7 +176,7 @@ independent test: the same transitions enter both numbers.
 ## 6. Predictions for NEMO that differ from fixed top-k (for future testing)
 
 1. **Novel inputs recruit larger assemblies.** The active set is about **1.6–1.8 × larger** for a novel input (1.6× lower bound from Pvalb's +62 %, moderate;
-   ≈ 1.8× from Vip and Lamp5, +78–83 %) and shrinks over
+   ≈ 1.8× from Vip and Lamp5, +78–83 %; ≈ 1.4–1.5× on stationary trials only) and shrinks over
    roughly one to one-and-a-half sessions' worth of presentations. This is **input-specific**: a novel input shown alongside
    familiar ones still gets the large set. (Fixed top-k: always *k*.)
    *Independent support:* in Allen Visual Behavior (a separate dataset, 29 mice with excitatory cells), `vip_sst/` finds
