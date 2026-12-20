@@ -214,7 +214,7 @@ masks. SST in [0, 0.25) s after the omitted onset is compared with five referenc
   (+0.02 to +0.04, 0/5 mice negative; `vip_sst/results/responses_traces.csv`). Lower SST events before an omission
   therefore reflect that the deconvolution "knows" no image follows, not lower activity.
 * **What survives:**
-  * SST has no response at an omitted image and no rebound (both analyses).
+  * SST has no detectable response at an omitted image and no rebound (both analyses).
   * SST in the omission window is below the pre-task grey screen (R5, 6/6). That is a different behavioural state, and
     the same comparison would be needed for regular grey periods before calling it omission-specific. 800792 shows
     only −2 %.

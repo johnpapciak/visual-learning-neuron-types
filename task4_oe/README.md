@@ -51,6 +51,7 @@ removing the image-locked response, running speed, and activity shared with Pval
 | 2b | When VIP and SST interact (image, grey, omission, running, engagement); which one leads (lagged correlation with control pairs); which single SST cells are anti-coupled to VIP (genes, clusters, depth; tracked cells). | `03_step2b_vip_sst_deeper.ipynb` |
 | 3 | Plasticity of tracked neurons: responses across stages; homeostatic test (baseline and change on separate trials, shuffle null, no-stimulus-change controls); stimulus-specific test (novel set B as the control); model comparison per subclass; VIP omission responses in the same cells; per-cell VIP–SST opposition. | `04_step3_plasticity.ipynb` |
 | 4 | Candidate inhibition rule for NEMO, with parameters set by the measurements. | `inhibition_rule.md` |
+| 5 | Robustness checks: reversion across learning vs no-change controls (paired per mouse); familiarity and novelty changes with running regressed out and on stationary presentations. | `05_robustness_checks.ipynb` |
 
 ---
 
@@ -75,10 +76,11 @@ removing the image-locked response, running speed, and activity shared with Pval
 3. **When the opposition is strongest.**
    * It is strongest while an image is on screen (−0.16 vs −0.11 in grey; 5/6, q = 0.019).
    * (The earlier "VIP leads SST" result did not survive a dF/F check; see Not supported.)
-4. **Omitted images: VIP rises; SST shows no response.**
+4. **Omitted images: VIP rises; SST shows no detectable response.**
    * When an expected image is missing, VIP rises under every reference window tested: +48 % to +100 % (6/6 mice). The
      references are grey before regular images, the omission trials' own pre-window and the pre-task grey screen.
-   * SST has no response and no rebound. An earlier version reported an SST dip 24 % below grey. That was an artifact of
+   * SST has no detectable response (events +7 % against the omission trials' own pre-window, p = 0.089; a small
+     suppression can't be ruled out) and no rebound. An earlier version reported an SST dip 24 % below grey. That was an artifact of
      the reference window: deconvolution smears the next image's response backward into the grey period before a regular
      image. The dip is absent against the omission trials' own pre-window (+7 %, 1/6 mice lower) and in dF/F
      (`crosscheck_vip_sst/comparison.md` §4.1).
@@ -91,21 +93,21 @@ removing the image-locked response, running speed, and activity shared with Pval
    * The responding cells are largely the same with familiar A and re-familiarised B (ρ = 0.81, q < 0.0001).
 6. **Novelty weakens VIP–SST opposition in quiet periods.** When stationary, the partial correlation rises by +0.15 with novel
    images (5/5, q = 0.011) and falls again on the second B session (5/5, q = 0.027).
-7. **After removing Pvalb/Lamp5 activity, most single SST cells are anti-coupled to VIP.**
-   * 149/199 SST cells are significantly anti-coupled under a calibrated null. The mean cell is anti-coupled in 6/6 mice
-     (q = 0.048). The anti-coupling forms a continuum, not a separate subset.
-   * 123 of the 199 are also anti-coupled to Lamp5. Only 51 are anti-coupled to VIP but not to Lamp5.
-   * Without removing Pvalb/Lamp5 activity, the count drops to 49/199 (`vip_sst/`: 60/163 on dF/F).
-8. **Familiarity changes responses in opposite directions for different subclasses.**
+7. **Novelty changes Vip and Lamp5 responses.**
    * Vip and Lamp5 image responses jump with novel images (+78 %, +83 %; 6/6, q = 0.020–0.027).
    * Vip omission responses drop with novel images (6/6, q = 0.041; confirmed by `vip_sst/`). Pvalb's do too on this
      measure (6/6), but not on `vip_sst/`'s skipped-minus-shown events measure (3/4 mice down, not significant).
-   * (The SST rise with training is now under Moderate.)
-9. **Which pattern fits each subclass.** Stimulus history significantly predicts how Vip and Lamp5 cells change
-   (held-out skill 0.26–0.30, 6/6, q ≤ 0.011), though not significantly better than a cell's starting level
-   (Vip q = 0.23, Lamp5 q = 0.072).
+   * (The SST rise with training is now under Weak.)
 
-### Moderate (same sign in ≥ 5/6 mice, but not significant after correction, or dependent on one mouse or test family)
+### Moderate (same sign in ≥ 5/6 mice but not significant after correction, or significant but dependent on one mouse, one test family, a non-specific measure, or not better than the alternative)
+* **Stimulus history predicts how Vip and Lamp5 cells change** (held-out skill 0.26–0.30, 6/6, q ≤ 0.011), but not
+  significantly better than a cell's starting level (Vip q = 0.23, Lamp5 q = 0.072). Starting level is also significant
+  for Pvalb, Sst and Lamp5 (q = 0.006), so "mainly stimulus history" is not established.
+* **After removing Pvalb/Lamp5 activity, most single SST cells are anti-coupled to VIP** (not VIP-specific).
+  * 149/199 SST cells are significantly anti-coupled under a calibrated null. The mean cell is anti-coupled in 6/6 mice
+    (q = 0.048). The anti-coupling forms a continuum, not a separate subset.
+  * 123 of the 199 are also anti-coupled to Lamp5. Only 51 are anti-coupled to VIP but not to Lamp5.
+  * Without removing Pvalb/Lamp5 activity, the count drops to 49/199 (`vip_sst/`: 60/163 on dF/F).
 
 * **Familiarity lowers responses of Pvalb, Vip and Lamp5:**
   * −19 % to −28 % from T3 to O1 (q = 0.05–0.07);
@@ -119,14 +121,17 @@ removing the image-locked response, running speed, and activity shared with Pval
   * The partial correlation reaches q = 0.07 (q = 0.019 without mouse 782149).
   * In the *same* SST cells: q = 0.026 in Step 3's table and q = 0.059 in Step 2b's table.
 * **Novelty lowers opposition overall**, pooled over epochs (partial r +0.08, 5/5, q = 0.14).
-* **SST image responses rise with training, but this depends on the measure.**
-  * Significant for the raw response at OPHYS_1 (T3 → O1 +13 %, 6/6, q = 0.027).
-  * After subtracting pre-image activity: +12 %, 4/6 mice, n.s. From T3 to T4+T5: +8 %, 4/6, n.s. This matches
-    `vip_sst/` (4/6, p = 0.21).
 * **SST responses track familiarity of set B:** they rise on the second B session (+24 %) and dip for novel B (−13 %) (5/6 each, n.s.).
 * **Molecular trends in SST coupling:**
   * Calb2-type SST cells are more anti-coupled to VIP (6/6, q = 0.16).
   * More anti-coupled cells express more *Sst*, *Calb2* and *Npy* (5/5 mice, q ≈ 0.07–0.08).
+
+### Weak (significant for one measure or comparison only)
+
+* **SST image responses rise with training; this depends on the measure.**
+  * Significant for the raw response at OPHYS_1 (T3 → O1 +13 %, 6/6, q = 0.027).
+  * After subtracting pre-image activity: +12 %, 4/6 mice, n.s. From T3 to T4+T5: +8 %, 4/6, n.s. This matches
+    `vip_sst/` (4/6, p = 0.21).
 
 ### Not supported
 
@@ -176,8 +181,8 @@ This analysis was cross-checked against an independent analysis of the same data
 
 **Weakened**
 * Specificity of VIP–SST opposition to VIP over Lamp5 is not established (Solid 2).
-* "Most single SST cells are anti-coupled to VIP" holds only after removing Pvalb/Lamp5 activity (Solid 7).
-* The SST rise with familiarity depends on the measure (now Moderate).
+* "Most single SST cells are anti-coupled to VIP" holds only after removing Pvalb/Lamp5 activity (Moderate).
+* The SST rise with familiarity depends on the measure (now Weak).
 
 **Withdrawn after a dF/F check**
 * VIP leads SST. On dF/F, VIP–SST is more asymmetric than both control pairs in only 2/6 mice, and no test survives BH
@@ -190,8 +195,8 @@ This analysis was cross-checked against an independent analysis of the same data
 Replace NEMO's fixed top-k cap with four parts (`inhibition_rule.md`):
 
 1. An **effective cap that is about 1.6–1.8 × larger for novel inputs** and shrinks, input by input, over roughly one
-   session's exposure (fast inhibition; its novelty dependence is set by the Vip and Lamp5 novelty responses, as Pvalb's
-   rise is not significant alone).
+   session's exposure (fast inhibition; 1.6× is the lower bound from Pvalb's +62 %, moderate; ≈ 1.8× from Vip and Lamp5,
+   +78–83 %).
 2. A **slower SST-like threshold that grows with familiarity** (weak evidence: it depends on the response measure).
 3. **VIP opposition to SST that may roughly double from novel to familiar inputs** (weak: the ≈ 2× compares means over
    different mouse sets, and the paired familiar → novel change is not significant, +0.079, 5/5, q = 0.14), is ~1.5 ×
@@ -228,6 +233,14 @@ The rule makes four predictions that differ from fixed top-k:
 * **Small SST numbers.** 13–35 SST cells per session (199 SST cells in total); 95–132 tracked SST cells per transition.
 * **Mouse 782149.** It has 1–6 SST cells per session, so 7 of its 14 sessions are excluded from SST population analyses. It
   also has a low HCR match rate. Results are reported with and without it; a few depend on it (noted above).
+* **Robustness checks (`05_robustness_checks.ipynb`).** Neither check changes a result's status.
+  * *Homeostasis:* reversion across learning is not significantly stronger than across no-stimulus-change sessions (no
+    paired comparison passes BH, smallest q = 0.14). Against the weak OPHYS 1 control, Pvalb and Lamp5 revert more
+    (5/5 and 4/5 mice, p = 0.017 and 0.044, n.s. after BH); against the T3 and OPHYS 6 controls there is no difference.
+  * *Running:* the T3 → O1, novelty and second-B changes keep their direction with per-presentation running regressed out
+    and on stationary presentations only. Running differs little between conditions (+0.4 to +4.4 cm/s, n.s.).
+    On stationary presentations the changes are smaller: the novelty rise is +41 % to +46 % instead of +62 % to +83 %
+    (cap ≈ 1.4–1.5× instead of 1.6–1.8×), and Vip's second-B decrease is not significant (−10 %, q = 0.12).
 * **Few animals.** 5–6 mice per test limits power. Several effects are consistent in every mouse yet not significant after
   correction.
 * **Confounds.** Familiar vs novel comparisons are confounded with session order and exposure history. OPHYS 6 is largely
@@ -260,6 +273,7 @@ they are not meant to be re-run or regenerated. Their saved outputs carry every 
 | `02_step2_vip_sst.ipynb` | Step 2: VIP vs SST at the population level |
 | `03_step2b_vip_sst_deeper.ipynb` | Step 2b: epochs, directionality, single SST cells |
 | `04_step3_plasticity.ipynb` | Step 3: plasticity of tracked neurons |
+| `05_robustness_checks.ipynb` | Step 5: robustness checks (homeostasis vs controls; running control) |
 | `t4lib.py` | Shared paths, session table, S3 access, ROI check, extraction, common time axis |
 | `t4step2.py`, `t4step2b.py`, `t4step3.py` | Analysis functions for Steps 2, 2b, 3 |
 | `t4plot.py` | Figure style (validated colour-blind-safe palette, direct labels) |
@@ -274,4 +288,6 @@ they are not meant to be re-run or regenerated. Their saved outputs carry every 
 | `figures/step3_fig2_homeostasis.png` | Homeostatic test with no-stimulus-change controls |
 | `figures/step3_fig3_stimulus_vs_homeostatic.png` | Stimulus-specific changes and model comparison |
 | `figures/step3_fig4_vip_omission_sst_opposition.png` | VIP omission responses in tracked cells; per-cell SST opposition |
+| `figures/step5_fig1_homeostasis_vs_controls.png` | Reversion slope per mouse: learning vs no-stimulus-change controls |
+| `figures/step5_fig2_running_control.png` | Familiarity and novelty changes: raw, running regressed out, stationary only |
 | `data/` → `~/task4_data` (local only, git-ignored; not shared) | `sessions/` per-session products; `neuron_traces/` SST traces; `sessions.csv`, `extract_summary.csv`, `roi_precheck.csv`, `step2*_*.csv`, `step3_neuron_sessions.csv.gz` |

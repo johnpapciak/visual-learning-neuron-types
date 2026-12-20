@@ -43,14 +43,15 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
    * The same control step pushes Lamp5–SST slightly negative too (−0.04, n.s.). VIP–SST is not significantly more
      negative than Lamp5–SST (−0.078, 4/6 mice, p = 0.15).
    * *Figure: `step2_fig1_vip_sst_correlation.png`*
-2. **Omitted images: VIP rises; SST shows no response.**
+2. **Omitted images: VIP rises; SST shows no detectable response.**
    * After an omission, VIP is +0.0087 events above its level after an expected image (6/6 mice, q = 0.001). SST is
      −0.0074 below (6/6, q = 0.004). For SST this is mostly the missing image response.
    * VIP rises under every reference window tested, +48 % to +100 % (6/6 mice). The references are grey before regular
      images, the omission trials' own pre-window and the pre-task grey screen.
    * The apparent SST dip below grey (24 % in an earlier version) was an artifact of the reference window: deconvolution
      smears the next image's response backward into the grey before a regular image. It is absent against the omission
-     trials' own pre-window (+7 %, 1/6 mice lower) and in dF/F. SST stays at its pre-omission level, while VIP rises.
+     trials' own pre-window (+7 %, 1/6 mice lower, p = 0.089) and in dF/F. SST stays at its pre-omission level, while VIP
+     rises; a small suppression can't be ruled out.
      Details: `crosscheck_vip_sst/comparison.md` §4.1.
    * *Figure: `step2_fig2_expected_omitted.png`*
 3. **The VIP omission response needs a familiar image sequence.**
@@ -67,17 +68,18 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
    * It strengthens again on the second B session (−0.10, 5/5, q = 0.027).
    * During image and grey epochs, the same direction is seen in 5/5 mice but is not significant (q ≈ 0.10).
    * *Figure: `step2b_figA_epochs.png`*
-6. **After removing Pvalb/Lamp5 activity, most single SST cells are anti-coupled to VIP, along a continuum.**
-   * Of 199 SST cells, 149 are significantly anti-coupled to the VIP population under a calibrated null, and 34
-     positively coupled. The mean cell is anti-coupled in 6/6 mice (q = 0.048).
-   * 123 cells are also anti-coupled to Lamp5. Only 51 are anti-coupled to VIP but not to Lamp5.
-   * Without removing Pvalb/Lamp5 activity, the count drops to 49/199 (`vip_sst/`: 60/163 on dF/F).
-   * There is no clear evidence for a separate anti-coupled subset: Gaussian-mixture BIC differs by less than 3 between
-     1, 2 and 3 groups.
-   * *Figure: `step2b_figC_sst_cells.png`*
 
-## Trends (consistent sign, but not significant after correction)
+## Trends (consistent sign but not significant after correction, or significant but not specific)
 
+* **After removing Pvalb/Lamp5 activity, most single SST cells are anti-coupled to VIP, along a continuum** (moderate:
+  significant, but not specific to VIP).
+  * Of 199 SST cells, 149 are significantly anti-coupled to the VIP population under a calibrated null, and 34
+    positively coupled. The mean cell is anti-coupled in 6/6 mice (q = 0.048).
+  * 123 cells are also anti-coupled to Lamp5. Only 51 are anti-coupled to VIP but not to Lamp5.
+  * Without removing Pvalb/Lamp5 activity, the count drops to 49/199 (`vip_sst/`: 60/163 on dF/F).
+  * There is no clear evidence for a separate anti-coupled subset: Gaussian-mixture BIC differs by less than 3 between
+    1, 2 and 3 groups.
+  * *Figure: `step2b_figC_sst_cells.png`*
 * **Opposition strengthens with training (population).** From T3 to OPHYS 1 the residual correlation falls by 0.12
   (6/6 mice, q = 0.026). The partial correlation becomes more negative (−0.10 → −0.15), but that change passes correction
   only without mouse 782149 (q = 0.019; q = 0.07 with all mice).
@@ -103,7 +105,7 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
   in a held-out mouse from genes is unreliable.
 * **VIP leads SST** is not supported.
   * On deconvolved events, the VIP–SST correlation is most negative about 0.07 s after VIP activity, and its asymmetry
-    exceeds both control pairs (6/6 mice, q = 0.031–0.034; significant in 51 of 69 sessions). Figure:
+    exceeds both control pairs (6/6 mice, q = 0.031–0.034; 52 of 69 sessions significant, 51 in the expected direction). Figure:
     `step2b_figB_directionality.png`.
   * Rerun on dF/F (same 69 sessions, cells, controls and mouse-level BH tests), VIP–SST is more asymmetric than both
     Lamp5–SST and Pvalb–SST in only 2/6 mice. VIP minus Lamp5: 5/6 more negative, q = 0.33. VIP minus Pvalb: 3/6,

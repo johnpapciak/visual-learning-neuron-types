@@ -23,10 +23,11 @@ NEMO (the assembly calculus) has these parts:
 
 We keep the connectivity and the Hebbian plasticity, and replace the fixed cap with four inhibitory components.
 
-1. **Fast inhibition sets a familiarity-dependent cap.** Fast inhibition fixes how many cells may fire. Its novelty
-   dependence is set by the Vip and Lamp5 novelty responses (Pvalb's rise is not significant alone). That number is not fixed: it is **larger for a novel input and shrinks as that
-   particular input becomes familiar**. A new input gets a large active set again, even after other inputs have become
-   familiar.
+1. **Fast inhibition sets a familiarity-dependent cap.** Fast inhibition fixes how many cells may fire. That number is
+   not fixed: it is **larger for a novel input and shrinks as that particular input becomes familiar**. A new input gets
+   a large active set again, even after other inputs have become familiar. The size of the novelty effect comes from the
+   fast-interneuron novelty responses: 1.6× is the lower bound from Pvalb's +62 % (moderate); ≈ 1.8× from Vip and Lamp5
+   (+78–83 %).
 2. **A slower SST-like threshold grows with familiarity.** SST-like inhibition sets a threshold that a cell's input must
    exceed. This threshold is input-specific and **grows as the input becomes familiar**, so weakly driven cells drop out of
    familiar assemblies. *Evidence is weak.* The SST rise is significant for the raw response at OPHYS 1 only. It is 4/6
@@ -109,7 +110,7 @@ set-B session; "O6" = set B repeated, largely unrewarded.
 | Parameter | Value | Measurement it comes from | Evidence | Source |
 |---|---|---|---|---|
 | `k_fam` | free (NEMO's k) | — | free | — |
-| `d_nov` | **0.62–0.83** (novel cap ≈ 1.6–1.8 × familiar) | Vip and Lamp5 novelty responses at the switch familiar A → novel B (Vip +78 %, Lamp5 +83 %); Pvalb's rise (+62 %) is not significant alone | Vip and Lamp5 **significant** (q = 0.027, 0.020; 6/6 mice); Pvalb **consistent** (6/6, q = 0.066) | `04` §3.3; `step3_fig3_stimulus_vs_homeostatic.png`, `step3_fig1_responses.png` |
+| `d_nov` | **0.62–0.83** (novel cap ≈ 1.6–1.8 × familiar: 1.6× lower bound from Pvalb's +62 % (moderate); ≈ 1.8× from Vip and Lamp5 (+78–83 %)) | Fast-interneuron image responses at the switch familiar A → novel B: Pvalb +62 %, Vip +78 %, Lamp5 +83 %. The novelty multiplier is 1.6–1.8× on all trials and ≈ 1.4–1.5× on stationary trials only (+41 % to +46 %; `05_robustness_checks.ipynb`) | Vip and Lamp5 **significant** (q = 0.027, 0.020; 6/6 mice); Pvalb **consistent** (6/6, q = 0.066) | `04` §3.3; `05` §5.2; `step3_fig3_stimulus_vs_homeostatic.png`, `step3_fig1_responses.png`, `step5_fig2_running_control.png` |
 | — (check) | familiar A vs early training: −19 % to −28 % | T3 → O1: Pvalb −19 %, Vip −28 %, Lamp5 −25 % | **consistent** (5–6/6 mice, q = 0.05–0.07) | `04` §3.3 |
 | — (check) | Task 1 cross-check | Pvalb change responses larger for novel B than familiar A with the new event measure | **consistent** (6/6 mice, sign-flip p = 0.031) | `01` §5 |
 | `τ_f` | **≈ 1.1–1.6 sessions of exposure** (≈ 650–950 presentations per image) | One session of B already lowers responses by 18–27 % (Pvalb −18 %, Vip −27 %, Lamp5 −25 %). With `d_nov` above, this implies f ≈ 0.47–0.60 after one session | Vip, Lamp5 **consistent** (6/6, q = 0.051); Pvalb consistent (5/6, q = 0.12) | `04` §3.3 |
@@ -123,7 +124,7 @@ set-B session; "O6" = set B repeated, largely unrewarded.
 | `δ_om` | **free** (0 allowed) | No SST drop was measured. The earlier −24 % was against grey before regular images, which deconvolution inflates with the next image's response. Against the omission trials' own pre-window SST is +7 % (1/6 mice lower), and `vip_sst/`'s dF/F shows no deficit | free (earlier value withdrawn) | `crosscheck_vip_sst/comparison.md` §4.1 |
 | `G_nov` | **≈ 0.25–0.5** | VIP omission response in the first novel-B session relative to familiar A: 0.25 (population, omitted − expected), 0.42 (per cell, omission − grey) or ≈ 0.5 (`vip_sst/` skip excess) | **significant** drop (population 5/5, q = 0.013; per cell 6/6, q = 0.004) | `02` §2.3, `04` §3.5; `step3_fig4_vip_omission_sst_opposition.png` |
 | recovery of `G` | 0.78–0.83 after one re-exposure; 0.90–0.93 in O6 | Same measures, second B session and O6 | **significant** (second B session: population 5/5, q = 0.026; per cell 6/6, q = 0.016. O6: population 5/5, q = 0.002; per cell 6/6, q = 0.004) | `02` §2.3, `04` §3.5 |
-| `R` (fixed subset) | the same cells across inputs | The cells carrying VIP omission responses are the same with familiar A and re-familiarised B (Spearman ρ = 0.81; log odds ratio 3.4). ≈ 83 % of the recovery comes from cells that were already responsive. 73 % (novel) to 94 % (familiar) of VIP cells pass the per-cell test | **significant** (6/6, q ≤ 0.001; stayers > joiners q = 0.023) | `04` §3.5 |
+| `R` (fixed subset) | the same cells across inputs | The cells carrying VIP omission responses are the same with familiar A and re-familiarised B (Spearman ρ = 0.81; log odds ratio 3.4). ≈ 83 % of the recovery comes from cells that were already responsive. 73 % (novel) to 94 % (familiar) of VIP cells pass the per-cell test | **significant** (6/6; Spearman ρ q < 0.0001, log odds q = 0.0012; stayers > joiners q = 0.023) | `04` §3.5 |
 | size of `R` among excitatory cells | free | We do not observe which excitatory cells the VIP → SST pathway releases | free | — |
 | `r_om` | **≈ 0.2–1.0** | Fast-interneuron activity during a missing image vs an expected image in familiar sessions: Pvalb 0.0105 vs 0.0088 (+19 %), Lamp5 0.0134 vs 0.0067 (+100 %) | **descriptive** (not tested) | `04` §3.1 tables |
 
@@ -174,7 +175,8 @@ independent test: the same transitions enter both numbers.
 
 ## 6. Predictions for NEMO that differ from fixed top-k (for future testing)
 
-1. **Novel inputs recruit larger assemblies.** The active set is about **1.6–1.8 × larger** for a novel input and shrinks over
+1. **Novel inputs recruit larger assemblies.** The active set is about **1.6–1.8 × larger** for a novel input (1.6× lower bound from Pvalb's +62 %, moderate;
+   ≈ 1.8× from Vip and Lamp5, +78–83 %) and shrinks over
    roughly one to one-and-a-half sessions' worth of presentations. This is **input-specific**: a novel input shown alongside
    familiar ones still gets the large set. (Fixed top-k: always *k*.)
    *Independent support:* in Allen Visual Behavior (a separate dataset, 29 mice with excitatory cells), `vip_sst/` finds
