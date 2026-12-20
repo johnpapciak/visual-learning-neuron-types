@@ -98,3 +98,48 @@ Total: about 1–1.5 h of wording and caveats.
 
 Optional, no time cost if left: Tasks 1, 2 and 4 say "omitted image"; your report says "skipped image". Defining it
 once ("skipped image, called omitted image or omission in tasks 1, 2 and 4") is enough.
+
+---
+
+## Applied by the audit (2026-12-19, branch `reconciliation-fixes`)
+
+Charan, all fixes above (1–9 and the optional "skipped = omitted" definition) were applied by the cross-task audit on
+branch `reconciliation-fixes`, not on `main`, using the replacement wording in this file. Your structure and wording
+are otherwise unchanged. Review them there before merging.
+
+* **`vip_sst/README.md`:**
+  * brief: fixes 1, 2, 3 and 6;
+  * Figure 1 caption: skipped = omitted;
+  * Data: fix 7;
+  * statistics bullet, skipped-image, running and hits bullets: fix 5;
+  * single cells: fix 2;
+  * Caveats, later-B bullet: fix 4.
+* **`combined_findings_draft.md`:**
+  * fix 8: story, table, point 3;
+  * fix 9: four analyses and a new point 8 on Task 4;
+  * "Jack" → "John" in l. 4;
+  * Task 2 numbers updated to Thilina's revision: Sst 20.8 % with the calcium-kinetics caveat, Vip 12.7 %, repeat
+    effects, Chat p = 0.18 in the two independent mice, 782149 −0.04;
+  * "To settle": items marked resolved with pointers to `reconciliation/overview.md`; the session-mapping item is
+    still open;
+  * "Where things are": Task 4 and audit added.
+* **Two follow-ups, also applied (2026-12-19):**
+  * `vip_sst/README.md`, the bold heading of the hits bullet (was l. 189) now matches its text: "Before image changes
+    the mouse detects, Sst is lower (Vip's rise is not significant after correction)". The numbers are unchanged
+    (Vip q = 0.057).
+  * `combined_findings_draft.md`, point 5: "the second day of new images" → "the second session with set B (B, second
+    exposure)", following the glossary.
+* **After an independent re-audit, also applied (2026-12-19):**
+  * `vip_sst/README.md`:
+    * brief: "98 of those 149 are also anti-coupled to Lamp5 (123/199 overall)". The re-audit proposed "123 of 149",
+      but the cross-check table gives 98 cells anti-coupled to both, and 123 is the total anti-coupled to Lamp5;
+    * statistics bullet: the missing typed sessions reflect this analysis's stricter mapping (Tasks 1, 2 and 4 type
+      both);
+    * ramp: "returns with re-exposure" pools the second OPHYS_4 with OPHYS_6 and was not tested for the second
+      OPHYS_4 alone.
+  * `combined_findings_draft.md`:
+    * point 8 (Task 4) qualified to the revised Task 4 README: homeostasis can't be attributed to learning; novel-B
+      return n.s.; opposition strengthening residual q = 0.026 / partial q = 0.07; the "doubling" is weak;
+    * Lamp5 "six of seven" explanation corrected: the six include the repeat response, under task 2's q + LOMO rule;
+    * the 804363 OPHYS_1 mapping gap added to "Session mapping";
+    * task 1's pooled "Set B" described as both OPHYS_4 sessions.

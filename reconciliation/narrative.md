@@ -15,12 +15,11 @@ OPHYS_4), B repeated with reward largely absent (OPHYS_6).*
 
 **2. Within a subclass, genes add a modest amount beyond the label (Task 2).**
 * Cell-to-cell differences are reliable across days.
-* A 14–16-gene panel predicts about 5–25 % of them, including in mice left out of the fit. This holds even after
-  controlling each cell's image-response size:
-  * Vip omitted-image responses: 13 %;
+* A 14–16-gene panel predicts about 5–25 % of them, including in mice left out of the fit:
   * Lamp5 change responses: 15 %;
-  * Sst cells' dF/F after an omitted image: 21 %. Sst has no omission response on events, so this may reflect
-    calcium-signal kinetics rather than omission coding.
+  * Vip omitted-image responses: 13 % after controlling each cell's image-response size;
+  * Sst cells' dF/F after an omitted image: 21 % after the same control. Sst has no omission response on events, so
+    this may reflect calcium-signal kinetics rather than omission coding.
 * About half of each Pvalb effect is explained by cortical depth.
 * Hit-versus-miss coding is barely separated by subclass (0.01) and not predicted by genes (< 5 %, an effect size the
   design could detect).
@@ -31,10 +30,12 @@ OPHYS_4), B repeated with reward largely absent (OPHYS_6).*
 * SST responds to every image and has no response when an expected image is omitted.
 * VIP learns to ramp up before each expected image and rises when an expected image is omitted (+48 % to +100 %,
   6/6 mice).
-* Both VIP signals shrink for novel images and return on the second session with them, before the low-engagement
-  OPHYS_6 sessions.
+* Both VIP signals shrink for novel images. The omitted-image response returns on the second B session, before the
+  low-engagement OPHYS_6 sessions; the ramp returns in later B sessions (second OPHYS_4 and OPHYS_6 pooled).
 * Novel images raise Vip and Lamp5 (and, less reliably, Pvalb) image responses; SST's does not jump. In a separate
-  Allen dataset with both training orders, novelty itself, not image identity, raises Vip and lowers Sst responses.
+  Allen dataset with both training orders, novelty itself, not image identity, raises Vip responses (on events in
+  both orders; on dF/F only when B is new, so an image-set contribution can't be excluded on that signal) and lowers
+  Sst responses (clearly on dF/F, more weakly on events).
 * VIP and SST are **not anticorrelated**: their raw and task-residual correlation is about 0 to +0.09, Sst's weakest
   pairing. After removing activity shared with Pvalb and Lamp5, they are opposed in all six mice (partial r −0.12 to
   −0.25). The same step also pushes Lamp5–Sst negative, so the opposition is not shown to be specific to VIP.
@@ -42,19 +43,20 @@ OPHYS_4), B repeated with reward largely absent (OPHYS_6).*
   Before changes the mouse detects, Sst is slightly lower.
 * Running drives Vip but not Sst on a grey screen; with images on, Sst follows running too.
 
-**4. Inhibitory plasticity is stimulus-specific, not homeostatic (Task 4).**
-* Familiarity lowers Pvalb, Vip and Lamp5 responses. Novel images restore them to or above early-training levels, so
-  the decrease is specific to the trained images. For Vip and Lamp5, a cell's change is best predicted by its stimulus
-  history.
-* An apparent homeostatic reversion to the mean appears equally between sessions with no stimulus change, so it is
-  not a learning rule.
+**4. Inhibitory plasticity is familiarity-dependent; a homeostatic rule is not established (Task 4).**
+* Familiarity lowers Pvalb, Vip and Lamp5 responses (same sign in 5–6 of 6 mice, not significant after correction).
+  Novel images bring them back to or above early-training levels (5/6 mice per subclass, not significant), consistent
+  with a decrease specific to the trained images. Stimulus history significantly predicts how Vip and Lamp5 cells
+  change, though not significantly better than a cell's starting level.
+* An apparent homeostatic reversion to the mean also appears between sessions with no stimulus change (only weakly,
+  and not significantly, between the two familiar OPHYS_1 sessions), so it can't be attributed to learning.
 * The VIP omission response is carried by a stable set of cells, which novelty turns down and familiarity turns back
   up.
-* VIP–SST opposition is strongest while an image is on screen, strengthens with training, and weakens for novel
-  images in quiet periods.
+* VIP–SST opposition is strongest while an image is on screen, strengthens with training (significant for the
+  residual correlation; the partial correlation reaches q = 0.07), and weakens for novel images in quiet periods.
 * These measurements set a **candidate inhibition rule for the NEMO assembly model**, replacing its fixed top-k cap:
   * an effective cap about 1.6–1.8 × larger for novel inputs that shrinks with exposure;
-  * VIP opposition to SST that about doubles with familiarity;
+  * VIP opposition to SST that may roughly double with familiarity (weak evidence);
   * a VIP-driven widening of the active set when an expected input is missing.
 * The rule is a proposal with testable predictions, not a simulated result. NEMO itself makes no Vip or Sst
   prediction, and in 321 simulations its learning rule did not produce a VIP-like anticipatory ramp.
@@ -74,5 +76,5 @@ OPHYS_4), B repeated with reward largely absent (OPHYS_6).*
 * **Small Sst samples.** 13–35 Sst cells per session, and 1–6 in mouse 782149. Results are reported with and without
   that mouse.
 
-**Withdrawn or not supported after cross-checks; do not present:** an SST dip below baseline during omitted images; "VIP leads SST";
-homeostatic plasticity; a replicated Vip–Chat link.
+**Withdrawn, not supported or inconclusive after cross-checks; do not present as findings:** an SST dip below baseline
+during omitted images; "VIP leads SST"; a homeostatic learning rule (inconclusive); a replicated Vip–Chat link.

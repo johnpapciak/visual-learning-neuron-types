@@ -88,3 +88,62 @@ Total: about 1 h of wording, plus an optional ~30 min re-run.
 * Add `novel_first` = each mouse's first OPHYS_4 session and rerun cell 11 with it. Your mixed model already does
   this for change responses. This makes the "Set B minus familiar A" medians directly comparable with Tasks 3 and 4.
   Not required if fix 1 is applied.
+
+---
+
+## Applied by the audit (2026-12-19, branch `reconciliation-fixes`)
+
+John, these changes were made by the cross-task audit on branch `reconciliation-fixes`, not on `main`. Review them
+there before merging. Only Markdown text changed in your notebook; no cell was re-run, and every code cell and output
+is byte-identical.
+
+| Fix | Status | Where |
+|---|---|---|
+| 1. "Novel" pools both OPHYS_4 sessions | **Applied** (text only) | `subclass_analysis.ipynb` cell 10. Plot and table labels still read "Set B minus familiar A"; cell 10 now says what that means. Relabelling them would need a re-run |
+| 2. Count with its scope | **Applied** | cell 16, last bullet |
+| 3. Sst omission = missing image response | **Applied** | cell 16, bullet 2 |
+| 4. Hit − miss window and confound | **Applied** | cell 16, bullet 2 |
+| 5. Training contrast stops at TRAINING_4 | **Applied** | cell 16, bullet 3 |
+| 6. O6 adds exposure as well as removing reward | **Applied** | cell 10 |
+| 7a. Session manifest | **Applied, reconstructed** | `results/session_manifest.csv` (see below) |
+| 7b. Windows in seconds or frames | **Open: question for John** | cell 2 unchanged (see below) |
+| 8. First-OPHYS_4-only A→B contrast | **Done as a separate script** | `reconciliation/fix8_first_ophys4_contrast.py` → `fix8_first_ophys4_contrast.csv` |
+
+**7a. Reconstructed manifest.**
+* **Source:** the cached Allen session catalog (`allen_visual_learning_data/metadata/visual_learning_docdb_records.json`)
+  plus `results/neuron_features.csv`.
+* **Coverage:** 147 sessions = 142 completed + 5 failed. It matches your printed audit exactly: completed per mouse
+  24/30/22/25/22/19; failed: 788406 2 × TRAINING_1, 790322 TRAINING_0 and TRAINING_2, 804363 TRAINING_4. Your notebook's
+  cell-1 assertion passes with it.
+* **Label:** every row carries a `provenance` column ("RECONSTRUCTED 2026-12-19 …"). A `#` header line would break the
+  notebook's plain `pd.read_csv`, so there is no header comment.
+* **Two limits:**
+  1. `n_output_rows` is counted from `neuron_features.csv`, so the notebook's check against it now passes by
+     construction and no longer tests anything.
+  2. The original failure reasons are unknown.
+
+  If you still have the original manifest, commit it instead.
+
+**8. First-OPHYS_4-only contrast.**
+* **Check:** the script reproduces your pooled analysis exactly (0/92 pass BH; e.g. Vip A→B omission −0.0228,
+  Lamp5 repeat +0.0057; 9 six-mouse same-sign changes).
+* **Result:** using only the first OPHYS_4 session changes no conclusion.
+  * No A→B change flips sign (0 of 32).
+  * Still 0/92 tests pass BH.
+  * 10 instead of 9 changes have the same sign in all six mice: Pvalb hit response is added.
+  * Most novelty effects get larger, as expected if pooling with the second exposure diluted them: Vip omission
+    −0.023 → −0.044 dF/F; Pvalb change +0.012 → +0.018; Lamp5 session mean +0.036 → +0.053.
+* **Conclusion:** your "Set B minus familiar A" results are conservative, not wrong.
+
+**7b. Seconds vs frames: not settled; please answer.**
+* **Test:** for one 9.48 Hz session (782149 OPHYS_1, `multiplane-ophys_782149_2025-04-15_09-36-40`, plane VISp_2, 49
+  single-ROI cells), the audit streamed dF/F and recomputed the change response.
+* **What matches:** the traces (`mean_dff` matches exactly, r = 1.00000) and the event set (201 changes =
+  `n_valid_image_change`).
+* **What doesn't:** no window version reproduces `image_change_response`.
+  * Windows in seconds (0–0.4 s minus −1.0 to −0.1 s): median |diff| 0.0072, r = 0.996.
+  * Fixed 10 Hz frame counts (4 and 9 frames): median |diff| 0.0086, r = 0.999.
+  * Best of eight variants: 0.0052.
+* **So:** your pipeline differs in some other step (for example per-event medians, resampling, or another event filter).
+  Please say how the windows were defined and how events were averaged. Cell 2's wording ("0–0.4 s at 10 Hz") is left
+  as it is until then.

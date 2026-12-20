@@ -145,3 +145,45 @@ its own passing check that it reproduces the official Step 4 omission results ex
 **Effect on the audit:** `overview.md` claim rows 7, 8, 9, 11 and 12 and `narrative.md` point 2 were updated. Row 9
 is now "moderate" for the dF/F statement and "not supported" as omission coding. Row 12 stays "weak" and is no longer
 contradicted.
+
+---
+
+## Note for Thilina: two wording fixes left (2026-12-19)
+
+Everything else in this file is resolved (see the update above). These two sentences still contradict Tasks 1, 3 and
+4. Please change them on your branch; nothing else needs to change.
+
+**1. Abstract, `task-2/TASK2_FULL_RESULTS.md` l. 333 (§10.7).**
+* **Current:** "The largest effects were for Sst and Vip omitted-image responses (21% and 13% after controlling for
+  image-response size)."
+* **Replace with:** "The largest effects were for Vip omitted-image responses (13%) and for Sst cells' dF/F after an
+  omitted image (21%; possibly calcium kinetics, since Sst shows no omission response on events), after controlling for
+  image-response size."
+* **Why:** Tasks 3 and 4, and your own §3.1, say Sst has no omission response; the abstract should not call it one.
+
+**2. Slide 2, `task-2/post_reconciliation/Task2_slides_7-9_v2.pptx`, panel "What this means for Tasks 1, 3 and models".**
+* **Current:** "Task 1. Omitted images separated subclasses best, and they are also where genes explain most within a
+  subclass."
+* **Replace with:** "Task 1. Omitted images are among the responses that separate subclasses most (second to repeated
+  images), and they are also where genes explain most within a subclass."
+* **Why:** in Task 1, repeated images separate subclasses best (median ε² 0.454), then omitted images (0.311).
+
+**Added after an independent re-audit (2026-12-19).** Two more definitional points, checked against your committed
+`task-2/outputs/step4_main_results.csv`:
+
+**3. "Real and transferable" uses two definitions.**
+* **The mismatch:** §3 says "51 of them also have a confidence interval above 0 and a positive leave-one-mouse-out
+  (LOMO) score". The counts table in §3.2 (Vip 6/6/6/4, Lamp5 6/6/6/2, Pvalb 5/4/6/0, Sst 1/1/2/1 = 62) counts
+  q < 0.05 and LOMO > 0 *without* the CI criterion. With the CI criterion the same table is Vip 6/5/5/4, Lamp5 5/4/5/1,
+  Pvalb 4/3/5/0, Sst 1/1/2/0 (= 51).
+* **Example:** Lamp5's "6 of 7" familiar measures include the repeat response (ΔR² 1.4 %, q = 0.015, LOMO 0.3 %, CI
+  −0.6 % to …). That contradicts §4's "repeat … near zero for Pvalb, Sst and Lamp5".
+* **Fix (either):** change the §3.2 caption to "q < 0.05 and positive LOMO (CI not required)", or replace the table with
+  the CI-filtered counts above.
+
+**4. "Hit − miss is null in every subclass" holds for familiar images only.**
+* **Where:** §4.
+* **The exception:** Lamp5 hit − miss is significant on B day 1 (ΔR² 2.7 %, q = 0.005, LOMO 1.8 %; CI touches 0) and for
+  the B day 1→2 change (1.3 %, q = 0.038). Both are still under the 5 % bound.
+* **Suggested:** "Hit − miss is null in every subclass for familiar images (ΔR² between −0.1 % and 0 %). In novel
+  sessions Lamp5 shows a small effect (2.7 % on B day 1, q = 0.005), still under the 5 % bound."

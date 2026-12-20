@@ -24,12 +24,17 @@ data with it, under a mapping of our own (section 5).
   when an expected image is skipped. Both Vip signals shrink on the first day of new images and recover with
   re-exposure.
 - **They are not anticorrelated as populations.** Once task events and running are removed, the Vip–Sst
-  correlation is about zero. That is Sst's weakest pairing, but it is not negative. About a third of individual
-  Sst cells are much less coupled to Vip than the rest.
-- **Disinhibition holds only in a graded form.** A strict on/off form, with Sst off exactly when Vip is on, is
+  correlation is about zero, Sst's weakest pairing. It becomes negative in all six mice only after also
+  removing activity shared with Pvalb and Lamp5 (partial r −0.18 on events, −0.25 on dF/F). That step also pushes
+  Lamp5–Sst negative, so the effect is not shown to be specific to Vip. About a third of individual Sst cells are
+  anticorrelated with Vip in their residual activity (dF/F); after also removing Pvalb/Lamp5 activity, most are
+  (Task 4: 149/199), but 98 of those 149 are also anti-coupled to Lamp5 (123/199 cells are anti-coupled to Lamp5
+  overall).
+- **The data are at most consistent with a graded form of disinhibition.** A strict on/off form, with Sst off exactly when Vip is on, is
   ruled out. (NEMO's area switch has this form; treating Sst and Vip as its two populations is our assumption,
   section 5.) Two effects go the predicted way: in Allen Visual Behavior, new images raise Vip's response and
-  cut Sst's; and before image changes the mouse detects, Sst is slightly lower and Vip slightly higher.
+  cut Sst's; and before image changes the mouse detects, Sst is slightly lower (and Vip slightly higher, though not
+  significantly after correction).
 - **Running.** On a gray screen Vip follows running and Sst does not; once images are on, Sst follows running too.
 - **NEMO.** As far as we can tell, NEMO makes no prediction about Vip or Sst in this task. It does not model
   local interneurons explicitly (their effect is the rule that only the k most excited cells of an area fire),
@@ -53,20 +58,26 @@ data with it, under a mapping of our own (section 5).
 **Figure 1.** (a) The change-detection task. One of 8 natural images flashes every 0.75 s (0.25 s image, then
 0.5 s gray screen; we call one such cycle a *slot*). Now and then the image changes to another of the 8, and licking
 soon after a change earns a water reward (a *hit*; no lick is a *miss*). Occasionally an expected flash is skipped
-and the gray screen simply continues. (b) The five learning stages, all imaged. Skipped images occur only in the
+and the gray screen simply continues (a skipped image, called an omitted image or omission in tasks 1, 2
+and 4). (b) The five learning stages, all imaged. Skipped images occur only in the
 last three.
 
 - **Data.** Allen Visual Learning dataset: two-photon calcium imaging in primary visual cortex (V1) of mice that
   express a fluorescent calcium indicator in inhibitory neurons only (Vgat-Cre × GCaMP8s), so every imaged cell is
   inhibitory. After imaging, each cell's type was read from the genes it expresses (HCR, a method that labels RNA in
   the tissue): Vip, Sst, Pvalb, Lamp5 or Sncg. Six mice, 65 sessions across learning.
+  Typing here is stricter than in the shared table: HCR ids claimed by more than one track or ROI are dropped,
+  and a label must be confident in every session. This gives 65 typed image sessions and 163 Sst cells, against 76
+  and 199 in Tasks 1/4 (project count: 2,212 typed neurons).
 - **Population averages.** Each result uses the mean of all cells of one type in a session. As the professor
   suggested, this matters most for Sst, since sessions have few Sst cells (median 18, against 64 Vip, 75 Pvalb
   and 53 Lamp5).
 - **The mouse is the unit.** Session values are averaged within each mouse and tested across mice (one-sample
-  t-test, two-sided, not corrected for multiple tests). "5/6" means five of six mice share the sign. Familiar A and the first
+  t-test, two-sided, not corrected for multiple tests). Benjamini–Hochberg q values within each result table are
+  given for claims near p = 0.05. "5/6" means five of six mice share the sign. Familiar A and the first
   B session each have five mice (one mouse's familiar sessions and another's first B session have no typed cells),
-  so comparisons between those two stages have four.
+  so comparisons between those two stages have four. These gaps reflect this analysis's stricter cell mapping; Tasks 1,
+  2 and 4 type both sessions.
 - **Signals.** Each cell's fluorescence is given as dF/F (its change relative to baseline), which follows activity
   but rises and decays slowly. The dataset also provides *events*: dF/F deconvolved into estimated moments of firing
   (arbitrary units), which show timing much more sharply. Events are used unless noted; correlations with running
@@ -102,13 +113,15 @@ shown, 0.375–0.75 s after the expected onset, with no baseline subtracted.
   It does not change with training (4/6 mice up, p = 0.21) or on the first day of new images (p = 0.71).
 - **Vip learns a ramp before each expected image.** The ramp grows from early to late training (6/6 mice,
   p = 0.007), falls to about a quarter of that on the first day of new images (lower in 5/5, p = 0.011), and returns
-  with re-exposure (5/5, p = 0.010). Sst has no ramp at any stage. One check: on the first day of new images, Vip's
+  with re-exposure (5/5, p = 0.010; later B sessions pooled, the second OPHYS_4 with OPHYS_6; not tested for the second
+  OPHYS_4 alone). Sst has no ramp at any stage. One check: on the first day of new images, Vip's
   larger image response is followed by a dip. The dip lowers the reference window, which would make that day's ramp
   look larger, not smaller, so it cannot explain the drop.
 - **Vip keeps rising through a skipped image; Sst does not rise.** Late in a skipped image's slot, Vip is above its
   level after a shown image in every mouse at every stage (familiar images: 5/5, p < 0.001). Sst's excess is about
   zero at every stage (p ≥ 0.67). Vip's excess is smaller for new images (4/4 mice, p = 0.028) and returns with
-  re-exposure (5/5, p = 0.029), as expected if it reflects a learned expectation.
+  re-exposure (5/5, p = 0.029; q = 0.050 and 0.051; Task 4 confirms both independently, 6/6 mice, q ≤ 0.026), as
+  expected if it reflects a learned expectation.
 - **New images raise Vip's image response** (5/5, p = 0.006). Pvalb's and Lamp5's rise too, but Sst's does not.
 - **Every type responds more to a changed image than to a repeat**, in every mouse at every stage. This is not a
   Vip–Sst difference.
@@ -167,16 +180,18 @@ rate).
   every pair positive, so this ranking is the fairer comparison. Disinhibition predicts
   a clearly negative value, which we do not see.
 - **Vip–Sst is lower while the mouse runs** than while it is still: dF/F −0.15 versus +0.12 (running: 1/6 mice above
-  zero, p = 0.044); events −0.01 versus +0.23.
+  zero, p = 0.044; q = 0.073 after BH; p = 0.10 without mouse 782149; Task 4's partial measure is slightly more
+  negative when stationary, n.s.); events −0.01 versus +0.23. Not significant after correction.
 - **Holding Pvalb and Lamp5 fixed makes Vip–Sst negative** (partial correlation −0.25, 0/6, p = 0.010). But this
   step pushes other pairs negative too (Lamp5–Sst becomes −0.11), so it is weak evidence for direct inhibition.
-- **A third of single Sst cells are anticorrelated with Vip:** 60 of 163, in all six mice, against 1 of 647 Pvalb
+- **A third of single Sst cells are anticorrelated with Vip (residual dF/F):** 60 of 163, in all six mice, against 1 of 647 Pvalb
   cells. Each cell keeps its coupling across days (odd versus even sessions, r = 0.90). Coupling varies
   continuously, so these cells are the low end of a continuum rather than a separate class. The standard correction
   for out-of-focus light from surrounding tissue (neuropil subtraction) can itself create negative correlations, so
   their sign, unlike their low rank, is uncertain.
-- **Before image changes the mouse detects, Sst is lower and Vip higher**, the direction disinhibition predicts:
-  Sst −0.15 SD (0/6 mice above zero, p = 0.004), Vip +0.10 SD (5/6, p = 0.034), Vip − Sst +0.25 SD (6/6,
+- **Before image changes the mouse detects, Sst is lower** (Vip's rise is not significant after correction), the
+  direction disinhibition predicts:
+  Sst −0.15 SD (0/6 mice above zero, p = 0.004), Vip +0.10 SD (5/6, p = 0.034, q = 0.057, not significant after correction), Vip − Sst +0.25 SD (6/6,
   p < 0.001). The effects are small.
 
 ## 4. Running
@@ -401,8 +416,9 @@ described in the text. Gray bars mark images.
   statistical-learning circuit, in which the assembly of a next state fires, chosen at random according to the
   learned transition weights. The simulator's finite-state machine also makes one transition per time step,
   where the published construction alternates two areas through interneurons and takes two.
-- **Later B sessions** include two or three per mouse in which the mice almost stop licking. An earlier check that
-  separated them changed no conclusion; that check is not part of this package.
+- **Later B sessions** include two or three per mouse in which the mice almost stop licking. Pooling the second
+  OPHYS_4 with OPHYS_6 does not hide a difference for the Vip skipped-image response or Vip–Sst opposition: recovery
+  is already present on the second OPHYS_4 session (Task 4; `crosscheck_vip_sst/comparison.md` §3.2).
 
 ## Reproducing the results
 
