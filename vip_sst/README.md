@@ -27,9 +27,9 @@ data with it, under a mapping of our own (section 5).
   correlation is about zero, Sst's weakest pairing. It becomes negative in all six mice only after also
   removing activity shared with Pvalb and Lamp5 (partial r −0.18 on events, −0.25 on dF/F). That step also pushes
   Lamp5–Sst negative, so the effect is not shown to be specific to Vip. About a third of individual Sst cells are
-  anticorrelated with Vip in their residual activity (dF/F); after also removing Pvalb/Lamp5 activity, most are
-  (Task 4: 149/199), but 98 of those 149 are also anti-coupled to Lamp5 (123/199 cells are anti-coupled to Lamp5
-  overall).
+  anticorrelated with Vip in their residual activity (dF/F); most are opposed to Vip after removing Pvalb/Lamp5
+  activity (Task 4: 149/199), but 98 of those 149 are also anti-coupled to Lamp5 (123/199 cells are anti-coupled to
+  Lamp5 overall).
 - **The data are at most consistent with a graded form of disinhibition.** A strict on/off form, with Sst off exactly when Vip is on, is
   ruled out. (NEMO's area switch has this form; treating Sst and Vip as its two populations is our assumption,
   section 5.) Two effects go the predicted way: in Allen Visual Behavior, new images raise Vip's response and
@@ -120,7 +120,7 @@ shown, 0.375–0.75 s after the expected onset, with no baseline subtracted.
 - **Vip keeps rising through a skipped image; Sst does not rise.** Late in a skipped image's slot, Vip is above its
   level after a shown image in every mouse at every stage (familiar images: 5/5, p < 0.001). Sst's excess is about
   zero at every stage (p ≥ 0.67). Vip's excess is smaller for new images (4/4 mice, p = 0.028) and returns with
-  re-exposure (5/5, p = 0.029; q = 0.050 and 0.051; Task 4 confirms both independently, 6/6 mice, q ≤ 0.026), as
+  re-exposure (5/5, p = 0.029; q = 0.050 and 0.051; Task 4 confirms both independently: per-cell tests 6/6, population tests 5/5, q ≤ 0.026), as
   expected if it reflects a learned expectation.
 - **New images raise Vip's image response** (5/5, p = 0.006). Pvalb's and Lamp5's rise too, but Sst's does not.
 - **Every type responds more to a changed image than to a repeat**, in every mouse at every stage. This is not a
@@ -185,7 +185,7 @@ rate).
 - **Holding Pvalb and Lamp5 fixed makes Vip–Sst negative** (partial correlation −0.25, 0/6, p = 0.010). But this
   step pushes other pairs negative too (Lamp5–Sst becomes −0.11), so it is weak evidence for direct inhibition.
 - **A third of single Sst cells are anticorrelated with Vip (residual dF/F):** 60 of 163, in all six mice, against 1 of 647 Pvalb
-  cells. Each cell keeps its coupling across days (odd versus even sessions, r = 0.90). Coupling varies
+  cells; as many (60 of 163) are positively coupled and 43 uncoupled. Each cell keeps its coupling across days (odd versus even sessions, r = 0.90). Coupling varies
   continuously, so these cells are the low end of a continuum rather than a separate class. The standard correction
   for out-of-focus light from surrounding tissue (neuropil subtraction) can itself create negative correlations, so
   their sign, unlike their low rank, is uncertain.

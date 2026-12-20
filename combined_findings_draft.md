@@ -53,10 +53,11 @@ firing, and counts such as 5/5 are mice (not every mouse has every stage).
    differences between cells, also in mice left out of the fit. Pvalb's effects are smaller, and about half of
    each is depth. Read with task 1: for skipped images the label separates the types (0.311) and genes add
    13% within Vip and 21% within Sst once image-response size is controlled (the Sst value is dF/F and may reflect
-   calcium kinetics, since Sst shows no skipped-image response on events). For image changes the label separates little (0.049) and gene levels inside Lamp5
+   calcium kinetics, since Sst shows no detectable skipped-image response on events). For image changes the label separates little (0.049) and gene levels inside Lamp5
    add 15% (a finer cluster label adds only 3.0% there, gene levels 12.6% on top).
 5. **New images raise the responses of Vip, Pvalb and Lamp5; Sst's does not rise (all three).** In task 3, the
-   image response grows with new images in Vip, Pvalb and Lamp5 (5/5 mice each) and not in Sst (3/5, p = 0.71);
+   image response grows with new images in Vip, Pvalb and Lamp5 (5/5 mice each; Pvalb's rise is moderate: task 3
+   q ≤ 0.037, task 4 q = 0.066) and not in Sst (3/5, p = 0.71);
    in Allen Visual Behavior, Sst's falls. In task 1 (set B = both OPHYS_4 sessions pooled), nine changes with new images
    have the same sign in all six mice, none of them in Sst (which has the fewest cells). Vip stands out because its ramp changes significantly
    at every step (training, new images, re-exposure). Lamp5 follows more weakly (training 5/6 mice, p = 0.07;

@@ -143,3 +143,9 @@ are otherwise unchanged. Review them there before merging.
     * Lamp5 "six of seven" explanation corrected: the six include the repeat response, under task 2's q + LOMO rule;
     * the 804363 OPHYS_1 mapping gap added to "Session mapping";
     * task 1's pooled "Set B" described as both OPHYS_4 sessions.
+* **Final cleanup, also applied (2026-12-20):**
+  * README brief: the partial result is now "opposed to Vip after removing Pvalb/Lamp5 activity", following the
+    glossary;
+  * skipped-image bullet: "Task 4's per-cell tests 6/6; population tests 5/5";
+  * single-cell bullet: as many cells (60 of 163) are positively coupled, and 43 are uncoupled;
+  * combined draft point 5: Pvalb's novelty rise marked moderate (task 3 q ≤ 0.037, task 4 q = 0.066).

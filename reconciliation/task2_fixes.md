@@ -187,3 +187,38 @@ Everything else in this file is resolved (see the update above). These two sente
   the B day 1→2 change (1.3 %, q = 0.038). Both are still under the 5 % bound.
 * **Suggested:** "Hit − miss is null in every subclass for familiar images (ΔR² between −0.1 % and 0 %). In novel
   sessions Lamp5 shows a small effect (2.7 % on B day 1, q = 0.005), still under the 5 % bound."
+
+**Final cleanup (2026-12-20).** Four more items, checked against your committed tables. Item 5 corrects an error the
+audit made.
+
+**5. Correction: the audit's suggested Vip–Chat wording was wrong.**
+* **The error:** `TASK2_FULL_RESULTS.md` l. 275 (§7 "Wording") says "4/5 non-discovery-mouse fits positive". That
+  phrase came from this audit's fix 1. It is wrong: the five mice are all mice except 800995, and three of them
+  (788406, 790322, 804363) were in the discovery screen. Your own table (l. 253) correctly calls that fit "not
+  independent".
+* **Replace** "(β = 0.0097 ΔF/F per SD Chat, 4/5 non-discovery-mouse fits positive; cell-level p)" **with:**
+  "(β = 0.0097 ΔF/F per SD Chat over the five mice other than 800995, three of which were in the discovery screen, so
+  this fit is not independent; positive in 4/5; cell-level p)".
+* Apologies for the confusion.
+
+**6. Power bounds (§4 table, l. 188–189; `step3_power.csv`).**
+* **Sst:** the minimum detectable effect is ≈ 20 %, not 10–20 %. At 10 % no Sst target reaches 80 % power (0.43–0.73);
+  at 20 % all do (0.83–1.00). Replace "10–20% (n ≈ 140)" with "≈ 20% (n ≈ 140)", and "< 10–20%" in the text with
+  "< 20%".
+* **Lamp5:** the omitted-image change from B day 1 to B day 2 has power 0.70 at 5 %, below the 0.83–1.00 quoted for
+  Pvalb, Vip and Lamp5. Add: "(except Lamp5's omitted-image change, B day 1 → 2: 0.70 at 5%)".
+
+**7. "Null in every subclass" (l. 48 and l. 192).**
+* **The range is wrong:** familiar Sst hit − miss is −1.6 %, outside "between −0.1% and 0%".
+* **The novel-session exception:** Lamp5 shows 2.7 % on B day 1 (q = 0.005); see item 4 above.
+* **Suggested l. 192:** "Hit − miss is null in every subclass for familiar images (ΔR² between −1.6% and 0%); in novel
+  sessions Lamp5 shows a small effect (2.7% on B day 1, q = 0.005), still under the 5% bound."
+* **l. 48:** add "on familiar images" after "predicts it".
+
+**8. "Only Vip has genes that predict how a cell changes" (l. 159).**
+* **The issue:** this holds only if "predict" means effects that transfer to held-out mice. Under the q < 0.05 plus
+  positive-LOMO rule, Lamp5 (omitted image 4.4 %, LOMO 0.9 %; hit − miss 1.3 %, LOMO 0.4 %) and Sst (omitted image 5.2 %,
+  LOMO 0.5 %) also pass for the B day 1 → 2 change, though their held-out values are near zero.
+* **Suggested:** "Only Vip has gene effects on how a cell changes from the first to the second B session that clearly
+  transfer to held-out mice (omitted image, repeat, change, pre-image ramp; held-out 2.5–9.4 %). Lamp5 and Sst pass the
+  significance test for one or two such measures, but their held-out values are below 1 %."
