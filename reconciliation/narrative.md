@@ -56,8 +56,11 @@ Task 4).**
   and not significantly, between the two familiar OPHYS_1 sessions), so it can't be attributed to learning.
 * The VIP omission response is carried by a stable set of cells, which novelty turns down and familiarity turns back
   up.
-* VIP–SST opposition is strongest while an image is on screen, strengthens with training (significant for the
-  residual correlation; the partial correlation reaches q = 0.07), and weakens for novel images in quiet periods.
+* VIP–SST opposition is strongest while an image is on screen and weakens for novel images in quiet periods. It is
+  also slightly stronger when the mouse is disengaged than engaged (6/6, q = 0.020), the opposite of a simple "VIP
+  gates SST during engagement" account.
+* The VIP–SST correlation falls with training: the residual correlation drops from slightly positive to about zero
+  (6/6, q = 0.026), and the partial correlation becomes more negative, though not significantly (q = 0.071).
 * These measurements set a **candidate inhibition rule for the NEMO assembly model**, replacing its fixed top-k cap:
   * an effective cap about 1.6–1.8 × larger for novel inputs that shrinks with exposure (1.6× lower bound from Pvalb's
     +62 %, moderate; ≈ 1.8× from Vip and Lamp5, +78–83 %; ≈ 1.4–1.5× on stationary trials only);

@@ -75,6 +75,8 @@ removing the image-locked response, running speed, and activity shared with Pval
      negative than Lamp5–SST (−0.078, 4/6 mice, p = 0.15).
 3. **When the opposition is strongest.**
    * It is strongest while an image is on screen (−0.16 vs −0.11 in grey; 5/6, q = 0.019).
+   * It is slightly stronger when the mouse is disengaged than engaged (−0.13 vs −0.11, within sessions; 6/6, q = 0.020),
+     the opposite of a simple "VIP gates SST during engagement" account.
    * (The earlier "VIP leads SST" result did not survive a dF/F check; see Not supported.)
 4. **Omitted images: VIP rises; SST shows no detectable response.**
    * When an expected image is missing, VIP rises under every reference window tested: +48 % to +100 % (6/6 mice). The
@@ -116,10 +118,11 @@ removing the image-locked response, running speed, and activity shared with Pval
   responses larger for novel B than familiar A) holds in 6/6 mice (sign-flip p = 0.031; t-test p = 0.13).
 * **Novel B responses return to or above early-training levels** (+24 % to +36 %, 5/6 per subclass): the decreases are specific
   to the trained images.
-* **VIP–SST opposition strengthens with training (T3 → O1).**
-  * The residual correlation change is significant (6/6, q = 0.026).
-  * The partial correlation reaches q = 0.07 (q = 0.019 without mouse 782149).
-  * In the *same* SST cells: q = 0.026 in Step 3's table and q = 0.059 in Step 2b's table.
+* **The VIP–SST correlation falls with training (T3 → O1).** The residual correlation drops from slightly positive to
+  about zero (6/6, q = 0.026), and the partial correlation becomes more negative, though not significantly (q = 0.071;
+  q = 0.019 without mouse 782149).
+  * In the *same* SST cells, partial anti-coupling to VIP increases: q = 0.026 in Step 3's table and q = 0.059 in
+    Step 2b's table.
 * **Novelty lowers opposition overall**, pooled over epochs (partial r +0.08, 5/5, q = 0.14).
 * **SST responses track familiarity of set B:** they rise on the second B session (+24 %) and dip for novel B (−13 %) (5/6 each, n.s.).
 * **Molecular trends in SST coupling:**

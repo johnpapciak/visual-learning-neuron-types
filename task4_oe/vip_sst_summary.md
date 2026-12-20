@@ -80,9 +80,9 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
   * There is no clear evidence for a separate anti-coupled subset: Gaussian-mixture BIC differs by less than 3 between
     1, 2 and 3 groups.
   * *Figure: `step2b_figC_sst_cells.png`*
-* **Opposition strengthens with training (population).** From T3 to OPHYS 1 the residual correlation falls by 0.12
-  (6/6 mice, q = 0.026). The partial correlation becomes more negative (−0.10 → −0.15), but that change passes correction
-  only without mouse 782149 (q = 0.019; q = 0.07 with all mice).
+* **The VIP–SST correlation falls with training (population).** From T3 to OPHYS 1 the residual correlation drops from
+  slightly positive to about zero (6/6, q = 0.026), and the partial correlation becomes more negative (−0.10 → −0.15),
+  though not significantly (q = 0.071; q = 0.019 without mouse 782149).
 * **The same SST cells' opposition to VIP strengthens from T3 to OPHYS 1** (132 tracked cells, 6/6 mice, p = 0.010,
   **q = 0.059**). Their coupling to Lamp5 does not change (3/6). The opposition weakens with novel B (4/6 mice, q = 0.17).
 * **Molecular correlates of a cell's opposition.**
@@ -120,8 +120,10 @@ Notebooks: `02_step2_vip_sst.ipynb`, `03_step2b_vip_sst_deeper.ipynb`. Figures: 
 missing. **VIP** acts as a signal of violated expectations or behavioural state: it ramps between images and rises through
 omissions, but only once the image sequence is familiar. After removing activity shared with Pvalb and Lamp5, the two are
 opposed, most strongly during image presentation; which one leads is not established. This is consistent with VIP-mediated
-disinhibition, but the opposition is not shown to be specific to VIP over Lamp5. With experience, the opposition
-strengthens during training, weakens when images become novel (mostly in quiet periods), and recovers with re-exposure.
+disinhibition, but the opposition is not shown to be specific to VIP over Lamp5. With training, the VIP–SST correlation
+falls: the residual correlation drops from slightly positive to about zero (6/6, q = 0.026), and the partial correlation
+becomes more negative, though not significantly (q = 0.071). The opposition weakens when images become novel (mostly in
+quiet periods) and recovers with re-exposure.
 
 ## Caveats
 

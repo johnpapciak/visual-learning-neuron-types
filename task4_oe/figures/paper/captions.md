@@ -19,7 +19,7 @@ sessions (36 sessions with ≥ 5 SST cells), VIP rises by 48 % (6/6 mice, q < 0.
 tested, the rise is +48 % to +100 % (6/6 each). SST shows no detectable response (+7 %, 5/6 mice above their pre-window,
 q = 0.089); a small suppression cannot be ruled out. BH family: 10 tests (2 subclasses × 5 reference windows). Per-stage
 values are descriptive and untested on this reference: VIP 5.4, 3.0 and 4.8 × 10⁻³ events at Familiar A (6 mice), B 1st
-exposure (5 mice) and B 2nd exposure (6 mice). **(b)** Omission response of the 490 VIP neurons tracked through all four
+exposure (5 mice) and B 2nd exposure (6 mice). This reference differs from the one in (b). **(b)** Omission response of the 490 VIP neurons tracked through all four
 OPHYS stages (omitted image minus the late grey period before regular images, raw events; grey = mice, green = mean).
 Tests use the cells tracked across each pair of stages. The response drops with B 1st exposure (6/6 mice, q = 0.004; 535
 cells) and recovers with B 2nd exposure (6/6, q = 0.016; 515 cells), before the low-engagement OPHYS_6 sessions.
@@ -42,10 +42,13 @@ q = 0.17). Partial r is negative in every mouse (−0.12; 6/6, q < 0.001). It is
 Lamp5–SST (4/6, q = 0.17), so the opposition is not shown to be specific to VIP. BH family: 5 tests. **(b)** Partial
 VIP–SST r by epoch, all stages pooled (dots = mice; omission epochs in 4 mice, 14 sessions). It is more negative while an
 image is on screen than in grey periods (5/6, q = 0.019). Running and stationary periods do not differ significantly (5/6
-more negative when stationary, q = 0.19). BH family: 11 tests. **(c)** Residual (left) and partial (right) VIP–SST r
-across stages (grey = mice; black = mean ± SEM; Late training (T4, T5) and B 1st exposure have 5 mice). The residual
-correlation becomes more negative from early training to Familiar A (6/6, q = 0.026). The partial correlation changes the
-same way but is not significant (5/6, q = 0.071; q = 0.019 without mouse 782149, which has 1–6 SST cells per session).
+more negative when stationary, q = 0.19). It is more negative when the mouse is disengaged (rolling hit rate < 0.1) than
+engaged (≥ 0.3), compared within sessions (−0.13 vs −0.11; 6/6, q = 0.020). This runs opposite to a simple "VIP gates SST
+during engagement" account; disengaged periods are concentrated in OPHYS_6. BH family: 11 tests. **(c)** Residual (left) and partial (right) VIP–SST r
+across stages (grey = mice; black = mean ± SEM; Late training (T4, T5) and B 1st exposure have 5 mice). The VIP–SST
+correlation falls with training: the residual correlation drops from slightly positive to about zero (6/6, q = 0.026), and
+the partial correlation becomes more negative, though not significantly (5/6, q = 0.071; q = 0.019 without mouse 782149,
+which has 1–6 SST cells per session).
 With B 1st exposure both rise towards zero (5/5; residual q = 0.056, partial q = 0.14). BH family: 20 tests (Step 2
 §2.3: 4 contrasts × 5 measures).
 
@@ -67,13 +70,13 @@ be added.]*
 Pvalb, Vip and Lamp5 responses fall during training on set A (−19 %, −28 %, −25 %, early training → Familiar A) and
 again from the first to the second session with set B (−18 %, −27 %, −25 %). They rise with the first exposure to set B
 (+62 %, +78 %, +83 %). After the first B exposure they are back to or above early-training levels (+24 % to +36 %, 5/6
-mice per subclass, n.s.), so the decreases are specific to the trained images. Statistics test the absolute change in
+mice per subclass, n.s.), consistent with decreases specific to the trained images. Statistics test the absolute change in
 events (Step 3's 20-test family). Vip and Lamp5's rise with B 1st exposure is significant (6/6, q = 0.026 and 0.019).
 Their decreases with familiarity are consistent (6/6) but not significant after correction (q = 0.051); Pvalb's are 5/6
 (q = 0.071 and 0.12).
 
 *Caveats.* Responses are raw event levels with no baseline. Sst's rise from early training to Familiar A (+13 %, 6/6,
-q = 0.026 on this measure) is **weak**: after subtracting pre-image activity it is +12 %, 4/6 mice, n.s. Familiarity is
+q = 0.026 on this measure; marked † and not bold in (c)) is **weak** (claim #16): after subtracting pre-image activity it is +12 %, 4/6 mice, n.s. Familiarity is
 confounded with session order, and B repeated (OPHYS_6) also removes most reward. With stationary presentations only, the
 rise with B 1st exposure is smaller (+41 % to +46 %; Fig. S1b).
 
@@ -88,11 +91,14 @@ control, Familiar A day 1 → 2 (5/5 and 4/5 mice, uncorrected p = 0.017 and 0.0
 cannot be separated from day-to-day variation. **(b)** Familiarity and novelty changes of the image response with
 running controlled, for tracked Pvalb, Vip and Lamp5 cells (42 sessions): raw; with each cell's per-presentation running
 regressed out; and on stationary presentations only (running < 2 cm/s, ≥ 10 presentations). Dots are mice and large
-markers are means. Tables give k/n and, for the raw changes, BH q from Step 3's 20-test family (the same tests as Fig. C).
-For the two controlled versions they give uncorrected p, since those tests are not part of that family. Every change
-keeps its direction in all three versions. Running speed differs little between stages (+0.4 to +4.4 cm/s, n.s.). On
-stationary presentations the effects are smaller: the rise with B 1st exposure is +41 % to +46 % instead of +62 % to
-+83 %, and Vip's decrease from the 1st to the 2nd B exposure is −10 % (uncorrected p = 0.12).
+markers are means. Tables give k/n and BH q. Each version is corrected within Step 3's 20-test family, with that
+version's 9 tests in place of the raw ones, so the raw q values equal those of Fig. C. Every change keeps its direction
+in all three versions. Vip and Lamp5's rise with B 1st exposure stays significant in every version (q ≤ 0.027). Their
+decrease from early training to Familiar A stays borderline (q = 0.051 raw, 0.046 with running regressed out, 0.059
+stationary only). Pvalb's rise with B 1st exposure is q = 0.046–0.066. Running speed differs little between stages
+(+0.4 to +4.4 cm/s, n.s.). On stationary presentations the effects are smaller: the rise with B 1st exposure is +41 % to
++46 % instead of +62 % to +83 %, and Vip's decrease from the 1st to the 2nd B exposure is −10 %, not significant
+(q = 0.14).
 
 *Caveats.* Stationary-only values are robustness bounds, not corrected estimates. Fig. S1a uses its own correction family
 (homeostasis tests), not the 20-test plasticity family.
@@ -114,13 +120,11 @@ deconvolution, so no lead of VIP over SST is claimed.
 
 * Every q value and k/n above is copied from executed outputs (`02` cells 4 and 10, `03` cell 7, `04` cells 9 and 14,
   `05` cells 4 and 9; `crosscheck_vip_sst/out/step3a_summary.csv` and `step5_family_*_all_mice.csv`). The notebook
-  recomputes each p value from the plotted per-mouse values and checks it against these sources (80 of 80 match).
-* Step 3's 20-test family covers only the raw image-response changes. Fig. A (b, c) uses Step 3 §3.5's own 15-test
-  family, Fig. B uses Step 2's families, and Fig. S1a the 32 homeostasis tests, because those tests are not in the
-  20-test family.
+  recomputes each p value from the plotted per-mouse values and checks it against these sources (81 of 81 match).
+* Step 3's 20-test family is used for every image-response plasticity contrast (Fig. C(c) and Fig. S1(b), all three
+  versions). Fig. A (b, c) uses Step 3 §3.5's own 15-test family, Fig. B uses Step 2's families, and Fig. S1a the 32
+  homeostasis tests, because those tests are not image-response contrasts.
 * The Fig. A(a) per-stage values (5.4, 3.0, 4.8 × 10⁻³) are new descriptive numbers from the cross-check's per-session
   table; no test exists for them. Treat them as illustration, or run a pre-specified test before quoting a drop size.
-* `03` cell 7 also reports engaged − disengaged partial r (6/6, q = 0.020). It is not in the README or the claims table,
-  so it is not drawn in Fig. B(b).
 * These figures replace `step2_fig2_expected_omitted.png`, panel 4 of `step2_fig3_across_conditions.png` and
   `step2b_figB_directionality.png` for any use in the paper.

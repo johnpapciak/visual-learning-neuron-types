@@ -135,7 +135,7 @@ T1–T4 = tasks; "+" supports, "−" contradicts, "·" not tested. CC = `crossch
 | 25 | Raw / residual VIP–SST ≈ 0 to +0.09; negative in 6/6 mice only after removing Pvalb/Lamp5 activity (partial −0.12 / −0.18 / −0.25); specificity to VIP over Lamp5 not established | **solid** (settled) | · | · | + | + | CC §3.1 |
 | 26 | Vip–Sst is Sst's weakest pairing (below Pvalb–Sst, 6/6) | **solid** | · | · | + | + | CC row 1b |
 | 27 | Opposition is strongest while an image is on screen | **solid** (Task 4 only; 5/6, q = 0.019; partial measure, not VIP-specific) | · | · | · | + | T4 README l. 77 |
-| 28 | Opposition strengthens T3 → O1 | **moderate** (residual q = 0.026; partial q = 0.07, q = 0.019 without 782149) | · | · | · | + | T4 README l. 119–122 |
+| 28 | The VIP–SST correlation falls with training (T3 → O1): the residual correlation drops from slightly positive to about zero (6/6, q = 0.026), and the partial correlation becomes more negative, though not significantly (q = 0.071) | **moderate** (partial q = 0.019 without 782149) | · | · | · | + | T4 README l. 119–122 |
 | 29 | Novelty weakens opposition in stationary periods and it recovers | **solid** (Task 4 only; 5/5, q = 0.011 / 0.027; partial measure) | · | · | · | + | T4 README l. 94–95 |
 | 30 | Most single SST cells are anti-coupled to VIP | **moderate, only with the quantity named**: 149/199 partial; 49/199 residual (T4); 60/163 residual dF/F (T3); only 51/199 VIP- but not Lamp5-anti-coupled | · | · | + (a third) | + | CC §4.2 |
 | 31 | VIP-specific single-cell anti-coupling | **not supported** | · | · | · | + | T4 README l. 146 |
@@ -152,6 +152,7 @@ T1–T4 = tasks; "+" supports, "−" contradicts, "·" not tested. CC = `crossch
 | 42 | No replay of the skipped image in inhibitory decoding | **solid** (Task 3 only; 0/6, q = 0.010) | · | · | + | · | CC §3.3 |
 | 43 | New-image response patterns settle within the first session | **solid** (Task 3 only; 5/5, q = 0.016; inhibitory cells, not an ensemble analysis) | · | · | + | cited | CC §3.3 |
 | 44 | NEMO's learning rule produces no VIP-like ramp (321 runs, one small setup) | **moderate** (simulation; does not show NEMO cannot) | · | · | + | · | `vip_sst/README.md` §5 |
+| 51 | The partial VIP–SST r is more negative when the mouse is disengaged (rolling hit rate < 0.1) than engaged (≥ 0.3), compared within sessions (−0.13 vs −0.11). This runs opposite to a simple "VIP gates SST during engagement" account | **solid** (Task 4 only; 6/6, q = 0.020; partial measure, not VIP-specific; disengaged periods are concentrated in OPHYS_6) | · | · | · | + | `task4_oe/03_step2b_vip_sst_deeper.ipynb` cell 7 |
 
 ### Plasticity and rule (Task 4)
 
